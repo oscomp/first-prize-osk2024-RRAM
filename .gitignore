@@ -9,5 +9,6 @@
 !README.md
 !.gitignore
 !init.sh
+!/toolchains/*
 /fceux-am
 /am-kernels
