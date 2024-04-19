@@ -33,7 +33,7 @@ enum {
 #define simm5()  do { *imm = SEXT(BITS(i, 14, 10), 5); } while (0)
 #define simm12() do { *imm = SEXT(BITS(i, 21, 10), 12); } while (0)
 #define simm20() do { *imm = SEXT(BITS(i, 24, 5), 20) << 12; } while (0)
-#define simm21() do { *imm = (SEXT(BITS(i, 25, 10), 16) << 2) + (SEXT(BITS(i, 9 , 0),10) << 18); } while (0)
+#define simm21() do { *imm = (SEXT(BITS(i, 25, 10), 32) << 2) + (SEXT(BITS(i, 9 , 0),32) << 18); } while (0)
 
 static void decode_operand(Decode *s, int *rd_, word_t *src1, word_t *src2, word_t *imm, int type) {
   uint32_t i = s->isa.inst.val;
