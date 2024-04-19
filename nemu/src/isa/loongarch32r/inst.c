@@ -24,7 +24,7 @@
 
 enum {
   TYPE_2RI12, TYPE_1RI20,
-  TYPE_3R,TYPE_2R05,
+  TYPE_3R,TYPE_2R05,TYPE_I26,
   TYPE_N, // none
 };
 
@@ -33,6 +33,7 @@ enum {
 #define simm5()  do { *imm = SEXT(BITS(i, 14, 10), 5); } while (0)
 #define simm12() do { *imm = SEXT(BITS(i, 21, 10), 12); } while (0)
 #define simm20() do { *imm = SEXT(BITS(i, 24, 5), 20) << 12; } while (0)
+#define simm21() do { *imm = (SEXT(BITS(i, 25, 10), 16) << 2) + (SEXT(BITS(i, 9 , 0),10) << 18); } while (0)
 
 static void decode_operand(Decode *s, int *rd_, word_t *src1, word_t *src2, word_t *imm, int type) {
   uint32_t i = s->isa.inst.val;
@@ -44,6 +45,8 @@ static void decode_operand(Decode *s, int *rd_, word_t *src1, word_t *src2, word
     case TYPE_2RI12: simm12(); src1R(); break;
     case TYPE_3R   : src1R(); src2R(); break;
     case TYPE_2R05 : src1R(); simm5(); break;
+    case TYPE_I26:    simm21();break;
+
   }
 }
 
@@ -100,6 +103,9 @@ static int decode_exec(Decode *s) {
   INSTPAT("0010100110 ???????????? ????? ?????"   , st.w     , 2RI12 , Mw(src1 + imm, 4, R(rd)));
   INSTPAT("0010101000 ???????????? ????? ?????"   , ld.bu    , 2RI12 , R(rd) = Mr(src1 + imm, 1));
   INSTPAT("0010101001 ???????????? ????? ?????"   , ld.hu    , 2RI12 , R(rd) = Mr(src1 + imm, 2));
+
+  INSTPAT("010100 ????? ????? ????? ????? ?????"   , B       , I26   , s->dnpc = s->pc + imm - 4);
+  INSTPAT("010101 ????? ????? ????? ????? ?????"   , BL      , I26   , R(31) = s->pc; s->dnpc = s->pc + imm - 4);
 
   INSTPAT("0000 0000 0010 10100 ????? ????? ?????", break    , N     , NEMUTRAP(s->pc, R(4))); // R(4) is $a0
   INSTPAT("????????????????? ????? ????? ?????"   , inv      , N     , INV(s->pc));
