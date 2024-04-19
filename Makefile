@@ -1,5 +1,5 @@
-STUID = 221220000
-STUNAME = 张三
+STUID = T202410487992568
+STUNAME = RRAM
 
 # DO NOT modify the following code!!!
 
