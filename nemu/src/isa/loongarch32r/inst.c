@@ -33,7 +33,7 @@ enum {
 #define src2R()  do { *src2 = R(rk); } while (0)
 #define simm5()  do { *imm = SEXT(BITS(i, 14, 10), 5); } while (0)
 #define simm12() do { *imm = SEXT(BITS(i, 21, 10), 12); } while (0)
-#define simm16() do { *imm = SEXT(BITS(i, 25, 10), 16); } while (0)
+#define simm16() do { *imm = SEXT(BITS(i, 25, 10), 16) << 2; } while (0)
 #define simm20() do { *imm = SEXT(BITS(i, 24, 5), 20) << 12; } while (0)
 #define simm21() do { *imm = SEXT((BITS(i, 25, 10)<<2) |(BITS(i, 9 , 0)<<18),26); int32_t a = ((BITS(i, 25, 10)<<2) |(BITS(i, 9 ,0)<<18));Log("%x %x\n",a,*imm);} while (0)
 
