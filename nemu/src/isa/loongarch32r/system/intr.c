@@ -19,7 +19,7 @@ word_t isa_raise_intr(word_t NO, vaddr_t epc) {
   /* TODO: Trigger an interrupt/exception with ``NO''.
    * Then return the address of the interrupt/exception vector.
    */
-  cpu.csr.ERA = epc + 4;
+  cpu.csr.ERA = epc;
   uint32_t mask = 0x7;
   cpu.csr.PRMD = (cpu.csr.PRMD & ~mask) | (cpu.csr.CRMD & mask);
   cpu.csr.CRMD &= ~mask;
