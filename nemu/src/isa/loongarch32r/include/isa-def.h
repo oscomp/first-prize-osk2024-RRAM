@@ -18,8 +18,13 @@
 
 #include <common.h>
 
+typedef struct{
+  word_t CRMD,PRMD,ESTAT,ERA,EENTRY,SAVE0,SAVE1,SAVE2,SAVE3;                         
+} CSR;
+
 typedef struct {
   word_t gpr[32];
+  CSR csr;
   vaddr_t pc;
 } loongarch32r_CPU_state;
 

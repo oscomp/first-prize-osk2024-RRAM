@@ -25,8 +25,18 @@
 enum {
   TYPE_2RI12, TYPE_1RI20,
   TYPE_3R,TYPE_2R05,TYPE_I26,
-  TYPE_2RI16,
+  TYPE_2RI16,TYPE_CSR1R,
   TYPE_N, // none
+};
+
+enum{
+  CSR_CRMD = 0x0,
+  CSR_PRMD = 0x1,
+  CSR_ESTAT = 0x5,
+  CSR_ERA = 0x6,
+  CSR_EENTRY = 0xc,
+  CSR_SAVE0 = 0x30,
+  CSR_SAVE1,CSR_SAVE2,CSR_SAVE3,
 };
 
 #define src1R()  do { *src1 = R(rj); } while (0)
@@ -36,6 +46,63 @@ enum {
 #define simm16() do { *imm = SEXT(BITS(i, 25, 10), 16) << 2; } while (0)
 #define simm20() do { *imm = SEXT(BITS(i, 24, 5), 20) << 12; } while (0)
 #define simm21() do { *imm = SEXT((BITS(i, 25, 10)<<2) |(BITS(i, 9 , 0)<<18),26);} while (0)
+#define CSR1R()  do { *imm = BITS(i,23,10); } while (0)
+
+static void write_csr(uint32_t csr, uint32_t val){
+  switch(csr){
+    case CSR_CRMD: 
+      WRITE_CSR_FIELD(CRMD,val);
+      break;
+    case CSR_PRMD: 
+      WRITE_CSR_FIELD(PRMD,val);
+      break;
+    case CSR_ESTAT: 
+      WRITE_CSR_FIELD(ESTAT,val);
+      break;
+    case CSR_ERA: 
+      WRITE_CSR_FIELD(ERA,val);
+      break;
+    case CSR_EENTRY: 
+      WRITE_CSR_FIELD(EENTRY,val);
+      break;
+    case CSR_SAVE0: 
+      WRITE_CSR_FIELD(SAVE0,val);
+      break;
+    case CSR_SAVE1: 
+      WRITE_CSR_FIELD(SAVE1,val);
+      break;
+    case CSR_SAVE2: 
+      WRITE_CSR_FIELD(SAVE2,val);
+      break;
+    case CSR_SAVE3: 
+      WRITE_CSR_FIELD(SAVE3,val);
+      break;
+  }
+}
+
+static word_t read_csr(uint32_t csr){
+  switch(csr){
+    case CSR_CRMD: 
+      return READ_CSR_FIELD(CRMD);
+    case CSR_PRMD: 
+      return READ_CSR_FIELD(PRMD);
+    case CSR_ESTAT: 
+      return READ_CSR_FIELD(ESTAT);
+    case CSR_ERA: 
+      return READ_CSR_FIELD(ERA);
+    case CSR_EENTRY: 
+      return READ_CSR_FIELD(EENTRY);
+    case CSR_SAVE0: 
+      return READ_CSR_FIELD(SAVE0);
+    case CSR_SAVE1: 
+      return READ_CSR_FIELD(SAVE1);
+    case CSR_SAVE2: 
+      return READ_CSR_FIELD(SAVE2);
+    case CSR_SAVE3: 
+      return READ_CSR_FIELD(SAVE3);
+  }
+  return 0;
+}
 
 static void decode_operand(Decode *s, int *rd_, word_t *src1, word_t *src2, word_t *imm, int type) {
   uint32_t i = s->isa.inst.val;
@@ -49,6 +116,7 @@ static void decode_operand(Decode *s, int *rd_, word_t *src1, word_t *src2, word
     case TYPE_2R05 : src1R(); simm5(); break;
     case TYPE_I26  : simm21();break;
     case TYPE_2RI16: simm16(); src1R(); break;
+    case TYPE_CSR1R: CSR1R(); src1R(); break;
   }
 }
 
@@ -115,6 +183,11 @@ static int decode_exec(Decode *s) {
   INSTPAT("011001 ????? ????? ?????? ????? ?????"   , BGE     , 2RI16 , if ((int32_t)src1 >= (int32_t)R(rd)) s->dnpc = s->pc + (int32_t)imm);
   INSTPAT("011010 ????? ????? ?????? ????? ?????"   , BLTU    , 2RI16 , if (src1 < R(rd)) s->dnpc = s->pc + (int32_t)imm);
   INSTPAT("011011 ????? ????? ?????? ????? ?????"   , BGEU    , 2RI16 , if (src1 >= R(rd)) s->dnpc = s->pc + (int32_t)imm);
+
+  INSTPAT("000000100 ???? ????? ????? 00000 ?????" , CSRRD    , CSR1R ,R(rd) = read_csr(imm));
+  INSTPAT("000000100 ???? ????? ????? 00001 ?????" , CSRWR    , CSR1R ,word_t temp = R(rd); R(rd) = read_csr(imm); write_csr(imm,temp));
+  INSTPAT("000000100 ???? ????? ????? ????? ?????" , CSRXCHG  , CSR1R ,word_t temp = read_csr(imm); write_csr(imm,R(rd) & src1); R(rd) = temp);
+
   INSTPAT("0000 0000 0010 10100 ????? ????? ?????", break    , N     , NEMUTRAP(s->pc, R(4))); // R(4) is $a0
   INSTPAT("????????????????? ????? ????? ?????"   , inv      , N     , INV(s->pc));
   INSTPAT_END();
