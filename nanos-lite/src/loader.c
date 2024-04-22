@@ -1,5 +1,6 @@
 #include <proc.h>
 #include <elf.h>
+#include <fs.h>
 
 #ifdef __LP64__
 # define Elf_Ehdr Elf64_Ehdr
@@ -13,15 +14,15 @@ size_t ramdisk_read(void *buf, size_t offset, size_t len);
 
 static uintptr_t loader(PCB *pcb, const char *filename) {
   //TODO();
-  //int fd = fs_open(filename,0,0);
+  int fd = fs_open(filename,0,0);
   Elf_Ehdr elf_head;
-  // fs_read(fd,&elf_head,sizeof(Elf_Ehdr));
-  ramdisk_read(&elf_head,0,sizeof(Elf_Ehdr));
+  fs_read(fd,&elf_head,sizeof(Elf_Ehdr));
+  //ramdisk_read(&elf_head,0,sizeof(Elf_Ehdr));
   assert(*(uint32_t *)elf_head.e_ident == 0x464c457f);
   Elf_Phdr elf_Phdr[elf_head.e_phnum];
-  // fs_lseek(fd,elf_head.e_phoff,0);
-  // fs_read(fd,elf_Phdr,sizeof(Elf_Phdr)*elf_head.e_phnum);
-  ramdisk_read(&elf_Phdr,elf_head.e_phoff,sizeof(Elf_Phdr)*elf_head.e_phnum);
+  fs_lseek(fd,elf_head.e_phoff,0);
+  fs_read(fd,elf_Phdr,sizeof(Elf_Phdr)*elf_head.e_phnum);
+  //ramdisk_read(&elf_Phdr,elf_head.e_phoff,sizeof(Elf_Phdr)*elf_head.e_phnum);
   for(int i = 0;i<elf_head.e_phnum;i++){
     Elf_Phdr *now_P = elf_Phdr + i;
     if(now_P->p_type == PT_LOAD)
@@ -30,8 +31,8 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       uint32_t now_offset = now_P-> p_offset;
       uint32_t now_mem_size = now_P->p_memsz;
       uint32_t now_file_size = now_P->p_filesz;
-      // fs_lseek(fd,now_offset,0);
-      // fs_read(fd,now_addr,now_mem_size);
+      fs_lseek(fd,now_offset,0);
+      fs_read(fd,now_addr,now_mem_size);
       ramdisk_read(now_addr,now_offset,now_mem_size);
       memset(now_addr + now_file_size,0,now_mem_size - now_file_size);
     }
