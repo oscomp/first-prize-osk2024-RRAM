@@ -7,6 +7,7 @@
 static int evtdev = -1;
 static int fbdev = -1;
 static int screen_w = 0, screen_h = 0;
+static int back_w = 0,back_h = 0,back_x = 0,back_y = 0;
 
 uint32_t NDL_GetTicks() {
   struct timeval tv;
