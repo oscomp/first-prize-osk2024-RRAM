@@ -4,7 +4,7 @@
 int main() {
   //struct timeval tv;
   //struct timezone tz;
-  NDL_Init(0);
+  //NDL_Init(0);
   uint32_t timer = 500;
   printf("timer = %d\n",timer);
 //   while(1){
@@ -12,5 +12,5 @@ int main() {
 //     timer += 500;
 //     printf("timer = %d\n",timer);
 //   }
-  NDL_Quit();
+  //NDL_Quit();
 }
