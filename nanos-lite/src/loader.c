@@ -33,7 +33,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       uint32_t now_file_size = now_P->p_filesz;
       fs_lseek(fd,now_offset,0);
       fs_read(fd,now_addr,now_mem_size);
-      ramdisk_read(now_addr,now_offset,now_mem_size);
+      //ramdisk_read(now_addr,now_offset,now_mem_size);
       memset(now_addr + now_file_size,0,now_mem_size - now_file_size);
     }
   }
