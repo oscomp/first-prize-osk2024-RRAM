@@ -2,7 +2,7 @@
 #include <time.h>
 #include <NDL.h>
 int main() {
-  struct timeval tv;
+  //struct timeval tv;
   //struct timezone tz;
   NDL_Init(0);
   uint32_t timer = 500;
