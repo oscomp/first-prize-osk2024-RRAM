@@ -27,5 +27,7 @@ word_t isa_raise_intr(word_t NO, vaddr_t epc) {
 }
 
 word_t isa_query_intr() {
+  uint32_t mask = 0x7;
+  cpu.csr.CRMD = (cpu.csr.CRMD & ~mask) | (cpu.csr.PRMD & mask);
   return cpu.csr.ERA;
 }
