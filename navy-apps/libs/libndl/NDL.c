@@ -3,7 +3,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-#include <assert.h>
 #include <sys/time.h>
 
 static int evtdev = -1;
@@ -12,6 +11,7 @@ static int screen_w = 0, screen_h = 0;
 static int back_w = 0,back_h = 0,back_x = 0,back_y = 0;
 
 uint32_t NDL_GetTicks() {
+  printf("NDL_GetTicks\n");
   struct timeval tv;
   assert(gettimeofday(&tv,NULL) == 0);
   return tv.tv_sec * 1000 + tv.tv_usec / 1000;
