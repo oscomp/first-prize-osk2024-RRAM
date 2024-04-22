@@ -22,6 +22,16 @@
 #define Mr vaddr_read
 #define Mw vaddr_write
 
+enum{
+  CSR_CRMD = 0x0,
+  CSR_PRMD = 0x1,
+  CSR_ESTAT = 0x5,
+  CSR_ERA = 0x6,
+  CSR_EENTRY = 0xc,
+  CSR_SAVE0 = 0x30,
+  CSR_SAVE1,CSR_SAVE2,CSR_SAVE3,
+};
+
 enum {
   TYPE_2RI12, TYPE_1RI20,
   TYPE_3R,TYPE_2R05,TYPE_I26,
