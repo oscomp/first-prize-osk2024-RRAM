@@ -9,6 +9,17 @@ void do_syscall(Context *c) {
   switch (a[0]) {
     case SYS_exit: halt(0); break;
     case SYS_yield: yield(); break;
+    case SYS_write: c->GPRx = sys_write(a[1], (void *)a[2], a[3]); break;
     default: panic("Unhandled syscall ID = %d", a[0]);
   }
+}
+
+int sys_write(int fd, const void *buf, size_t count){
+  if(fd != 1) return 0;
+  else{
+    for(int i = 0;i<count;i++){
+      putch(*(char *)(buf+i));
+    }
+  }
+  return count;
 }
