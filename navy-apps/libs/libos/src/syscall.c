@@ -70,7 +70,17 @@ int _write(int fd, void *buf, size_t count) {
   return ret;
 }
 
+extern char _end;
+static intptr_t brk_now = (intptr_t)&_end;
+
 void *_sbrk(intptr_t increment) {
+  intptr_t brk_old = brk_now;
+  intptr_t brk_new = brk_now + increment;
+  int ret = _syscall_(SYS_brk,brk_new,0,0);
+  if(ret == 0){
+    brk_now = brk_new;
+    return (void *)(brk_old);
+  }
   return (void *)-1;
 }
 
