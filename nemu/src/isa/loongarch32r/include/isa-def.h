@@ -18,6 +18,16 @@
 
 #include <common.h>
 
+enum{
+  CSR_CRMD = 0x0,
+  CSR_PRMD = 0x1,
+  CSR_ESTAT = 0x5,
+  CSR_ERA = 0x6,
+  CSR_EENTRY = 0xc,
+  CSR_SAVE0 = 0x30,
+  CSR_SAVE1,CSR_SAVE2,CSR_SAVE3,
+};
+
 typedef struct{
   word_t CRMD,PRMD,ESTAT,ERA,EENTRY,SAVE0,SAVE1,SAVE2,SAVE3;                         
 } CSR;
