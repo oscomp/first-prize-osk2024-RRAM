@@ -66,7 +66,7 @@ size_t fs_read(int fd,void *buf,size_t len){
     ramdisk_read(buf,disk_off+now_off,len);
   }
   else
-  file_table[fd].read(buf,disk_off+now_off,len);
+  len = file_table[fd].read(buf,disk_off+now_off,len);
   file_table[fd].now_offset += len;
   return len;
 }
@@ -81,7 +81,7 @@ size_t fs_write(int fd,const void *buf,size_t len){
     ramdisk_write(buf,disk_off+now_off,len);
   }
   else
-  file_table[fd].write(buf,disk_off+now_off,len);
+  len = file_table[fd].write(buf,disk_off+now_off,len);
   file_table[fd].now_offset += len;
   return len;
 }
