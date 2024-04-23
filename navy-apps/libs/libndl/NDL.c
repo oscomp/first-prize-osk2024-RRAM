@@ -18,11 +18,10 @@ uint32_t NDL_GetTicks() {
 }
 
 int NDL_PollEvent(char *buf, int len) {
-  // evtdev = open("/dev/events",0,0);
-  // len = read(evtdev,buf,len);
-  // close(evtdev);
-  // return len;
-  return 0;
+  evtdev = open("/dev/events",0,0);
+  len = read(evtdev,buf,len);
+  close(evtdev);
+  return len;
 }
 
 void NDL_OpenCanvas(int *w, int *h) {
