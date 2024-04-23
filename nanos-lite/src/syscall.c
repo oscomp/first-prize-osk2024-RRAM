@@ -29,6 +29,7 @@ void do_syscall(Context *c) {
     case SYS_gettimeofday:ret = sys_gettimeofday((struct timeval *)a[1],(struct timezone *)a[2]);break;
     default: panic("Unhandled syscall ID = %d", a[0]);
   }
+  Log("call = %d ret = %d",a[0],ret);
   c->GPRx = ret;
 }
 
