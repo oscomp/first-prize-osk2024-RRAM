@@ -4,6 +4,7 @@
 #include <string.h>
 #include <assert.h>
 #include <unistd.h>
+#include <fcntl.h>
 #include <sys/time.h>
 
 static int evtdev = -1;
@@ -19,10 +20,10 @@ uint32_t NDL_GetTicks() {
 }
 
 int NDL_PollEvent(char *buf, int len) {
-  int fd = open("/dev/events",0,0);
-  int len2 = read(fd,buf,len);
-  close(fd);
-  return len2;
+  evtdev = open("/dev/events",0,0);
+  len = read(evtdev,buf,len);
+  close(evtdev);
+  return len;
 }
 
 void NDL_OpenCanvas(int *w, int *h) {
@@ -58,22 +59,14 @@ void NDL_OpenCanvas(int *w, int *h) {
 }
 
 void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
-  // int fd = open("/dev/fb",0,0);
-  // printf("fbdev = %d\n",fd);
-  // //int true_x = x + back_x;
-  // //int true_y = y + back_y;
-  // for(int i = 0;i<h;i++)
-  // {
-  //   lseek(fd,((y+i)*screen_w+x)*4,SEEK_SET);
-  //   write(fd,pixels+i*w,w*4);
-  // }
-  // close(fd);
-  int fd = open("/dev/fb", 0, 0);
-  for (int i = 0; i < h && i + y < back_h; i++) {
-    int offset = (back_y + y + i) * screen_w + (back_x + x);
-    lseek(fd, offset, SEEK_SET);
-    w = back_w - x > w ? back_w - x : w;
-    write(fd, pixels + i * w, w);
+  int fd = open("/dev/fb",0,0);
+  printf("fbdev = %d\n",fd);
+  int true_x = x + back_x;
+  int true_y = y + back_y;
+  for(int i = 0;i<h;i++)
+  {
+    lseek(fd,((true_y+i)*screen_w+true_x)*4,SEEK_SET);
+    write(fd,pixels+i*w,w*4);
   }
   close(fd);
 }
@@ -108,7 +101,7 @@ int NDL_Init(uint32_t flags) {
   sscanf(w_char+1,"%d",&screen_w);
   sscanf(h_char+1,"%d",&screen_h);
   close(info_fd);
-  //init_fs();
+  fbdev = open("/dev/fb",0,0);
   return 0;
 }
 
