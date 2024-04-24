@@ -42,6 +42,7 @@ size_t events_read(void *buf, size_t offset, size_t len) {
 }
 
 size_t dispinfo_read(void *buf, size_t offset, size_t len) {
+  memset(buf,0,len);
   char *buf1 = "WIDTH",*buf2 = "HEIGHT";
   AM_GPU_CONFIG_T cfg = io_read(AM_GPU_CONFIG);
   int ret = snprintf((char *)buf,len,"%s : %d\n%s : %d\n",buf1,cfg.width,buf2,cfg.height);

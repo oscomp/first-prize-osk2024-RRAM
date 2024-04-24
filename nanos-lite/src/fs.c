@@ -38,6 +38,7 @@ static Finfo file_table[] __attribute__((used)) = {
 void init_fs() {
   AM_GPU_CONFIG_T cfg = io_read(AM_GPU_CONFIG);
   file_table[FD_FB].size = 4*cfg.height*cfg.width;
+  //printf("fb size: %d\n",file_table[FD_FB].size);
   // TODO: initialize the size of /dev/fb
 }
 
@@ -81,7 +82,7 @@ size_t fs_write(int fd,const void *buf,size_t len){
     ramdisk_write(buf,disk_off+now_off,len);
   }
   else
-  len = file_table[fd].write(buf,disk_off+now_off,len);
+  len = file_table[fd].write(buf,now_off,len);
   file_table[fd].now_offset += len;
   return len;
 }
@@ -90,11 +91,11 @@ size_t fs_lseek(int fd,size_t offset,int whence){
   switch(whence)
   {
     case SEEK_SET:
-    if(offset > file_table[fd].size)panic("seek offset too big");
+    if(offset > file_table[fd].size)Log("seek offset too big");
     file_table[fd].now_offset = offset;
     break;
     case SEEK_CUR:
-    if(offset + file_table[fd].now_offset > file_table[fd].size)panic("seek offset too big");
+    if(offset + file_table[fd].now_offset > file_table[fd].size)Log("seek offset too big");
     file_table[fd].now_offset += offset;
     break;
     case SEEK_END:

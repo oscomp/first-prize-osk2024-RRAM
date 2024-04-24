@@ -6,8 +6,8 @@
 #include <unistd.h>
 #include <sys/time.h>
 
-int evtdev = -1;
-int fbdev = -1;
+static int evtdev = -1;
+static int fbdev = -1;
 static int screen_w = 0, screen_h = 0;
 static int back_w = 0,back_h = 0,back_x = 0,back_y = 0; 
 
@@ -98,6 +98,7 @@ int NDL_Init(uint32_t flags) {
     evtdev = 3;
   }
   return 0;
+  //init_fs();
 }
 
 void NDL_Quit() {
