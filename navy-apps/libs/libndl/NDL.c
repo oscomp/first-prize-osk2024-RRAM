@@ -2,13 +2,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <assert.h>
 #include <unistd.h>
 #include <sys/time.h>
 
 static int evtdev = -1;
 static int fbdev = -1;
 static int screen_w = 0, screen_h = 0;
-static int back_w = 0,back_h = 0,back_x = 0,back_y = 0;
+static int back_w = 0,back_h = 0,back_x = 0,back_y = 0; 
 
 uint32_t NDL_GetTicks() {
   struct timeval tv;
@@ -59,16 +60,21 @@ void NDL_OpenCanvas(int *w, int *h) {
   else{
     back_w = *w;
     back_h = *h;
+    assert(screen_w > *w && screen_h > *h);
+    back_x = screen_w/2 - *w/2;
+    back_y = screen_h/2 - *h/2;
   }
 }
 
 void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
   fbdev = open("/dev/fb",0,0);
   printf("fbdev = %d\n",fbdev);
+  int true_x = x + back_x;
+  int true_y = y + back_y;
   for(int i = 0;i<h;i++)
   {
-    lseek(fbdev,((y+i)*screen_w+x),0);
-    write(fbdev,pixels+i*w,w);
+    lseek(fbdev,((true_y+i)*screen_w+true_x)*4,0);
+    write(fbdev,pixels+i*w,w*4);
   }
   close(fbdev);
 }
