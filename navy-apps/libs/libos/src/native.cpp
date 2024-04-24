@@ -123,6 +123,7 @@ static void open_display() {
   int ret = ftruncate(fb_memfd, FB_SIZE);
   assert(ret == 0);
   fb = (uint32_t *)mmap(NULL, FB_SIZE, PROT_READ | PROT_WRITE, MAP_SHARED, fb_memfd, 0);
+  printf("fb_memfd = %d, fb = %p\n", fb_memfd, fb);
   assert(fb != (void *)-1);
   memset(fb, 0, FB_SIZE);
   lseek(fb_memfd, 0, SEEK_SET);

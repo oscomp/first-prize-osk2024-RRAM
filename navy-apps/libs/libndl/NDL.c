@@ -26,16 +26,6 @@ int NDL_PollEvent(char *buf, int len) {
 }
 
 void NDL_OpenCanvas(int *w, int *h) {
-  int info_fd = open("/proc/dispinfo",0,0);
-  char buf[64];
-  read(info_fd,buf,sizeof(buf));
-  char *w_char = strstr(buf,"WIDTH");
-  char *h_char = strstr(buf,"HEIGHT");
-  w_char = strchr(w_char,':');
-  h_char = strchr(h_char,':');
-  sscanf(w_char+1,"%d",&screen_w);
-  sscanf(h_char+1,"%d",&screen_h);
-  close(info_fd);
   if (getenv("NWM_APP")) {
     int fbctl = 4;
     fbdev = 5;
@@ -58,6 +48,7 @@ void NDL_OpenCanvas(int *w, int *h) {
     *h = screen_h;
   }
   else{
+    printf("screen_w = %d, screen_h = %d\n",screen_w,screen_h);
     back_w = *w;
     back_h = *h;
     assert(screen_w > *w && screen_h > *h);
@@ -67,14 +58,22 @@ void NDL_OpenCanvas(int *w, int *h) {
 }
 
 void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
-  int fd = open("/dev/fb",0,0);
-  printf("fbdev = %d\n",fd);
-  int true_x = x + back_x;
-  int true_y = y + back_y;
-  for(int i = 0;i<h;i++)
-  {
-    lseek(fd,((true_y+i)*screen_w+true_x)*4,SEEK_SET);
-    write(fd,pixels+i*w,w*4);
+  // int fd = open("/dev/fb",0,0);
+  // printf("fbdev = %d\n",fd);
+  // //int true_x = x + back_x;
+  // //int true_y = y + back_y;
+  // for(int i = 0;i<h;i++)
+  // {
+  //   lseek(fd,((y+i)*screen_w+x)*4,SEEK_SET);
+  //   write(fd,pixels+i*w,w*4);
+  // }
+  // close(fd);
+  int fd = open("/dev/fb", 0, 0);
+  for (int i = 0; i < h && i + y < back_h; i++) {
+    int offset = (back_y + y + i) * screen_w + (back_x + x);
+    lseek(fd, offset, SEEK_SET);
+    w = back_w - x > w ? back_w - x : w;
+    write(fd, pixels + i * w, w);
   }
   close(fd);
 }
@@ -97,8 +96,20 @@ int NDL_Init(uint32_t flags) {
   if (getenv("NWM_APP")) {
     evtdev = 3;
   }
-  return 0;
+  int info_fd = open("/proc/dispinfo",0,0);
+  char buf[64];
+  memset(buf,0,sizeof(buf));
+  printf("info_fd = %d\n",info_fd);
+  read(info_fd,buf,sizeof(buf));
+  char *w_char = strstr(buf,"WIDTH");
+  char *h_char = strstr(buf,"HEIGHT");
+  w_char = strchr(w_char,':');
+  h_char = strchr(h_char,':');
+  sscanf(w_char+1,"%d",&screen_w);
+  sscanf(h_char+1,"%d",&screen_h);
+  close(info_fd);
   //init_fs();
+  return 0;
 }
 
 void NDL_Quit() {
