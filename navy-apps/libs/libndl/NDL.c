@@ -6,8 +6,8 @@
 #include <unistd.h>
 #include <sys/time.h>
 
-static int evtdev = -1;
-static int fbdev = -1;
+int evtdev = -1;
+int fbdev = -1;
 static int screen_w = 0, screen_h = 0;
 static int back_w = 0,back_h = 0,back_x = 0,back_y = 0; 
 
@@ -19,9 +19,9 @@ uint32_t NDL_GetTicks() {
 }
 
 int NDL_PollEvent(char *buf, int len) {
-  evtdev = open("/dev/events",0,0);
-  int len2 = read(evtdev,buf,len);
-  close(evtdev);
+  int fd = open("/dev/events",0,0);
+  int len2 = read(fd,buf,len);
+  close(fd);
   return len2;
 }
 
@@ -67,16 +67,16 @@ void NDL_OpenCanvas(int *w, int *h) {
 }
 
 void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
-  fbdev = open("/dev/fb",0,0);
-  printf("fbdev = %d\n",fbdev);
+  int fd = open("/dev/fb",0,0);
+  printf("fbdev = %d\n",fd);
   int true_x = x + back_x;
   int true_y = y + back_y;
   for(int i = 0;i<h;i++)
   {
-    lseek(fbdev,((true_y+i)*screen_w+true_x)*4,0);
-    write(fbdev,pixels+i*w,w*4);
+    lseek(fd,((true_y+i)*screen_w+true_x)*4,SEEK_SET);
+    write(fd,pixels+i*w,w*4);
   }
-  close(fbdev);
+  close(fd);
 }
 
 void NDL_OpenAudio(int freq, int channels, int samples) {
