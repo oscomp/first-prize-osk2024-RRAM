@@ -20,10 +20,11 @@ uint32_t NDL_GetTicks() {
 }
 
 int NDL_PollEvent(char *buf, int len) {
-  evtdev = open("/dev/events",0,0);
+  memset(buf,0,len);
+  //int fd = open("/dev/events",0,0);
   len = read(evtdev,buf,len);
-  close(evtdev);
-  return len;
+  //close(fd);
+  return len == 0 ? 0 : 1;
 }
 
 void NDL_OpenCanvas(int *w, int *h) {
@@ -31,7 +32,7 @@ void NDL_OpenCanvas(int *w, int *h) {
     int fbctl = 4;
     fbdev = 5;
     screen_w = *w; screen_h = *h;
-    char buf[64];
+    char buf[32];
     int len = sprintf(buf, "%d %d", screen_w, screen_h);
     // let NWM resize the window and create the frame buffer
     write(fbctl, buf, len);
@@ -52,23 +53,23 @@ void NDL_OpenCanvas(int *w, int *h) {
     printf("screen_w = %d, screen_h = %d\n",screen_w,screen_h);
     back_w = *w;
     back_h = *h;
-    assert(screen_w > *w && screen_h > *h);
+    assert(screen_w >= *w && screen_h >= *h);
     back_x = screen_w/2 - *w/2;
     back_y = screen_h/2 - *h/2;
   }
 }
 
 void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
-  int fd = open("/dev/fb",0,0);
-  printf("fbdev = %d\n",fd);
+  //int fd = open("/dev/fb",0,0);
+  //printf("fbdev = %d\n",fd);
   int true_x = x + back_x;
   int true_y = y + back_y;
   for(int i = 0;i<h;i++)
   {
-    lseek(fd,((true_y+i)*screen_w+true_x)*4,SEEK_SET);
-    write(fd,pixels+i*w,w*4);
+    lseek(fbdev,((true_y+i)*screen_w+true_x)*4,SEEK_SET);
+    write(fbdev,pixels+i*w,w*4);
   }
-  close(fd);
+  //close(fd);
 }
 
 void NDL_OpenAudio(int freq, int channels, int samples) {
@@ -102,6 +103,7 @@ int NDL_Init(uint32_t flags) {
   sscanf(h_char+1,"%d",&screen_h);
   close(info_fd);
   fbdev = open("/dev/fb",0,0);
+  evtdev = open("/dev/events",0,0);
   return 0;
 }
 

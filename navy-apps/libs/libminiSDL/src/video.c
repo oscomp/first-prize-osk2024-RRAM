@@ -7,9 +7,51 @@
 void SDL_BlitSurface(SDL_Surface *src, SDL_Rect *srcrect, SDL_Surface *dst, SDL_Rect *dstrect) {
   assert(dst && src);
   assert(dst->format->BitsPerPixel == src->format->BitsPerPixel);
+  uint32_t *srcpixels = (uint32_t *)(src->pixels),*dstpixels = (uint32_t *)(dst->pixels);
+  int16_t dstrect_x = 0,dstrect_y = 0,srcrect_x = 0,srcrect_y = 0,w = src->w,h = src->h;
+  if(dstrect != NULL){
+    dstrect_x = dstrect->x;
+    dstrect_y = dstrect->y;
+  }
+  if(srcrect != NULL){
+    srcrect_x = srcrect->x;
+    srcrect_y = srcrect->y;
+    w = srcrect->w;
+    h = srcrect->h;
+  }
+  for(int i = 0; i < w ; i++){
+    for(int j = 0; j < h ; j++){
+      int src_y = srcrect_y + j,src_x = srcrect_x + i;
+      int dst_y = dstrect_y + j,dst_x = dstrect_x + i;
+      if(src_y < src->h && src_x < src->w && dst_y < dst->h && dst_x < dst->w){
+        dstpixels[dst_y * dst->w + dst_x] = srcpixels[src_y * src->w + src_x];
+      }
+      else return -1;
+    }
+  }
+  return 0;
 }
 
 void SDL_FillRect(SDL_Surface *dst, SDL_Rect *dstrect, uint32_t color) {
+  uint32_t *pixels = dst->pixels;
+  if(dstrect == NULL){
+    for(int i = 0 ; i < dst->w ; i++ ){
+      for(int j = 0 ; j < dst->h ; j++){
+        pixels[j * dst->w + i] = color;
+      }
+    }
+  }
+  else{
+    for(int i = 0 ; i < dstrect->w ; i++){
+      for(int j = 0 ; j < dstrect->h ; j++){
+        if(i + dstrect->x < dst->w && j + dstrect->y < dst->h){
+          pixels[(j + dstrect->y) * dst->w + i + dstrect->x] = color;
+        }
+        else return -1;
+      }
+    }
+  }
+  return 0;
 }
 
 void SDL_UpdateRect(SDL_Surface *s, int x, int y, int w, int h) {
