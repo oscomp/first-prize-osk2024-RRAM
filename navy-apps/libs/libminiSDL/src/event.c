@@ -59,8 +59,20 @@ int SDL_PeepEvents(SDL_Event *ev, int numevents, int action, uint32_t mask)
   return 0;
 }
 
+static uint8_t key_state[sizeof(keyname)/sizeof(keyname[0])] = {0};
+
 uint8_t *SDL_GetKeyState(int *numkeys)
 {
-  printf("SDL_GetKeyState not implemented\n");
-  return NULL;
+  SDL_Event ev;
+  int ret = SDL_PollEvent(&ev);
+  if (ret == 0)
+  {
+    memset(key_state, 0, sizeof(uint8_t) * 256);
+    return key_state;
+  }
+  if(ev.key.type == SDL_KEYDOWN)
+    key_state[ev.key.keysym.sym] = 1;
+  else if(ev.key.type == SDL_KEYUP)
+    key_state[ev.key.keysym.sym] = 0;
+  return key_state;
 }
