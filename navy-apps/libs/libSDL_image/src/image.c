@@ -12,7 +12,20 @@ SDL_Surface* IMG_Load_RW(SDL_RWops *src, int freesrc) {
 }
 
 SDL_Surface* IMG_Load(const char *filename) {
-  return NULL;
+  FILE *fp = fopen(filename,"r");
+  if(fp == NULL) {
+    printf("No such file: %s\n", filename);
+    return NULL;
+  }
+  long size;
+  fseek(fp, 0, SEEK_END);
+  size = ftell(fp);
+  fseek(fp, 0, SEEK_SET);
+  char *buf = malloc(size);
+  fread(buf, 1, size, fp);
+  SDL_Surface *sf = STBIMG_LoadFromMemory(buf,size);
+  free(buf);
+  return sf;
 }
 
 int IMG_isPNG(SDL_RWops *src) {
