@@ -16,7 +16,6 @@ uint32_t NDL_GetTicks() {
   struct timeval tv;
   gettimeofday(&tv,NULL);
   return tv.tv_sec * 1000 + tv.tv_usec / 1000;
-  return 0;
 }
 
 int NDL_PollEvent(char *buf, int len) {

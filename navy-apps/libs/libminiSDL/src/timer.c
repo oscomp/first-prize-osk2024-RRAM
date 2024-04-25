@@ -11,7 +11,9 @@ int SDL_RemoveTimer(SDL_TimerID id) {
 }
 
 uint32_t SDL_GetTicks() {
-  return 0;
+  uint32_t ticks = NDL_GetTicks();
+  uint32_t mods = 49 * 24 * 60 * 60 * 1000;
+  return ticks % mods;
 }
 
 void SDL_Delay(uint32_t ms) {
