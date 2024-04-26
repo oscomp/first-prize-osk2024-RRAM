@@ -235,7 +235,7 @@ ssize_t write(int fd, const void *buf, size_t count) {
     return count;
   }
   if(fd == fb_memfd){
-    update_screen();
+     update_screen();
   }
   return glibc_write(fd, buf, count);
 }

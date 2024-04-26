@@ -27,6 +27,7 @@ int NDL_PollEvent(char *buf, int len) {
 }
 
 void NDL_OpenCanvas(int *w, int *h) {
+  //printf("NDL_OpenCanvas(%d %d)\n",*w,*h);
   if (getenv("NWM_APP")) {
     int fbctl = 4;
     fbdev = 5;
@@ -61,6 +62,9 @@ void NDL_OpenCanvas(int *w, int *h) {
 void NDL_DrawRect(uint32_t *pixels, int x, int y, int w, int h) {
   //int fd = open("/dev/fb",0,0);
   //printf("fbdev = %d\n",fd);
+  //printf("x = %d, y = %d, w = %d, h = %d\n",x,y,w,h);
+  //assert(back_x != 0 || back_y != 0 || back_w != 0 || back_h != 0);
+  //printf("back_x = %d, back_y = %d, back_w = %d, back_h = %d\n",back_x,back_y,back_w,back_h);
   int true_x = x + back_x;
   int true_y = y + back_y;
   for(int i = 0;i<h;i++)
