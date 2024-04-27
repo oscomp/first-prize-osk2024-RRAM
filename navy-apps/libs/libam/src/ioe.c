@@ -1,5 +1,5 @@
 #include <am.h>
-#include <amdev.h>
+#include <sys/time.h>
 #include <stdio.h>
 
 static void fail(void *buf) { printf("access nonexist register"); }
@@ -73,12 +73,14 @@ static void __am_gpu_config(AM_GPU_CONFIG_T *cfg){
   cfg->has_accel = false;
 }
 
+static sync = false;
+
 static void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl){
   int screen_w = 0,screen_h = 0;
   int fd = open("/proc/dispinfo",0,0);
   char buf[64];
   read(fd, buf, 64);
-  sscanf(buf, "WIDTH: %d\nHEIGHT: %d\n", screen_w, screen_h);
+  sscanf(buf, "WIDTH: %d\nHEIGHT: %d\n", &screen_w, &screen_h);
   close(fd);
   fd = open("/dev/fb",0,0);
   int x = ctl->x, y = ctl->y, w = ctl->w, h = ctl->h;
@@ -87,8 +89,13 @@ static void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl){
     lseek(fd,(y + i) * screen_w * 4 + x * 4,SEEK_SET);
     write(fd,pixels + i * w,w * 4);
   }
-  close(fd);
+  // if(ctl->sync) sync = true; 
+  // else sync = false;
 }
+
+// void __am_gpu_status(AM_GPU_STATUS_T *status) {
+//     status->ready = sync;
+// }
 
 typedef void (*handler_t)(void *buf);
 static void *lut[128] = {
@@ -99,6 +106,7 @@ static void *lut[128] = {
   [AM_INPUT_KEYBRD] = __am_input_keybrd,
   [AM_GPU_CONFIG  ] = __am_gpu_config,
   [AM_GPU_FBDRAW  ] = __am_gpu_fbdraw,
+  //[AM_GPU_STATUS  ] = __am_gpu_status,
 };
 
 bool ioe_init() {
