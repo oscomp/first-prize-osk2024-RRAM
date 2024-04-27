@@ -26,6 +26,9 @@ static void sh_handle_cmd(const char *cmd) {
   if(strncmp(cmd,"echo",4)==0){
     sh_printf("%s",cmd+5);
   }
+  else if(strncmp(cmd,"exit",4) == 0){
+    exit(0);
+  }
 }
 
 void builtin_sh_run() {
