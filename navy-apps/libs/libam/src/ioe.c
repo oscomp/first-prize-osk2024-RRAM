@@ -4,13 +4,16 @@
 
 static void fail(void *buf) { printf("access nonexist register"); }
 
-void __am_timer_uptime(AM_TIMER_UPTIME_T *uptime){
+static void __am_timer_config(AM_TIMER_CONFIG_T *cfg) { cfg->present = true; cfg->has_rtc = true; }
+static void __am_input_config(AM_INPUT_CONFIG_T *cfg) { cfg->present = true;  }
+
+static void __am_timer_uptime(AM_TIMER_UPTIME_T *uptime){
   struct timeval tv;
   gettimeofday(&tv, NULL);
   uptime->us = tv.tv_sec * 1000000 + tv.tv_usec;
 }
 
-void __am_timer_rtc(AM_TIMER_RTC_T *rtc) {
+static void __am_timer_rtc(AM_TIMER_RTC_T *rtc) {
   rtc->second = 0;
   rtc->minute = 0;
   rtc->hour = 0;
@@ -34,7 +37,7 @@ static const char *keyname[] = {
     "NONE",
     _KEYS(keyname)};
 
-void __am_input_keybrd(AM_INPUT_KEYBRD_T *kbd){
+static void __am_input_keybrd(AM_INPUT_KEYBRD_T *kbd){
   char buf[128];
   if (NDL_PollEvent(buf, 128) == 1)
   {
@@ -59,7 +62,7 @@ void __am_input_keybrd(AM_INPUT_KEYBRD_T *kbd){
   }
 }
 
-void __am_gpu_config(AM_GPU_CONFIG_T *cfg){
+static void __am_gpu_config(AM_GPU_CONFIG_T *cfg){
   int fd = open("/proc/dispinfo",0,0);
   char buf[64];
   read(fd, buf, 64);
@@ -70,7 +73,7 @@ void __am_gpu_config(AM_GPU_CONFIG_T *cfg){
   cfg->has_accel = false;
 }
 
-void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl){
+static void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl){
   int screen_w = 0,screen_h = 0;
   int fd = open("/proc/dispinfo",0,0);
   char buf[64];
@@ -89,8 +92,10 @@ void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl){
 
 typedef void (*handler_t)(void *buf);
 static void *lut[128] = {
+  [AM_TIMER_CONFIG] = __am_timer_config,
   [AM_TIMER_RTC   ] = __am_timer_rtc,
   [AM_TIMER_UPTIME] = __am_timer_uptime,
+  [AM_INPUT_CONFIG] = __am_input_config,
   [AM_INPUT_KEYBRD] = __am_input_keybrd,
   [AM_GPU_CONFIG  ] = __am_gpu_config,
   [AM_GPU_FBDRAW  ] = __am_gpu_fbdraw,
