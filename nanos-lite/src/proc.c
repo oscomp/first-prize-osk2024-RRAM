@@ -25,7 +25,7 @@ void init_proc() {
   Log("Initializing processes...");
 
   // load program here
-  naive_uload(NULL,"/bin/dhrystone");
+  naive_uload(NULL,"/bin/microbench");
 }
 
 Context* schedule(Context *prev) {
