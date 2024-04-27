@@ -4,12 +4,15 @@
 #include <unistd.h>
 #include <sys/stat.h>
 #include <sys/time.h>
+#include <proc.h>
+int sys_exit(int code);
 int sys_open(char *filename,int flags,int mode);
 size_t sys_read(int fs,void *buffer,size_t length);
 size_t sys_write(int fs,void *buffer,size_t length);
 int sys_close(int fs);
 size_t sys_lseek(int fs,size_t offset, int whence);
 int sys_gettimeofday(struct timeval *tv, struct timezone *tz);
+void sys_execve(const char *filename, char *const argv[], char *const envp[]);
 
 void do_syscall(Context *c) {
   uintptr_t a[4],ret = 0;
@@ -18,7 +21,7 @@ void do_syscall(Context *c) {
   a[2] = c->GPR3;
   a[3] = c->GPR4;
   switch (a[0]) {
-    case SYS_exit: halt(a[1]); break;
+    case SYS_exit: sys_exit(a[1]); break;
     case SYS_yield: yield(); break;
     case SYS_open:ret = sys_open((char *)a[1],(int)a[2],(int)a[3]);break;
     case SYS_read:ret = sys_read((int)a[1],(void *)a[2],(size_t)a[3]);break;
@@ -30,6 +33,12 @@ void do_syscall(Context *c) {
     default: panic("Unhandled syscall ID = %d", a[0]);
   }
   c->GPRx = ret;
+}
+
+int sys_exit(int code){
+  Log("exit with code %d", code);
+  naive_uload(NULL, "/bin/menu");
+  return 0;
 }
 
 int sys_open(char *filename,int flags,int mode){
@@ -57,4 +66,8 @@ int sys_gettimeofday(struct timeval *tv, struct timezone *tz){
   tv->tv_sec = us/1000000ULL;
   tv->tv_usec = us%1000000ULL;
   return 0;
+}
+
+void sys_execve(const char *filename, char *const argv[], char *const envp[]){
+  naive_uload(NULL, filename);
 }
