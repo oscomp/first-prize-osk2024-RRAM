@@ -31,7 +31,7 @@ void hello_fun(void *arg) {
 void init_proc() {
   Log("Initializing processes...");
   context_kload(&pcb[0],hello_fun,"x");
-  context_uload(&pcb[1],"/bin/hello");
+  context_uload(&pcb[1],"/bin/pal");
   //context_kload(&pcb[1],hello_fun,"y");
   switch_boot_pcb();
   // load program here
