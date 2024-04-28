@@ -31,7 +31,7 @@ void hello_fun(void *arg) {
 void init_proc() {
   Log("Initializing processes...");
   context_kload(&pcb[0],hello_fun,"x");
-  context_uload(&pcb[1],"/bin/pal");
+  context_uload(&pcb[1],"/bin/nslider");
   //context_kload(&pcb[1],hello_fun,"y");
   switch_boot_pcb();
   // load program here
@@ -39,6 +39,8 @@ void init_proc() {
 }
 
 Context* schedule(Context *prev) {
+  assert(current != NULL);
+  assert(prev != NULL);
   current->cp = prev;
   current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
   return current->cp;
