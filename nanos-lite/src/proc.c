@@ -17,7 +17,7 @@ void switch_boot_pcb() {
 void hello_fun(void *arg) {
   int j = 1;
   while (1) {
-    Log("Hello World from Nanos-lite with arg '%p' for the %dth time!", (uintptr_t)arg, j);
+    Log("Hello World from Nanos-lite with arg '%s' for the %dth time!", (uintptr_t)arg, j);
     j ++;
     yield();
   }
@@ -25,8 +25,8 @@ void hello_fun(void *arg) {
 
 void init_proc() {
   Log("Initializing processes...");
-  context_kload(&pcb[0],hello_fun,(void *)0x12345678);
-  context_kload(&pcb[1],hello_fun,(void *)0x87654321);
+  context_kload(&pcb[0],hello_fun,"x");
+  context_kload(&pcb[1],hello_fun,"y");
   switch_boot_pcb();
   // load program here
   //naive_uload(NULL,"/bin/dummy");
