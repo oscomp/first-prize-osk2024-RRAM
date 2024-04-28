@@ -42,7 +42,9 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
 
 void naive_uload(PCB *pcb, const char *filename) {
   uintptr_t entry = loader(pcb, filename);
+  Context *cp = ucontext(NULL,(Area){pcb->stack,pcb + 1},(void *)entry);
+  pcb->cp = cp;
   Log("Jump to entry = %p", entry);
-  ((void(*)())entry) ();
+  //((void(*)())entry) ();
 }
 

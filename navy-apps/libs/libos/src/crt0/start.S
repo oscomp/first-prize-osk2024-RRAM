@@ -35,6 +35,7 @@ _start:
 #elif defined(__ISA_LOONGARCH32R__)
 
   move $fp, $zero
+  move $a0, $sp
   bl call_main
 
 #else
