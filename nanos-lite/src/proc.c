@@ -7,7 +7,8 @@ static PCB pcb[MAX_NR_PROC] __attribute__((used)) = {};
 PCB *current = NULL;
 
 void context_kload(PCB *pcb,void (*entry)(void *), void *arg){
-  kcontext((Area){pcb->stack,pcb + 1},entry,arg);
+  Context *cp = kcontext((Area){pcb->stack,pcb + 1},entry,arg);
+  pcb->cp = cp;
 }
 
 void switch_boot_pcb() {
