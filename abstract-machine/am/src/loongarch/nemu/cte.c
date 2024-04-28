@@ -9,7 +9,8 @@ Context* __am_irq_handle(Context *c) {
     Event ev = {0};
     uintptr_t ecode = c->gpr[11];
     switch (ecode) {
-      case 0: case 1: case 2: case 3: case 4:case 5:
+      case 0: case 1: case 2: case 3: case 4:ev.event = EVENT_SYSCALL; break;
+      case 5: ev.event = EVENT_IRQ_TIMER; break;
       case 6: case 7: case 8: case 9: case 10:case 11:
       case 12: case 13: case 14: case 15:case 16:case 17:
       case 18:case 19:case 20:
@@ -38,7 +39,10 @@ bool cte_init(Context*(*handler)(Event, Context*)) {
 }
 
 Context *kcontext(Area kstack, void (*entry)(void *), void *arg) {
-  return NULL;
+  Context *c = (Context *)(kstack.end - sizeof(Context));
+  memset(c, 0, sizeof(Context));
+  c->era = (uintptr_t)entry;
+  return c;
 }
 
 void yield() {
