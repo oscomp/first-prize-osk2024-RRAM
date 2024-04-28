@@ -3,7 +3,7 @@
 #define MAX_NR_PROC 4
 
 static PCB pcb[MAX_NR_PROC] __attribute__((used)) = {};
-//static PCB pcb_boot = {};
+static PCB pcb_boot = {};
 PCB *current = NULL;
 
 void context_kload(PCB *pcb,void (*entry)(void *), void *arg){
@@ -12,7 +12,7 @@ void context_kload(PCB *pcb,void (*entry)(void *), void *arg){
 }
 
 void switch_boot_pcb() {
-  current = &pcb[0];
+  current = &pcb_boot;
 }
 
 void hello_fun(void *arg) {
