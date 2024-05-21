@@ -16,7 +16,7 @@ void call_main(uintptr_t *args) {
     if(argv[i] != NULL){
       printf("%s,",argv+i);
     }
-    printf("}");
+    printf("}\n");
   }
   exit(main(argc,argv,envp));
   assert(0);
