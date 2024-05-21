@@ -1,5 +1,4 @@
 #include <proc.h>
-#include <stdio.h>
 
 #define MAX_NR_PROC 4
 
@@ -8,7 +7,7 @@ static PCB pcb_boot = {};
 PCB *current = NULL;
 
 void context_kload(PCB *pcb,void (*entry)(void *), void *arg){
-  Context *cp = kcontext((Area){pcb->stack,pcb + 1},entry,arg);
+  Context *cp = kcontext((Area){pcb->stack,pcb->stack+STACK_SIZE},entry,arg);
   pcb->cp = cp;
 }
 
@@ -18,7 +17,6 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   while(argv[argc] != NULL)argc++;
   while(envp[envc] != NULL)envc++;
   uintptr_t *to_put = heap.end;
-  printf("to_put = %p\n",pcb->cp);
   to_put[0] = argc;
   to_put[1] = (uintptr_t)filename;
   //printf("uinptr_t = %d,%d,%d\n",sizeof(int),sizeof(uintptr_t),sizeof(int *));
