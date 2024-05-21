@@ -1,4 +1,5 @@
 #include <proc.h>
+#include <stdio.h>
 
 #define MAX_NR_PROC 4
 
@@ -29,7 +30,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
     to_put[2+argc+i] = (uintptr_t)(envp[i]);
   }
   pcb->cp->GPRx = (uintptr_t)to_put;
-  printf("to_put = %x pcb->cp = %x\n",pcb->cp->GPRx,pcb->cp);
+  printf("to_put = %p pcb->cp = %p\n",to_put,pcb->cp);
 }
 
 void switch_boot_pcb() {
@@ -39,7 +40,7 @@ void switch_boot_pcb() {
 void hello_fun(void *arg) {
   int j = 1;
   while (1) {
-    if(j %100 == 0)Log("Hello World from Nanos-lite with arg '%s' for the %dth time!", (uintptr_t)arg, j);
+    if(j %100 == 0)Log("Hello World from Nanos-lite with arg '%s' for the %dth time!", (char *)arg, j);
     j ++;
     yield();
   }
