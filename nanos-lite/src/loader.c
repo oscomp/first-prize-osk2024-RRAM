@@ -41,8 +41,9 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
 }
 
 void naive_uload(PCB *pcb, const char *filename) {
+  AddrSpace addr;
   uintptr_t entry = loader(pcb, filename);
-  Context *cp = ucontext(NULL,(Area){pcb->stack,pcb->stack+STACK_SIZE},(void *)entry);
+  Context *cp = ucontext(&addr,(Area){pcb->stack,pcb->stack+STACK_SIZE},(void *)entry);
   pcb->cp = cp;
   Log("Jump to entry = %p", entry);
   //((void(*)())entry) ();
