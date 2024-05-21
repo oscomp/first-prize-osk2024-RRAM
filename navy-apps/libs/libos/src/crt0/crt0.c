@@ -6,6 +6,7 @@
 int main(int argc, char *argv[], char *envp[]);
 extern char **environ;
 void call_main(uintptr_t *args) {
+  printf("here %p\n",args);
   int argc = args[0];
   char **argv = NULL,**envp = NULL;
   argv = args+1;
