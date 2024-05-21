@@ -28,6 +28,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   for(int i = 0;i<envc;i++){
     to_put[2+argc+i] = (uintptr_t)(envp[i]);
   }
+  pcb->cp->GPRx = (uintptr_t)to_put;
 }
 
 void switch_boot_pcb() {

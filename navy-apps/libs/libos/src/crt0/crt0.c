@@ -1,15 +1,23 @@
 #include <stdint.h>
 #include <stdlib.h>
+#include <stdio.h>
 #include <assert.h>
 
 int main(int argc, char *argv[], char *envp[]);
 extern char **environ;
 void call_main(uintptr_t *args) {
   int argc = args[0];
-  //char *argv[] = (char **)&args[1];
-  //char *envp[] = (char **)&args[argc + 1];
-  char *empty[] =  {NULL };
-  //environ = envp;
-  exit(main(argc,empty,empty));
+  char **argv = NULL,**envp = NULL;
+  argv = args+1;
+  envp = args+1+argc;
+  environ = envp;
+  for(int i = 0;i<argc;i++){
+    printf("argv{ ");
+    if(argv[i] != NULL){
+      printf("%s,",argv+i);
+    }
+    printf("}");
+  }
+  exit(main(argc,argv,envp));
   assert(0);
 }
