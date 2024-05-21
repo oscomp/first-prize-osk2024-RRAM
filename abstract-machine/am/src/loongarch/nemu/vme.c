@@ -41,5 +41,6 @@ Context *ucontext(AddrSpace *as, Area kstack, void *entry) {
   Context *c = (Context *)(kstack.end - sizeof(Context));
   //memset(c, 0, sizeof(Context));
   c->era = (uintptr_t)entry;
+  //c->GPRx = kstack.end;
   return c;
 }
