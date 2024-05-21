@@ -18,6 +18,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   while(argv[argc] != NULL)argc++;
   while(envp[envc] != NULL)envc++;
   uintptr_t *to_put = heap.end;
+  printf("to_put = %d\n",(uintptr_t)pcb->cp);
   to_put[0] = argc;
   to_put[1] = (uintptr_t)filename;
   //printf("uinptr_t = %d,%d,%d\n",sizeof(int),sizeof(uintptr_t),sizeof(int *));
@@ -30,7 +31,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
     to_put[2+argc+i] = (uintptr_t)(envp[i]);
   }
   pcb->cp->GPRx = (uintptr_t)to_put;
-  printf("to_put = %d pcb->cp =\n",(uintptr_t)pcb->cp);
+  printf("to_put = %d\n",(uintptr_t)pcb->cp);
 }
 
 void switch_boot_pcb() {
