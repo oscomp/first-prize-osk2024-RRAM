@@ -29,7 +29,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
     to_put[2+argc+i] = (uintptr_t)(envp[i]);
   }
   pcb->cp->GPRx = (uintptr_t)to_put;
-  printf("to_put = %08x pcb->cp = %08x\n",pcb->cp->GPRx,pcb->cp);
+  printf("to_put = %x pcb->cp = %x\n",pcb->cp->GPRx,pcb->cp);
 }
 
 void switch_boot_pcb() {
