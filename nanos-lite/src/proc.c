@@ -13,7 +13,18 @@ void context_kload(PCB *pcb,void (*entry)(void *), void *arg){
 
 void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const envp[]){
   naive_uload(pcb,filename);
-
+  int argc = 0,envc = 0;
+  while(argv[argc] != NULL)argc++;
+  while(envp[envc] != NULL)envc++;
+  printf("uinptr_t = %d,%d,%d",sizeof(int),sizeof(uintptr_t),sizeof(int *));
+  // char* to_put_place = (char *)(pcb->cp - sizeof(int)+sizeof(uintptr_t)*(argc+envc));
+  // ((int *)to_put_place)[0] = argc;
+  // for(int i = 0;i<argc;i++){
+  //   to_put_place[1+i] = argv[i];
+  // }
+  // for(int i = 0;i<envc;i++){
+  //   to_put_place[1+argc+i] = envp[i];
+  // }
 }
 
 void switch_boot_pcb() {
@@ -31,8 +42,8 @@ void hello_fun(void *arg) {
 
 void init_proc() {
   Log("Initializing processes...");
-  char *argv[] = {"--skip"};
-  char *envp[] = {NULL};
+  char *argv[] = {"--skip",NULL};
+  char *envp[] = {"PATH=/bin",NULL};
   context_kload(&pcb[0],hello_fun,"x");
   context_uload(&pcb[1],"/bin/pal",argv,envp);
   //context_kload(&pcb[1],hello_fun,"y");
