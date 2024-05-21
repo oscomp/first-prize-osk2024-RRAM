@@ -16,7 +16,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   int argc = 0,envc = 0;
   while(argv[argc] != NULL)argc++;
   while(envp[envc] != NULL)envc++;
-  printf("uinptr_t = %d,%d,%d",sizeof(int),sizeof(uintptr_t),sizeof(int *));
+  printf("uinptr_t = %d,%d,%d\n",sizeof(int),sizeof(uintptr_t),sizeof(int *));
   // char* to_put_place = (char *)(pcb->cp - sizeof(int)+sizeof(uintptr_t)*(argc+envc));
   // ((int *)to_put_place)[0] = argc;
   // for(int i = 0;i<argc;i++){
