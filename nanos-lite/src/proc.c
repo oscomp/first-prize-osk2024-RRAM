@@ -16,20 +16,20 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   int argc = 0,envc = 0;
   while(argv[argc] != NULL)argc++;
   while(envp[envc] != NULL)envc++;
-  uintptr_t *to_put = heap.end;
-  to_put[0] = argc;
-  to_put[1] = (uintptr_t)filename;
-  //printf("uinptr_t = %d,%d,%d\n",sizeof(int),sizeof(uintptr_t),sizeof(int *));
-  // char* to_put_place = (char *)(pcb->cp - sizeof(int)+sizeof(uintptr_t)*(argc+envc));
-  // ((int *)to_put_place)[0] = argc;
-  for(int i = 0;i<argc;i++){
-    to_put[2+i] = (uintptr_t)(argv[i]);
-  }
-  for(int i = 0;i<envc;i++){
-    to_put[2+argc+i] = (uintptr_t)(envp[i]);
-  }
-  pcb->cp->GPRx = (uintptr_t)to_put;
-  printf("to_put = %d\n",(uintptr_t)pcb->cp);
+  // uintptr_t *to_put = heap.end;
+  // to_put[0] = argc;
+  // to_put[1] = (uintptr_t)filename;
+  // //printf("uinptr_t = %d,%d,%d\n",sizeof(int),sizeof(uintptr_t),sizeof(int *));
+  // // char* to_put_place = (char *)(pcb->cp - sizeof(int)+sizeof(uintptr_t)*(argc+envc));
+  // // ((int *)to_put_place)[0] = argc;
+  // for(int i = 0;i<argc;i++){
+  //   to_put[2+i] = (uintptr_t)(argv[i]);
+  // }
+  // for(int i = 0;i<envc;i++){
+  //   to_put[2+argc+i] = (uintptr_t)(envp[i]);
+  // }
+  // pcb->cp->GPRx = (uintptr_t)to_put;
+  // printf("to_put = %d\n",(uintptr_t)pcb->cp);
 }
 
 void switch_boot_pcb() {
