@@ -278,7 +278,7 @@ uint8_t* gdb_recv(struct gdb_conn *conn, size_t *size) {
   bool acked = false;
   do {
     reply = recv_packet(conn->in, size, &acked);
-
+    printf("waiting\n");
     if (!conn->ack)
       break;
 
