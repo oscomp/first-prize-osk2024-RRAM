@@ -19,7 +19,7 @@
 
 bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
   bool result = true;
-  for(int i = 1;i<32;i++){
+  for(int i = 0;i<32;i++){
     extern const char* regs[];
     result &= difftest_check_reg(regs[i],pc,ref_r->gpr[i],gpr(i));
   }
