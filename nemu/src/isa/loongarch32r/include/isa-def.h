@@ -25,7 +25,7 @@ typedef struct{
 typedef struct {
   word_t gpr[32];
   vaddr_t pc;
-  //CSR csr;
+  CSR csr;
 } loongarch32r_CPU_state;
 
 // decode
