@@ -53,8 +53,8 @@ union isa_gdb_regs {
     uint32_t eip, eflags;
     uint32_t cs, ss, ds, es, fs, gs;
 #elif defined(CONFIG_ISA_loongarch32r)
-  uint32_t gpr[32];
-  uint32_t pc;
+    uint32_t gpr[32];
+    uint32_t pc;
 #endif
   };
   struct {
