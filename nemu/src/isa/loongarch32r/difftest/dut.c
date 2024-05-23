@@ -24,7 +24,7 @@ bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
     extern const char* regs[];
     result &= difftest_check_reg(regs[i],pc,ref_r->gpr[i],gpr(i));
   }
-  return true;
+  return result;
 }
 
 void isa_difftest_attach() {
