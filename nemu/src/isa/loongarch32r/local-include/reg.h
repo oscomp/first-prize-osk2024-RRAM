@@ -25,8 +25,8 @@ static inline int check_reg_idx(int idx) {
 
 #define gpr(idx) cpu.gpr[check_reg_idx(idx)]
 
-#define WRITE_CSR_FIELD(field, value) do { cpu.csr.field = (value); } while(0)
-#define READ_CSR_FIELD(field) cpu.csr.field
+// #define WRITE_CSR_FIELD(field, value) do { cpu.csr.field = (value); } while(0)
+// #define READ_CSR_FIELD(field) cpu.csr.field
 
 static inline const char* reg_name(int idx) {
   extern const char* regs[];
