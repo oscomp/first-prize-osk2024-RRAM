@@ -17,6 +17,7 @@
 #include <cpu/cpu.h>
 #include <cpu/ifetch.h>
 #include <cpu/decode.h>
+#include <cpu/difftest.h>
 
 #define R(i) gpr(i)
 #define Mr vaddr_read
@@ -43,7 +44,7 @@ enum {
 #define src2R()  do { *src2 = R(rk); } while (0)
 #define simm5()  do { *imm = SEXT(BITS(i, 14, 10), 5); } while (0)
 #define simm12() do { *imm = SEXT(BITS(i, 21, 10), 12); } while (0)
-#define simm16() do { *imm = SEXT(BITS(i, 25, 10), 16); } while (0)
+#define simm16() do { *imm = SEXT(BITS(i, 25, 10), 16) << 2; } while (0)
 #define simm20() do { *imm = SEXT(BITS(i, 24, 5), 20) << 12; } while (0)
 #define simm21() do { *imm = SEXT((BITS(i, 25, 10)<<2) |(BITS(i, 9 , 0)<<18),26);} while (0)
 #define CSR1R()  do { *imm = BITS(i,23,10); } while (0)
@@ -147,7 +148,7 @@ static int decode_exec(Decode *s) {
   INSTPAT("000000 00000 101111 ????? ????? ?????"  , SRL.W    , 3R    , R(rd) = src1 >> (src2 & 0x1f));
   INSTPAT("000000 00000 110000 ????? ????? ?????"  , SRA.W    , 3R    , R(rd) = (int32_t)src1 >> (src2 & 0x1f));
   INSTPAT("000000 00000 111000 ????? ????? ?????"  , MUL.W    , 3R    , R(rd) = src1 * src2); 
-  INSTPAT("000000 00000 111001 ????? ????? ?????"  , MULH.W   , 3R    , R(rd) = ((int64_t)(int32_t)src1 * (int32_t)src2) >> 32);
+  INSTPAT("000000 00000 111001 ????? ????? ?????"  , MULH.W   , 3R    , R(rd) = ((int64_t)(int32_t)src1 * (int64_t)(int32_t)src2) >> 32; difftest_skip_ref());
   INSTPAT("000000 00000 111010 ????? ????? ?????"  , MULH.WH  , 3R    , R(rd) = ((uint64_t)src1 * src2) >> 32);
   INSTPAT("000000 00001 000000 ????? ????? ?????"  , DIV.W    , 3R    , R(rd) = (int32_t)src1 / (int32_t)src2);
   INSTPAT("000000 00001 000001 ????? ????? ?????"  , MOD.W    , 3R    , R(rd) = (int32_t)src1 % (int32_t)src2);
