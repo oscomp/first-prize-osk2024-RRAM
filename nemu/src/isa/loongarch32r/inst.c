@@ -45,7 +45,7 @@ enum {
 #define simm12() do { *imm = SEXT(BITS(i, 21, 10), 12); } while (0)
 #define simm16() do { *imm = SEXT(BITS(i, 25, 10), 16) << 2; } while (0)
 #define simm20() do { *imm = SEXT(BITS(i, 24, 5), 20) << 12; } while (0)
-#define simm21() do { *imm = SEXT((BITS(i, 25, 10)<<2) |(BITS(i, 9 , 0)<<18),26);} while (0)
+#define simm21() do { *imm = SEXT((BITS(i, 25, 10)) |(BITS(i, 9 , 0)<<18),26);} while (0)
 #define CSR1R()  do { *imm = BITS(i,23,10); } while (0)
 
 static void write_csr(uint32_t csr, uint32_t val){
