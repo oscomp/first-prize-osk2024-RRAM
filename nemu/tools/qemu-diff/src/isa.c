@@ -72,7 +72,6 @@ void init_isa() {
 
 #else
 
-#define RESET_ADDR 0x80000000
 
 void init_isa() {
 }

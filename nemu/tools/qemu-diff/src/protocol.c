@@ -161,7 +161,7 @@ void gdb_send(struct gdb_conn *conn, const uint8_t *command, size_t size) {
   bool acked = false;
   do {
     send_packet(conn->out, command, size);
-    printf("sending\n");
+    //printf("sending\n");
     if (!conn->ack)
       break;
 
