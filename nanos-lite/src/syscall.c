@@ -38,7 +38,7 @@ void do_syscall(Context *c) {
 
 int sys_exit(int code){
   Log("exit with code %d", code);
-  naive_uload(NULL, "/bin/menu");
+  //naive_uload(NULL, "/bin/menu");
   return 0;
 }
 
