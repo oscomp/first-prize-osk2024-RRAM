@@ -68,7 +68,7 @@ int vsnprintf(char *out, size_t n, const char *fmt, va_list ap) {
             if(digit < 10)
             *(out + count1) = '0' + digit;
             else 
-            *(out + count1) = 'A' +digit;
+            *(out + count1) = 'A' +(digit - 10);
             panic_on(( ((*out + count1) <= '9' && (*out + count1) >= '0') || ((*out + count1) <= 'f' && (*out + count1) >= 'a'))^1,"should not send");
             putch(*(out+count1));
             count1++;
