@@ -19,15 +19,15 @@ void call_main(uintptr_t *args)
   printf("argv = %p call_main = %p\n",args,call_main);
   int argc = args[0];
   char **argv = NULL, **envp = NULL;
-  argv = args + 1;
-  envp = args + 1 + argc;
+  argv = (char **)(args + 1);
+  envp = (char **)(args + 1 + argc);
   environ = envp;
   for (int i = 0; i < argc; i++)
   {
     printf("argv{ ");
     if (argv[i] != NULL)
     {
-      printf("%s,", argv + i);
+      printf("%p = %s,",argv + i,argv + i);
     }
     printf("}\n");
   }
