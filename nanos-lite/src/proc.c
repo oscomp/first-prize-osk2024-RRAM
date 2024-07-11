@@ -16,6 +16,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   int argc = 0,envc = 0;
   while(argv[argc] != NULL)argc++;
   while(envp[envc] != NULL)envc++;
+  printf("%d,%d\n",argc,envc);
   // uintptr_t *to_put = heap.end;
   // to_put[0] = argc;
   // to_put[1] = (uintptr_t)filename;
