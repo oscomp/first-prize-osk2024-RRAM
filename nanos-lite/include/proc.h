@@ -20,4 +20,5 @@ extern PCB *current;
 
 void naive_uload(PCB *pcb, const char *filename);
 void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const envp[]);
+void switch_boot_pcb();
 #endif
