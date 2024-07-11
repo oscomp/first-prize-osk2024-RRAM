@@ -46,7 +46,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   }
   ustack_end[argc + 2 + envc] = 0;
   Log("ustack_end = %p",ustack_end);
-  pcb->cp->GPRx = (uintptr_t)ustack_end;
+  pcb->cp->gpr[4] = (uintptr_t)ustack_end;
 }
 
 void switch_boot_pcb() {
