@@ -19,32 +19,32 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   Log("stack.start: %p", pcb->stack);
   Log("heap.start: %p, head.end: %p", heap.start,heap.end);
   uintptr_t *ustack_end = new_page(8);
-  uintptr_t string_space = (uintptr_t)ustack_end;
+  //uintptr_t string_space = (uintptr_t)ustack_end;
   Log("ustack.end: %p", ustack_end);
-  for (int i = argc;i>0;i--){
-    size_t len = strlen(argv[i - 1]) + 1;
-    printf("argv[%d] = %s\n",i,argv[i-1]);
-    ustack_end -= len;
-    strncpy((char *)ustack_end,argv[i - 1],len);
-    printf("%p = %s",ustack_end,ustack_end);
-  }
-  ustack_end = (uintptr_t *)((uintptr_t)ustack_end & ~(sizeof(uintptr_t) - 1));
-  //Log("ustack_end = %p",ustack_end);
-  for (int i = envc;i>0;i--){
-    size_t len = strlen(envp[i - 1]) + 1;
-    ustack_end -= len;
-    strncpy((char *)ustack_end,envp[i - 1],len);
-  }
-  ustack_end = (uintptr_t *)((uintptr_t)ustack_end & ~(sizeof(uintptr_t) - 1));
-  ustack_end -= (argc + envc + 4);
-  //uintptr_t * ustack_argv = ustack_end;
+  // for (int i = argc;i>0;i--){
+  //   size_t len = strlen(argv[i - 1]) + 1;
+  //   printf("argv[%d] = %s\n",i,argv[i-1]);
+  //   ustack_end -= len;
+  //   strncpy((char *)ustack_end,argv[i - 1],len);
+  //   printf("%p = %s",ustack_end,ustack_end);
+  // }
+  // ustack_end = (uintptr_t *)((uintptr_t)ustack_end & ~(sizeof(uintptr_t) - 1));
+  // //Log("ustack_end = %p",ustack_end);
+  // for (int i = envc;i>0;i--){
+  //   size_t len = strlen(envp[i - 1]) + 1;
+  //   ustack_end -= len;
+  //   strncpy((char *)ustack_end,envp[i - 1],len);
+  // }
+  // ustack_end = (uintptr_t *)((uintptr_t)ustack_end & ~(sizeof(uintptr_t) - 1));
+  // ustack_end -= (argc + envc + 4);
+  // //uintptr_t * ustack_argv = ustack_end;
   ustack_end[0] = argc;
   for(int i = 0;i<argc;i++){
-    ustack_end[i+1] = string_space - (argc - i - 1)*sizeof(uintptr_t);
+    ustack_end[i+1] = (uintptr_t)argv[i];
   }
   ustack_end[argc + 1] = 0;
   for(int i = 0;i<argc;i++){
-    ustack_end[argc+i+2] = string_space - (argc + 2 + envc - i - 1)*sizeof(uintptr_t);
+    ustack_end[argc+i+2] = (uintptr_t)envp[i];
   }
   ustack_end[argc + 2 + envc] = 0;
   Log("ustack_end = %p",ustack_end);
@@ -66,8 +66,8 @@ void hello_fun(void *arg) {
 
 void init_proc() {
   Log("Initializing processes...");
-  char *const argv[] = {"--skip",NULL};
-  char *const envp[] = {"PATH=/bin",NULL};
+  char * argv[] = {"--skip",NULL};
+  char * envp[] = {"PATH=/bin",NULL};
   context_kload(&pcb[0],hello_fun,"x");
   context_uload(&pcb[1],"/bin/pal",argv,envp);
   //context_kload(&pcb[1],hello_fun,"y");
