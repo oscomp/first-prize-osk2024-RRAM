@@ -65,8 +65,8 @@ void hello_fun(void *arg) {
 
 void init_proc() {
   Log("Initializing processes...");
-  char *argv[] = {"--skip",NULL};
-  char *envp[] = {"PATH=/bin",NULL};
+  char *const argv[] = {"--skip",NULL};
+  char *const envp[] = {"PATH=/bin",NULL};
   context_kload(&pcb[0],hello_fun,"x");
   context_uload(&pcb[1],"/bin/pal",argv,envp);
   //context_kload(&pcb[1],hello_fun,"y");
