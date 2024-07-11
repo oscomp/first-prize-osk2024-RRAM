@@ -12,7 +12,6 @@ void context_kload(PCB *pcb,void (*entry)(void *), void *arg){
 }
 
 void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const envp[]){
-  naive_uload(pcb,filename);
   int argc = 0,envc = 0;
   if(argv)while(argv[argc] != NULL)argc++;
   if(envp)while(envp[envc] != NULL)envc++;
@@ -45,6 +44,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   }
   ustack_end[argc + 2 + envc] = 0;
   pcb->cp->GPRx = (uintptr_t)ustack_end;
+  naive_uload(pcb,filename);
 }
 
 void switch_boot_pcb() {
