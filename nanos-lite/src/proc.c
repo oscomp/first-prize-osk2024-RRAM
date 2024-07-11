@@ -22,7 +22,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   Log("stack.start: %p, stack.end: %p", stack.start, stack.end);
   Log("heap.start: %p, head.end: %p", heap.start,heap.end);
   void *ustack_end = new_page(8);
-  assert(ustack_end != NULL);
+  Log("ustack.end: %p", ustack_end);
   // int count = 0;
   // count = sizeof(uintptr_t) * (envc + 1 + argc + 1 + 1);
   // for(int i = 0;i < argc ;i++){
