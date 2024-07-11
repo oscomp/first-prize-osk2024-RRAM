@@ -54,7 +54,7 @@ void init_proc() {
   char * argv[] = {"--skip",NULL};
   char * envp[] = {"PATH=/bin",NULL};
   context_kload(&pcb[0],hello_fun,"x");
-  context_uload(&pcb[1],"/bin/menu",argv,envp);
+  context_uload(&pcb[1],"/bin/exec-test",argv,envp);
   //context_kload(&pcb[1],hello_fun,"y");
   switch_boot_pcb();
   // load program here
