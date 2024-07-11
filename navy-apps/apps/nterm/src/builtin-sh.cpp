@@ -30,7 +30,6 @@ static void sh_handle_cmd(const char *cmd) {
     exit(0);
   }
   execvp(cmd,NULL);
-  perror("cmd");
 }
 
 void builtin_sh_run() {
