@@ -16,10 +16,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   int argc = 0,envc = 0;
   if(argv)while(argv[argc] != NULL)argc++;
   if(envp)while(envp[envc] != NULL)envc++;
-  Area stack;
-  stack.start = pcb->stack;
-  stack.end = pcb->stack + STACK_SIZE;
-  Log("stack.start: %p, stack.end: %p", stack.start, stack.end);
+  Log("stack.start: %p", pcb->stack);
   Log("heap.start: %p, head.end: %p", heap.start,heap.end);
   uintptr_t *ustack_end = new_page(8);
   uintptr_t string_space = (uintptr_t)ustack_end;
