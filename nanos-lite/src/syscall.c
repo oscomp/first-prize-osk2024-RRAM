@@ -70,5 +70,7 @@ int sys_gettimeofday(struct timeval *tv, struct timezone *tz){
 }
 
 void sys_execve(const char *filename, char *const argv[], char *const envp[]){
-  naive_uload(NULL, filename);
+  context_uload(current,filename,argv,envp);
+  //void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const envp[])
+  //naive_uload(NULL, filename);
 }
