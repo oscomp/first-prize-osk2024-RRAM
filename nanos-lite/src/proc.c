@@ -22,15 +22,16 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   //uintptr_t string_space = (uintptr_t)ustack_end;
   Log("ustack.end: %p", ustack_end);
   ustack_end[0] = argc;
-  for(int i = 0;i<argc;i++){
+  ustack_end[1] = (uintptr_t)filename;
+  for(int i = 1;i<argc + 1;i++){
     ustack_end[i+1] = (uintptr_t)argv[i];
   }
   printf("ustack_end = %p\n",ustack_end[1]);
-  ustack_end[argc + 1] = 0;
+  ustack_end[argc + 2] = 0;
   for(int i = 0;i<argc;i++){
-    ustack_end[argc+i+2] = (uintptr_t)envp[i];
+    ustack_end[argc+i+3] = (uintptr_t)envp[i];
   }
-  ustack_end[argc + 2 + envc] = 0;
+  ustack_end[argc + 3 + envc] = 0;
   Log("ustack_end = %p",ustack_end);
   pcb->cp->GPRx = (uintptr_t)ustack_end;
 }
