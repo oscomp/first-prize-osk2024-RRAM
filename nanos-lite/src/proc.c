@@ -26,7 +26,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
     printf("argv[%d] = %s\n",i,argv[i-1]);
     ustack_end -= len;
     strncpy((char *)ustack_end,argv[i - 1],len);
-    printf("%s",ustack_end);
+    printf("%p = %s",ustack_end,ustack_end);
   }
   ustack_end = (uintptr_t *)((uintptr_t)ustack_end & ~(sizeof(uintptr_t) - 1));
   //Log("ustack_end = %p",ustack_end);
