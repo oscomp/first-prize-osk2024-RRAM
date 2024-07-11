@@ -15,7 +15,7 @@ static const char *keyname[256] __attribute__((used)) = {
 };
 
 size_t serial_write(const void *buf, size_t offset, size_t len) {
-  //yield();
+  yield();
   char *outbuf = (char *)buf;
   for(size_t i = 0;i<len;i++){
     putch(outbuf[i]);
@@ -24,7 +24,7 @@ size_t serial_write(const void *buf, size_t offset, size_t len) {
 }
 
 size_t events_read(void *buf, size_t offset, size_t len) {
-  //yield();
+  yield();
   char *buf1 = "kd",*buf2 ="ku";
   AM_INPUT_KEYBRD_T key_event = io_read(AM_INPUT_KEYBRD);
   bool down = key_event.keydown;
@@ -52,7 +52,7 @@ size_t dispinfo_read(void *buf, size_t offset, size_t len) {
 }
 
 size_t fb_write(const void *buf, size_t offset, size_t len) {
-  //yield();
+  yield();
   AM_GPU_CONFIG_T cfg = io_read(AM_GPU_CONFIG);
   offset/=4;
   len/=4;
