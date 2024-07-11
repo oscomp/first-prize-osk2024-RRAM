@@ -16,7 +16,7 @@ void call_main(uintptr_t *args)
   // );
   // printf("SP register: 0x%08x\n", sp);
   // printf("A0 register: 0x%08x\n", a0);
-  printf("argv = %p %d\n", args, args[0]);
+  printf("argv = %p call_main = %p\n",args,call_main);
   int argc = args[0];
   char **argv = NULL, **envp = NULL;
   argv = args + 1;
