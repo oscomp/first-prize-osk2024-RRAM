@@ -27,7 +27,7 @@ void call_main(uintptr_t *args)
     printf("argv{ ");
     if (argv[i] != NULL)
     {
-      printf("%s,",argv[i]);
+      printf("%p,",argv[i]);
     }
     printf("}\n");
   }
