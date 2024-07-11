@@ -42,6 +42,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   for(int i = 0;i<argc;i++){
     ustack_end[i+1] = (uintptr_t)argv[i];
   }
+  printf("%s",ustack_end);
   ustack_end[argc + 1] = 0;
   for(int i = 0;i<argc;i++){
     ustack_end[argc+i+2] = (uintptr_t)envp[i];
