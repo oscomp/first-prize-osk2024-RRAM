@@ -12,7 +12,7 @@
 
 size_t ramdisk_read(void *buf, size_t offset, size_t len);
 
-uintptr_t loader(PCB *pcb, const char *filename) {
+static uintptr_t loader(PCB *pcb, const char *filename) {
   //TODO();
   int fd = fs_open(filename,0,0);
   Elf_Ehdr elf_head;
@@ -41,10 +41,9 @@ uintptr_t loader(PCB *pcb, const char *filename) {
 }
 
 void naive_uload(PCB *pcb, const char *filename) {
-  //AddrSpace addr;
+  AddrSpace addr;
   uintptr_t entry = loader(pcb, filename);
-  Context *cp = ucontext(NULL,(Area){pcb->stack,pcb->stack+STACK_SIZE},(void *)entry);
-  Log("entry = %p",entry);
+  Context *cp = ucontext(&addr,(Area){pcb->stack,pcb->stack+STACK_SIZE},(void *)entry);
   pcb->cp = cp;
   Log("Jump to entry = %p", entry);
   //((void(*)())entry) ();
