@@ -69,6 +69,7 @@ int vsnprintf(char *out, size_t n, const char *fmt, va_list ap) {
             *(out + count1) = '0' + digit;
             else 
             *(out + count1) = 'A' +digit;
+            panic_on(((*out + count1)>'F'),"should not send");
             count1++;
             arg %= disvisor;
             disvisor /= 16;
