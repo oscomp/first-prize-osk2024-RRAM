@@ -13,6 +13,7 @@ void context_kload(PCB *pcb,void (*entry)(void *), void *arg){
 
 void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const envp[]){
   int argc = 0,envc = 0;
+  naive_uload(pcb,filename);
   if(argv)while(argv[argc] != NULL)argc++;
   if(envp)while(envp[envc] != NULL)envc++;
   Log("stack.start: %p", pcb->stack);
@@ -26,7 +27,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
     strncpy((char *)ustack_end,argv[i - 1],len);
   }
   ustack_end = (uintptr_t *)((uintptr_t)ustack_end & ~(sizeof(uintptr_t) - 1));
-  Log("ustack_end = %p",ustack_end);
+  //Log("ustack_end = %p",ustack_end);
   for (int i = envc;i>0;i--){
     size_t len = strlen(envp[i - 1]) + 1;
     ustack_end -= len;
@@ -45,7 +46,6 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   }
   ustack_end[argc + 2 + envc] = 0;
   pcb->cp->GPRx = (uintptr_t)ustack_end;
-  naive_uload(pcb,filename);
 }
 
 void switch_boot_pcb() {
