@@ -7,15 +7,15 @@ int main(int argc, char *argv[], char *envp[]);
 extern char **environ;
 void call_main(uintptr_t *args)
 {
-  unsigned int sp, a0;
-  asm volatile(
-      "addi.w %0, $sp, 0\n\t" // 将sp寄存器的值加载到sp变量
-      "addi.w %1, $a0, 0\n\t" // 将a0寄存器的值加载到a0变量
-      : "=r"(sp), "=r"(a0)    // 输出操作数
-      :                       // 无输入操作数
-  );
-  printf("SP register: 0x%08x\n", sp);
-  printf("A0 register: 0x%08x\n", a0);
+  // unsigned int sp, a0;
+  // asm volatile(
+  //     "addi.w %0, $sp, 0\n\t" // 将sp寄存器的值加载到sp变量
+  //     "addi.w %1, $a0, 0\n\t" // 将a0寄存器的值加载到a0变量
+  //     : "=r"(sp), "=r"(a0)    // 输出操作数
+  //     :                       // 无输入操作数
+  // );
+  // printf("SP register: 0x%08x\n", sp);
+  // printf("A0 register: 0x%08x\n", a0);
   printf("argv = %p %d\n", args, args[0]);
   int argc = args[0];
   char **argv = NULL, **envp = NULL;
