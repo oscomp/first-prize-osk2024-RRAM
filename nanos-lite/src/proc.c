@@ -6,66 +6,81 @@ static PCB pcb[MAX_NR_PROC] __attribute__((used)) = {};
 static PCB pcb_boot = {};
 PCB *current = NULL;
 
-void context_kload(PCB *pcb,void (*entry)(void *), void *arg){
-  Context *cp = kcontext((Area){pcb->stack,pcb->stack+STACK_SIZE},entry,arg);
+void context_kload(PCB *pcb, void (*entry)(void *), void *arg)
+{
+  Context *cp = kcontext((Area){pcb->stack, pcb->stack + STACK_SIZE}, entry, arg);
   pcb->cp = cp;
 }
 
-void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const envp[]){
-  int argc = 0,envc = 0;
-  naive_uload(pcb,filename);
-  if(argv)while(argv[argc] != NULL)argc++;
-  if(envp)while(envp[envc] != NULL)envc++;
+void context_uload(PCB *pcb, const char *filename, char *const argv[], char *const envp[])
+{
+  int argc = 0, envc = 0;
+  naive_uload(pcb, filename);
+  if (argv)
+    while (argv[argc] != NULL)
+      argc++;
+  if (envp)
+    while (envp[envc] != NULL)
+      envc++;
   Log("stack.start: %p", pcb->stack);
-  Log("heap.start: %p, head.end: %p", heap.start,heap.end);
+  Log("heap.start: %p, head.end: %p", heap.start, heap.end);
   uintptr_t *ustack_end = new_page(8);
-  //uintptr_t string_space = (uintptr_t)ustack_end;
+  // uintptr_t string_space = (uintptr_t)ustack_end;
   Log("ustack.end: %p", ustack_end);
   ustack_end[0] = argc + 1;
   ustack_end[1] = (uintptr_t)filename;
-  for(int i = 0;i < argc + 1;i++){
-    ustack_end[i+2] = (uintptr_t)argv[i];
+  if(argc > 0){
+    for (int i = 0; i < argc + 1; i++)
+    {
+      ustack_end[i + 2] = (uintptr_t)argv[i];
+    }
   }
-  printf("ustack_end = %p\n",ustack_end[1]);
+  printf("ustack_end = %p\n", ustack_end[1]);
   ustack_end[argc + 2] = 0;
-  for(int i = 0;i<envc;i++){
-    ustack_end[argc+i+3] = (uintptr_t)envp[i];
+  for (int i = 0; i < envc; i++)
+  {
+    ustack_end[argc + i + 3] = (uintptr_t)envp[i];
   }
   ustack_end[argc + 3 + envc] = 0;
-  Log("ustack_end = %p",ustack_end);
+  Log("ustack_end = %p", ustack_end);
   pcb->cp->GPRx = (uintptr_t)ustack_end;
 }
 
-void switch_boot_pcb() {
+void switch_boot_pcb()
+{
   current = &pcb_boot;
 }
 
-void hello_fun(void *arg) {
+void hello_fun(void *arg)
+{
   int j = 1;
-  while (1) {
-    //if(j %100 == 0)Log("Hello World from Nanos-lite with arg '%s' for the %dth time!", (char *)arg, j);
-    j ++;
+  while (1)
+  {
+    // if(j %100 == 0)Log("Hello World from Nanos-lite with arg '%s' for the %dth time!", (char *)arg, j);
+    j++;
     yield();
   }
 }
 
-void init_proc() {
+void init_proc()
+{
   Log("Initializing processes...");
-  char * argv[] = {"/bin/base64",NULL};
-  char * envp[] = {"PATH=/bin",NULL};
-  context_kload(&pcb[0],hello_fun,"x");
-  context_uload(&pcb[1],"/bin/cat",argv,envp);
-  //context_kload(&pcb[1],hello_fun,"y");
+  char *argv[] = {"/bin/base64", NULL};
+  char *envp[] = {"PATH=/bin", NULL};
+  context_kload(&pcb[0], hello_fun, "x");
+  context_uload(&pcb[1], "/bin/cat", argv, envp);
+  // context_kload(&pcb[1],hello_fun,"y");
   switch_boot_pcb();
   // load program here
-  //naive_uload(NULL,"/bin/dummy");
+  // naive_uload(NULL,"/bin/dummy");
 }
 
-Context* schedule(Context *prev) {
+Context *schedule(Context *prev)
+{
   assert(current != NULL);
   assert(prev != NULL);
   current->cp = prev;
   current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
   return current->cp;
-  //return NULL;
+  // return NULL;
 }
