@@ -82,9 +82,6 @@ Context* schedule(Context *prev) {
   assert(prev != NULL);
   current->cp = prev;
   current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
-  for (int i = 0;i<32;i++){
-    Log("gpr[%d] = %p",i,current->cp->gpr[i]);
-  }
   return current->cp;
   //return NULL;
 }
