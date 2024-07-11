@@ -21,7 +21,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   uintptr_t *ustack_end = new_page(8);
   //uintptr_t string_space = (uintptr_t)ustack_end;
   Log("ustack.end: %p", ustack_end);
-  ustack_end[0] = argc;
+  ustack_end[0] = argc + 1;
   ustack_end[1] = (uintptr_t)filename;
   for(int i = 1;i<argc + 1;i++){
     ustack_end[i+1] = (uintptr_t)argv[i];
