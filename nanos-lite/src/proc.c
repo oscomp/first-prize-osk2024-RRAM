@@ -23,6 +23,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   Log("ustack.end: %p", ustack_end);
   for (int i = argc;i>0;i--){
     size_t len = strlen(argv[i - 1]) + 1;
+    printf("argv[i] = %s\n",i,argv);
     ustack_end -= len;
     strncpy((char *)ustack_end,argv[i - 1],len);
   }
