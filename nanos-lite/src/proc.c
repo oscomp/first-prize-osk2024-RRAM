@@ -20,7 +20,7 @@ void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const
   stack.start = pcb->stack;
   stack.end = pcb->stack + STACK_SIZE;
   Log("stack.start: %p, stack.end: %p", stack.start, stack.end);
-  Log("heap.start: %p, head.end: %p", heap.start,heap.end);
+  Log("heap.start: %08x, head.end: %p", heap.start,heap.end);
   // uintptr_t *to_put = heap.end;
   // for(int i = argc;i > 0;i--){
   //   size_t len = strlen(argv[i - 1]) + 1;
