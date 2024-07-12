@@ -26,7 +26,7 @@ void call_main(uintptr_t *args)
   environ = envp;
   for (int i = 0; i < argc; i++)
   {
-    printf("argv{ ");
+    printf("argv[%d]{ ",i);
     if (argv[i] != NULL)
     {
       printf("%s",argv[i]);
