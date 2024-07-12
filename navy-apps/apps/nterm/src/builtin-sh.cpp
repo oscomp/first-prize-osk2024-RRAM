@@ -32,15 +32,33 @@ static void sh_handle_cmd(const char *cmd) {
   //printf(cmd);
   //char *argv[] = {"/bin/base64",NULL};
   //char *envp[] = {"PATH=/bin",NULL};
-  char *argv[] = {"/bin/pal",NULL};
-  char *envp[] = {"PATH=/bin",NULL};
-  execve("/bin/dummy",argv,envp);
+  // char *argv[] = {"/bin/pal",NULL};
+  // char *envp[] = {"PATH=/bin",NULL};
+  // execve("/bin/dummy",argv,envp);
+  char nowcmd[200];
+  char *argv[20] = {nowcmd,NULL};
+  int count = 1;
+  strcpy(nowcmd,cmd);
+  char *end_place = NULL;
+  end_place = strchr(nowcmd,'\n');
+  char *now_place = nowcmd;
+  while(now_place < end_place){
+    if(*now_place == ' '){
+      argv[count] = now_place + 1;
+      count++;
+      *now_place = '\0';
+    }
+    now_place++;
+  }
+  *end_place = '\0';
+  execvp(nowcmd,argv);
   //execve(cmd,argv,envp);
 }
 
 void builtin_sh_run() {
   sh_banner();
   sh_prompt();
+  setenv("PATH","/bin",1);
   while (1) {
     SDL_Event ev;
     if (SDL_PollEvent(&ev)) {

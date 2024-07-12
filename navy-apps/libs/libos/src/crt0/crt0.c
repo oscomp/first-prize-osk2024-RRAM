@@ -24,15 +24,15 @@ void call_main(uintptr_t *args)
   argv = (char **)(args + 1);
   envp = (char **)(args + 1 + argc);
   environ = envp;
-  // for (int i = 0; i < argc; i++)
-  // {
-  //   printf("argv{ ");
-  //   if (argv[i] != NULL)
-  //   {
-  //     printf("%s",argv[i]);
-  //   }
-  //   printf("}\n");
-  // }
+  for (int i = 0; i < argc; i++)
+  {
+    printf("argv{ ");
+    if (argv[i] != NULL)
+    {
+      printf("%s",argv[i]);
+    }
+    printf("}\n");
+  }
   exit(main(argc, argv, envp));
   //exit(main(0,argv,envp));
   assert(0);
