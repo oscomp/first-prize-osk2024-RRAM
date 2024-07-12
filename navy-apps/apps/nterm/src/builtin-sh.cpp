@@ -29,6 +29,7 @@ static void sh_handle_cmd(const char *cmd) {
   else if(strncmp(cmd,"exit",4) == 0){
     exit(0);
   }
+  printf(cmd);
   execvp(cmd,"/bin/base64");
 }
 
