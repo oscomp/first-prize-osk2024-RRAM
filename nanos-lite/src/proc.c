@@ -35,7 +35,7 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
       ustack_end[i + 2] = (uintptr_t)argv[i];
     }
   }
-  //printf("ustack_end = %p\n", ustack_end[1]);
+  printf("ustack_end = %p\n", ustack_end[1]);
   ustack_end[argc + 2] = 0;
   for (int i = 0; i < envc; i++)
   {
