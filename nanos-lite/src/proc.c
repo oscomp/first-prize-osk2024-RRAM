@@ -68,7 +68,7 @@ void init_proc()
   char *argv[] = {"/bin/base64", NULL};
   char *envp[] = {"PATH=/bin", NULL};
   context_kload(&pcb[0], hello_fun, "x");
-  context_uload(&pcb[1], "/bin/cat", argv, envp);
+  context_uload(&pcb[1], "/bin/nemu", argv, envp);
   // context_kload(&pcb[1],hello_fun,"y");
   switch_boot_pcb();
   // load program here
