@@ -43,16 +43,16 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   if(argc > 0){
     for (int i = 0; i < argc + 1; i++)
     {
-      ustack_end[i + 2] = (uintptr_t)argv[i];
+      ustack_end[i + 1] = (uintptr_t)argv[i];
     }
   }
   printf("ustack_end = %p\n", ustack_end[1]);
-  ustack_end[argc + 2] = 0;
+  ustack_end[argc + 1] = 0;
   for (int i = 0; i < envc; i++)
   {
-    ustack_end[argc + i + 3] = (uintptr_t)envp[i];
+    ustack_end[argc + i + 2] = (uintptr_t)envp[i];
   }
-  ustack_end[argc + 3 + envc] = 0;
+  ustack_end[argc + 2 + envc] = 0;
   Log("ustack_end = %p", ustack_end);
   pcb->cp->GPRx = (uintptr_t)ustack_end;
 }
