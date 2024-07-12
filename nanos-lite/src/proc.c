@@ -39,7 +39,7 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   // uintptr_t string_space = (uintptr_t)ustack_end;
   Log("ustack.end: %p", ustack_end);
   ustack_end[0] = argc + 1;
-  ustack_end[1] = (uintptr_t)filename;
+  //ustack_end[1] = (uintptr_t)filename;
   if(argc > 0){
     for (int i = 0; i < argc + 1; i++)
     {
