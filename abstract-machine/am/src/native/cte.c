@@ -170,8 +170,8 @@ Context* kcontext(Area kstack, void (*entry)(void *), void *arg) {
   c->uc.uc_mcontext.gregs[REG_RIP] = (uintptr_t)__am_kcontext_start;
   c->uc.uc_mcontext.gregs[REG_RSP] = (uintptr_t)kstack.end;
 
-  int ret = sigemptyset(&(c->uc.uc_sigmask)); // enable interrupt
-  assert(ret == 0);
+  //int ret = sigemptyset(&(c->uc.uc_sigmask)); // enable interrupt
+  //assert(ret == 0);
 
   c->vm_head = NULL;
 

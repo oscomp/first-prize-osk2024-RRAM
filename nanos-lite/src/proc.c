@@ -12,6 +12,10 @@ void context_kload(PCB *pcb, void (*entry)(void *), void *arg)
   pcb->cp = cp;
 }
 
+void execve_context(const char *filename, char *const argv[], char *const envp[]){
+  context_uload(&pcb[1],filename,argv,envp);
+}
+
 void context_uload(PCB *pcb, const char *filename, char *const argv[], char *const envp[])
 {
   int argc = 0, envc = 0;
@@ -56,7 +60,7 @@ void hello_fun(void *arg)
   int j = 1;
   while (1)
   {
-    if(j %100 == 0)Log("Hello World from Nanos-lite with arg '%s' for the %dth time!", (char *)arg, j);
+    //if(j %100 == 0)Log("Hello World from Nanos-lite with arg '%s' for the %dth time!", (char *)arg, j);
     j++;
     yield();
   }
@@ -65,10 +69,12 @@ void hello_fun(void *arg)
 void init_proc()
 {
   Log("Initializing processes...");
-  char *argv[] = {"--skip", NULL};
-  char *envp[] = {"PATH=/bin", NULL};
+  //char *argv1[] = {"--skip", NULL};
+  //char *envp1[] = {"PATH=/bin", NULL};
+  char *argv2[] = {NULL};
+  char *envp2[] = {NULL};
   context_kload(&pcb[0], hello_fun, "x");
-  context_uload(&pcb[1], "/bin/pal", argv, envp);
+  context_uload(&pcb[1], "/bin/nterm", argv2, envp2);
   //context_kload(&pcb[1],hello_fun,"y");
   switch_boot_pcb();
   // load program here

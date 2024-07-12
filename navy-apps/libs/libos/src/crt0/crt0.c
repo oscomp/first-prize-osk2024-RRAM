@@ -18,6 +18,8 @@ void call_main(uintptr_t *args)
   // printf("A0 register: 0x%08x\n", a0);
   // printf("argv = %p call_main = %p\n",args,call_main);
   int argc = args[0];
+  printf("args = %p,%d\n",args);
+
   char **argv = NULL, **envp = NULL;
   argv = (char **)(args + 1);
   envp = (char **)(args + 1 + argc);
@@ -32,5 +34,6 @@ void call_main(uintptr_t *args)
   //   printf("}\n");
   // }
   exit(main(argc, argv, envp));
+  //exit(main(0,argv,envp));
   assert(0);
 }
