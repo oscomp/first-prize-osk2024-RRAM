@@ -71,10 +71,9 @@ int sys_gettimeofday(struct timeval *tv, struct timezone *tz){
 }
 
 void sys_execve(const char *filename, char *const argv[], char *const envp[]){
-  switch_boot_pcb();
   Log("execve %s",filename);
   execve_context(filename,argv,envp);
-  //context_uload(pcb[1],filename,argv,envp);
+  switch_boot_pcb();//context_uload(pcb[1],filename,argv,envp);
   yield();
   //void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const envp[])
   //naive_uload(NULL, filename);

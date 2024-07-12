@@ -30,9 +30,12 @@ static void sh_handle_cmd(const char *cmd) {
     exit(0);
   }
   //printf(cmd);
-  char *argv[] = {"/bin/base64",NULL};
+  //char *argv[] = {"/bin/base64",NULL};
+  //char *envp[] = {"PATH=/bin",NULL};
+  char *argv[] = {"/bin/pal",NULL};
   char *envp[] = {"PATH=/bin",NULL};
-  execve(cmd,argv,envp);
+  execve("/bin/dummy",argv,envp);
+  //execve(cmd,argv,envp);
 }
 
 void builtin_sh_run() {
