@@ -46,6 +46,6 @@ void naive_uload(PCB *pcb, const char *filename) {
   Context *cp = ucontext(NULL,(Area){pcb->stack,pcb->stack+STACK_SIZE},(void *)entry);
   pcb->cp = cp;
   Log("Jump to entry = %p", entry);
-  ((void(*)())entry) ();
+  //((void(*)())entry) ();
 }
 
