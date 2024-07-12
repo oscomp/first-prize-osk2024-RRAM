@@ -25,7 +25,7 @@ void execve_context(const char *filename, char *const argv[], char *const envp[]
 
 void context_uload(PCB *pcb, const char *filename, char *const argv[], char *const envp[])
 {
-  int argc = 0, envc = 0;
+  int argc = 1, envc = 0;
   naive_uload(pcb, filename);
   if (argv)
     while (argv[argc] != NULL)
@@ -38,7 +38,7 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   uintptr_t *ustack_end = new_page(8);
   // uintptr_t string_space = (uintptr_t)ustack_end;
   Log("ustack.end: %p", ustack_end);
-  ustack_end[0] = argc + 1;
+  ustack_end[0] = argc;
   //ustack_end[1] = (uintptr_t)filename;
   if(argc > 0){
     for (int i = 0; i < argc + 1; i++)
