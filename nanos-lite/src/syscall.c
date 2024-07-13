@@ -38,7 +38,8 @@ void do_syscall(Context *c) {
 
 int sys_exit(int code){
   Log("exit with code %d", code);
-  sys_execve("/bin/nterm",NULL,NULL);
+  char *argv[] = {NULL},*envp[] = {NULL};
+  sys_execve("/bin/nterm",argv,envp);
   //naive_uload(NULL, "/bin/menu");
   return 0;
 }

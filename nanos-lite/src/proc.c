@@ -25,11 +25,12 @@ void execve_context(const char *filename, char *const argv[], char *const envp[]
 
 void context_uload(PCB *pcb, const char *filename, char *const argv[], char *const envp[])
 {
-  int argc = 1, envc = 0;
+  int argc = 0, envc = 0;
   naive_uload(pcb, filename);
   if (argv)
     while (argv[argc] != NULL)
       argc++;
+      else argc = 1;
   if (envp)
     while (envp[envc] != NULL)
       envc++;
@@ -67,7 +68,7 @@ void hello_fun(void *arg)
   int j = 1;
   while (1)
   {
-    //if(j %100 == 0)Log("Hello World from Nanos-lite with arg '%s' for the %dth time!", (char *)arg, j);
+    if(j %1000000 == 0)Log("Hello World from Nanos-lite with arg '%s' for the %dth time!", (char *)arg, j);
     j++;
     yield();
   }

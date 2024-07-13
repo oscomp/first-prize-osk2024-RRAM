@@ -45,7 +45,7 @@ void init_fs() {
 int fs_open(const char *pathname, int flags,int mode){
   int choose = -1;
   for(int i = 0;i<sizeof(file_table);i++){
-    if(strcmp(pathname,file_table[i].name) == 0){
+    if(strncmp(pathname,file_table[i].name,strlen(file_table[i].name)) == 0){
       choose = i;
       break;
     }
