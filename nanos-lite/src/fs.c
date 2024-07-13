@@ -44,14 +44,15 @@ void init_fs() {
 
 int fs_open(const char *pathname, int flags,int mode){
   int choose = -1;
+  Log("pathname = %s",pathname);
   for(int i = 0;i<sizeof(file_table);i++){
-    if(strncmp(pathname,file_table[i].name,strlen(file_table[i].name)) == 0){
+    if(strcmp(pathname,file_table[i].name) == 0){
       choose = i;
       break;
     }
   }
-  if(choose == -1)assert(0);
-  else {
+  if(choose != -1)
+  {
     file_table[choose].now_offset = 0;
   }
   return choose;
