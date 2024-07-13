@@ -35,6 +35,6 @@ typedef struct {
   } inst;
 } loongarch32r_ISADecodeInfo;
 
-#define isa_mmu_check(vaddr, len, type) (MMU_DIRECT)
+//#define isa_mmu_check(vaddr, len, type) (MMU_DIRECT)
 
 #endif

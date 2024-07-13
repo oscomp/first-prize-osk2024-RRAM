@@ -13,7 +13,7 @@ else
 libam: ;
 endif
 
-default $(MAKECMDGOALS): libam libos
+default $(MAKECMDGOALS): libam
 	AM_HOME=$(NAVY_HOME) LIBS=libam $(MAKE) -C $(FCEUX_PATH) $(MAKECMDGOALS)
 
-.PHONY: libos libam default $(MAKECMDGOALS)
+.PHONY: libam default $(MAKECMDGOALS)

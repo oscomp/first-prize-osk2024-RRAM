@@ -72,6 +72,7 @@ size_t fs_read(int fd,void *buf,size_t len){
   else
   len = file_table[fd].read(buf,disk_off+now_off,len);
   file_table[fd].now_offset += len;
+  if(fd > 5)Log("read fd = %d,len = %d",fd,len);
   return len;
 }
 
@@ -105,6 +106,7 @@ size_t fs_lseek(int fd,size_t offset,int whence){
     file_table[fd].now_offset = file_table[fd].size + offset;
     break;
   } 
+  if(fd > 5)Log("lseek fd = %d,offset = %d",fd,offset);
   return file_table[fd].now_offset;
 }
 
