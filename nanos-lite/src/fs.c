@@ -50,7 +50,7 @@ int fs_open(const char *pathname, int flags,int mode){
       break;
     }
   }
-  if(choose == -1)panic("No available file\n");
+  if(choose == -1)assert(0);
   else {
     file_table[choose].now_offset = 0;
   }
