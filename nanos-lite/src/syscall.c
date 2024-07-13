@@ -12,7 +12,7 @@ size_t sys_write(int fs,void *buffer,size_t length);
 int sys_close(int fs);
 size_t sys_lseek(int fs,size_t offset, int whence);
 int sys_gettimeofday(struct timeval *tv, struct timezone *tz);
-void sys_execve(const char *filename, char *const argv[], char *const envp[]);
+int sys_execve(const char *filename, char *const argv[], char *const envp[]);
 
 void do_syscall(Context *c) {
   uintptr_t a[4],ret = 0;
@@ -30,7 +30,7 @@ void do_syscall(Context *c) {
     case SYS_lseek:ret = sys_lseek((int)a[1],(size_t)a[2],(int)a[3]);break;
     case SYS_brk:ret = 0;break;
     case SYS_gettimeofday:ret = sys_gettimeofday((struct timeval *)a[1],(struct timezone *)a[2]);break;
-    case SYS_execve:sys_execve((const char *)a[1],(char *const *)a[2],(char *const *)a[3]);break;
+    case SYS_execve:ret = sys_execve((const char *)a[1],(char *const *)a[2],(char *const *)a[3]);break;
     default: panic("Unhandled syscall ID = %d", a[0]);
   }
   c->GPRx = ret;
@@ -71,11 +71,13 @@ int sys_gettimeofday(struct timeval *tv, struct timezone *tz){
   return 0;
 }
 
-void sys_execve(const char *filename, char *const argv[], char *const envp[]){
+int sys_execve(const char *filename, char *const argv[], char *const envp[]){
   Log("execve %s",filename);
-  execve_context(filename,argv,envp);
+  int ret = execve_context(filename,argv,envp);
+  if(ret == -1)return -1;
   switch_boot_pcb();//context_uload(pcb[1],filename,argv,envp);
   yield();
+  return -1;
   //void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const envp[])
   //naive_uload(NULL, filename);
 }

@@ -13,14 +13,16 @@ void context_kload(PCB *pcb, void (*entry)(void *), void *arg)
   pcb->cp = cp;
 }
 
-void execve_context(const char *filename, char *const argv[], char *const envp[]){
+int execve_context(const char *filename, char *const argv[], char *const envp[]){
   if(fs_open(filename,0,0) == -1){
     Log("not existed %s",filename);
+    return -1;
   }
   if(current == &pcb[0])Log("current = 0\n");
   if(current == &pcb[1])Log("current = 1\n");
   memset(current,0,sizeof(PCB));
   context_uload(current,filename,argv,envp);
+  return 0;
 }
 
 void context_uload(PCB *pcb, const char *filename, char *const argv[], char *const envp[])
@@ -68,7 +70,7 @@ void hello_fun(void *arg)
   int j = 1;
   while (1)
   {
-    if(j %1000000 == 0)Log("Hello World from Nanos-lite with arg '%s' for the %dth time!", (char *)arg, j);
+    if(j %100000 == 0)Log("Hello World from Nanos-lite with arg '%s' for the %dth time!", (char *)arg, j);
     j++;
     yield();
   }

@@ -1,6 +1,7 @@
 #include <nterm.h>
 #include <stdarg.h>
 #include <unistd.h>
+#include <stdlib.h>
 #include <SDL.h>
 #include <fcntl.h>
 
@@ -52,14 +53,20 @@ static void sh_handle_cmd(const char *cmd) {
     now_place++;
   }
   *end_place = '\0';
-  execvp(nowcmd,argv);
+  int ret = 0;
+  ret = execvp(nowcmd,argv);
+  if(ret == -1){
+    setenv("PATH","/usr/bin",1);
+    execvp(nowcmd,argv);
+    setenv("PATH","/bin",1);
+  }
   //execve(cmd,argv,envp);
 }
 
 void builtin_sh_run() {
   sh_banner();
   sh_prompt();
-  setenv("PATH","/bin:/usr/bin",1);
+  setenv("PATH","/bin",1);
   while (1) {
     SDL_Event ev;
     if (SDL_PollEvent(&ev)) {

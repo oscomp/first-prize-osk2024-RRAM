@@ -45,7 +45,8 @@ void init_fs() {
 int fs_open(const char *pathname, int flags,int mode){
   int choose = -1;
   Log("pathname = %s",pathname);
-  for(int i = 0;i<sizeof(file_table);i++){
+  //int n = strlen(pathname);
+  for(int i = 0;i<sizeof(file_table)/sizeof(Finfo);i++){
     if(strcmp(pathname,file_table[i].name) == 0){
       choose = i;
       break;
@@ -55,6 +56,7 @@ int fs_open(const char *pathname, int flags,int mode){
   {
     file_table[choose].now_offset = 0;
   }
+  Log("choose = %d",choose);
   return choose;
 }
 
