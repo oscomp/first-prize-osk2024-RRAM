@@ -44,7 +44,7 @@ int isa_mmu_check(vaddr_t vaddr, int len, int type){
 paddr_t isa_mmu_translate(vaddr_t vaddr, int len, int type) {
   int ret = isa_mmu_check(vaddr,len,type);
   if(ret == LA_MMU_DIRECT)return vaddr;
-  if(ret == LA_MMU_TRANSLATE_HIGH || LA_MMU_TRANSLATE_LOW){
+  if(ret == LA_MMU_TRANSLATE_HIGH || ret == LA_MMU_TRANSLATE_LOW){
     word_t reg_value = ret == LA_MMU_TRANSLATE_HIGH ? cpu.csr.PGDL:cpu.csr.PGDH;
     word_t PGD_addr = reg_value & PAGE_MASK;
     word_t PTE_addr = paddr_read(PGD_addr,4);
