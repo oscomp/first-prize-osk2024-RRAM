@@ -19,7 +19,7 @@
 #include <common.h>
 
 typedef struct{
-  word_t CRMD,PRMD,ESTAT,ERA,EENTRY,SAVE0,SAVE1,SAVE2,SAVE3;                         
+  word_t CRMD,PRMD,ESTAT,ERA,EENTRY,SAVE0,SAVE1,SAVE2,SAVE3,PGDL,PGDH;                         
 } CSR;
 
 typedef struct {
