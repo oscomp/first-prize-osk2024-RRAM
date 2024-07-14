@@ -29,14 +29,14 @@ enum { LA_MMU_DIRECT, LA_MMU_TRANSLATE_HIGH,LA_MMU_TRANSLATE_LOW, LA_MMU_FAIL };
 #define CSR_CRMD_DA_MASK 0x8
 
 int isa_mmu_check(vaddr_t vaddr, int len, int type){
-  if(vaddr > MMIO_space.start && vaddr + len < MMIO_space.end)return LA_MMU_DIRECT;
+  if(vaddr >= MMIO_space.start && vaddr + len <= MMIO_space.end)return LA_MMU_DIRECT;
   if(cpu.csr.CRMD & CSR_CRMD_PG_MASK){
-    if(vaddr > User_space.start && vaddr + len < User_space.end)return LA_MMU_TRANSLATE_LOW;
-    if(vaddr > Kernel_space.start && vaddr + len < Kernel_space.end)return LA_MMU_TRANSLATE_HIGH;
+    if(vaddr >= User_space.start && vaddr + len <= User_space.end)return LA_MMU_TRANSLATE_LOW;
+    if(vaddr >= Kernel_space.start && vaddr + len <= Kernel_space.end)return LA_MMU_TRANSLATE_HIGH;
   }
   if(cpu.csr.CRMD & CSR_CRMD_DA_MASK) {
-    if(vaddr > User_space.start && vaddr + len < User_space.end)return LA_MMU_DIRECT;
-    if(vaddr > Kernel_space.start && vaddr + len < Kernel_space.end)return LA_MMU_DIRECT;
+    if(vaddr >= User_space.start && vaddr + len <= User_space.end)return LA_MMU_DIRECT;
+    if(vaddr >= Kernel_space.start && vaddr + len <= Kernel_space.end)return LA_MMU_DIRECT;
   }
   return LA_MMU_FAIL;
 }
