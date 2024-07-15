@@ -46,18 +46,18 @@ paddr_t isa_mmu_translate(vaddr_t vaddr, int len, int type) {
   if(ret == LA_MMU_DIRECT)return vaddr;
   if(ret == LA_MMU_TRANSLATE_HIGH || ret == LA_MMU_TRANSLATE_LOW){
     word_t reg_value = ret == LA_MMU_TRANSLATE_LOW ? cpu.csr.PGDL:cpu.csr.PGDH;
-    Log("Regvalue = %x,vaddr = %x type = %d",reg_value,vaddr,type);
-    Log("CSR.PGDL = %x,CSR.PGDH = %x",cpu.csr.PGDL,cpu.csr.PGDH);
+    //Log("Regvalue = %x,vaddr = %x type = %d",reg_value,vaddr,type);
+    //Log("CSR.PGDL = %x,CSR.PGDH = %x",cpu.csr.PGDL,cpu.csr.PGDH);
     word_t PGD_addr = reg_value & 0xfffff000;
-    Log("PGD = %x",PGD_addr);
+    //Log("PGD = %x",PGD_addr);
     word_t PPN0 = (vaddr >> 22);
     word_t PPN1 = ((vaddr >> 12) & 0x3ff); 
-    printf("PPN0 = %x,PPN1 = %x",PPN0,PPN1);
+    //printf("PPN0 = %x,PPN1 = %x",PPN0,PPN1);
     word_t PTE_addr = paddr_read((PGD_addr | (PPN0 << 2) ),4);
-    Log("PTE = %x",PTE_addr);
+    //Log("PTE = %x",PTE_addr);
     word_t paddr_high = paddr_read((PTE_addr | (PPN1 << 2) ),4);
     word_t paddr = ((paddr_high >> 12) << 12) | (vaddr & PAGE_MASK);
-    Log("paddr = %x",paddr);
+    //Log("paddr = %x",paddr);
     return paddr;
   }
   if(ret == LA_MMU_FAIL){
