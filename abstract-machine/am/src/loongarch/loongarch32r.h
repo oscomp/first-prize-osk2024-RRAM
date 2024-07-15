@@ -13,6 +13,8 @@ static inline void outl(uintptr_t addr, uint32_t data) { *(volatile uint32_t *)a
 
 #define PTE_V 0x1
 #define PTE_D 0x2
+#define PTE_P 0x80
+#define PTE_W 0x100
 
 // Page directory and page table constants
 #define PTXSHFT   12      // Offset of PTX in a linear address

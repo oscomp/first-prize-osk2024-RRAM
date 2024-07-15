@@ -1,46 +1,113 @@
 #include <am.h>
 #include <nemu.h>
+#include <klib.h>
 
 #define USER_SPACE RANGE(0x40000000, 0x80000000)
 
-static void* (*pgalloc_usr)(int) = NULL;
-static void (*pgfree_usr)(void*) = NULL;
+static void *(*pgalloc_usr)(int) = NULL;
+static void (*pgfree_usr)(void *) = NULL;
 static int vme_enable = 0;
 static PTE *cur_pdir = NULL;
+static AddrSpace kas = {};
+static Area Kernel_space = {(void *)0x80000000,(void *)0x88000000};
+//User_space = {(void *)0x40000000, (void *)0x80000000}, MMIO_space = {(void *)0xa0000000, (void *)0xb0000000}, 
+static inline void set_CRMD()
+{
+  uintptr_t mode = 0;
+  asm volatile("csrrd %0, 0x0" : : "rw"(mode));
+  printf("mode = %x\n", mode);
+  mode = ((mode & ~0x8) | 0x10);
+  printf("mode = %x\n", mode);
+  asm volatile("csrwr %0,0x0" : : "rw"(mode));
+}
 
-bool vme_init(void* (*pgalloc_f)(int), void (*pgfree_f)(void*)) {
+static inline void set_PGDL(void *pdir)
+{
+  uintptr_t mode = (uintptr_t)pdir;
+  asm volatile("csrwr %0, 0x19" : : "r"(mode & 0xfffff000));
+}
+
+static inline uintptr_t get_PGDL()
+{
+  uintptr_t PGDL;
+  asm volatile("csrrd %0, 0x19" : : "r"(PGDL));
+  return PGDL;
+}
+
+static inline void set_PGDH(void *pdir)
+{
+  uintptr_t mode = (uintptr_t)pdir;
+  asm volatile("csrwr %0, 0x1a" : : "r"(mode & 0xfffff000));
+}
+
+static inline uintptr_t get_PGDH()
+{
+  uintptr_t PGDH;
+  asm volatile("csrrd %0, 0x1a" : : "r"(PGDH));
+  return PGDH;
+}
+
+bool vme_init(void *(*pgalloc_f)(int), void (*pgfree_f)(void *))
+{
   pgalloc_usr = pgalloc_f;
   pgfree_usr = pgfree_f;
+  set_CRMD();
+  kas.ptr = pgalloc_f(PGSIZE);
+  memset(kas.ptr,0,PGSIZE);
+  void *va = Kernel_space.start;
+  for (; va < Kernel_space.end; va += PGSIZE)
+  {
+    map(&kas, va, va, 0);
+  }
+  set_PGDH(kas.ptr);
+  set_PGDL(kas.ptr);
   vme_enable = 1;
   return true;
 }
 
-void protect(AddrSpace *as) {
-  as->ptr = (PTE*)(pgalloc_usr(PGSIZE));
+void protect(AddrSpace *as)
+{
+  as->ptr = (PTE *)(pgalloc_usr(PGSIZE));
   as->pgsize = PGSIZE;
   as->area = USER_SPACE;
 }
 
-void unprotect(AddrSpace *as) {
+void unprotect(AddrSpace *as)
+{
 }
 
-void __am_get_cur_as(Context *c) {
+void __am_get_cur_as(Context *c)
+{
   c->pdir = (vme_enable ? cur_pdir : NULL);
 }
 
-void __am_switch(Context *c) {
-  if (vme_enable && c->pdir != NULL) {
+void __am_switch(Context *c)
+{
+  if (vme_enable && c->pdir != NULL)
+  {
     cur_pdir = c->pdir;
   }
 }
 
-void map(AddrSpace *as, void *va, void *pa, int prot) {
+void map(AddrSpace *as, void *va, void *pa, int prot)
+{
+  uintptr_t vaddr = (uintptr_t)va,paddr = (uintptr_t)pa;
+  int32_t PPN0 = PDX(vaddr);
+  int32_t PPN1 = PTX(vaddr);
+  int32_t *PGD_addr = (int32_t *)((uintptr_t)(as->ptr) | PPN0);
+  int32_t *PTE_addr = (int32_t *)*PGD_addr;
+  if(PTE_addr == 0){
+    *PGD_addr = (uintptr_t)pgalloc_usr(PGSIZE);
+  }
+  PTE_addr = (void *)((uintptr_t)PTE_addr | PPN1);
+  *(PTE_addr) = (paddr & 0xfffff000) | PTE_P | PTE_D;
 }
 
-Context *ucontext(AddrSpace *as, Area kstack, void *entry) {
+Context *ucontext(AddrSpace *as, Area kstack, void *entry)
+{
   Context *c = (Context *)(kstack.end - sizeof(Context));
-  //memset(c, 0, sizeof(Context));
+  // memset(c, 0, sizeof(Context));
   c->era = (uintptr_t)entry;
-  //c->GPRx = (uintptr_t)kstack.end;
+  // c->GPRx = (uintptr_t)kstack.end;
   return c;
 }
