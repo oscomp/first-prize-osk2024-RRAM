@@ -53,8 +53,10 @@ bool vme_init(void *(*pgalloc_f)(int), void (*pgfree_f)(void *))
   pgfree_usr = pgfree_f;
   set_CRMD();
   kas.ptr = pgalloc_f(PGSIZE);
-  memset(kas.ptr,0,PGSIZE);
+  //memset(kas.ptr,0,PGSIZE);
+  printf("here\n");
   void *va = Kernel_space.start;
+  printf("here\n");
   for (; va < Kernel_space.end; va += PGSIZE)
   {
     map(&kas, va, va, 0);
