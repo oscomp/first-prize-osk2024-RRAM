@@ -99,6 +99,7 @@ void map(AddrSpace *as, void *va, void *pa, int prot)
   int32_t *PTE_addr = (int32_t *)*PGD_addr;
   printf("va = %p,pa = %p\n",va,pa);
   if(PTE_addr == 0){
+    printf("here");
     *PGD_addr = (uintptr_t)pgalloc_usr(PGSIZE);
     PTE_addr = (int32_t *)*PGD_addr;
   }
