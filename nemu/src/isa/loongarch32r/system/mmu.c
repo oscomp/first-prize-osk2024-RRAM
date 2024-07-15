@@ -53,9 +53,9 @@ paddr_t isa_mmu_translate(vaddr_t vaddr, int len, int type) {
     word_t PPN0 = (vaddr >> 22);
     word_t PPN1 = ((vaddr >> 12) & PAGE_MASK); 
     printf("PPN0 = %x,PPN1 = %x\n",PPN0,PPN1);
-    word_t PTE_addr = paddr_read((PGD_addr | (PPN0 << 2) ),4);
+    word_t PTE_addr = paddr_read(((PGD_addr & 0xfffff000) | (PPN0 << 2) ),4);
     Log("PTE = %x",PTE_addr);
-    word_t paddr_high = paddr_read((PTE_addr | (PPN1 << 2) ),4);
+    word_t paddr_high = paddr_read(((PTE_addr & 0xfffff000) | (PPN1 << 2) ),4);
     word_t paddr = ((paddr_high >> 12) << 12) | (vaddr & PAGE_MASK);
     Log("paddr = %x",paddr);
     return paddr;
