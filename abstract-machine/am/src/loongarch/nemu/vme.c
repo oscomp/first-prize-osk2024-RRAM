@@ -95,15 +95,15 @@ void map(AddrSpace *as, void *va, void *pa, int prot)
   int32_t PPN0 = PDX(vaddr);
   int32_t PPN1 = PTX(vaddr);
   int32_t *PGD_addr = (int32_t *)((uintptr_t)(as->ptr) | PPN0);
-  printf("PGD_addr = %p\n",PGD_addr);
+  //printf("PGD_addr = %p\n",PGD_addr);
   int32_t *PTE_addr = (int32_t *)*PGD_addr;
-  printf("PTE_addr = %p\n",PTE_addr);
+  //printf("PTE_addr = %p\n",PTE_addr);
   if(PTE_addr == 0){
     *PGD_addr = (uintptr_t)pgalloc_usr(PGSIZE);
     PTE_addr = (int32_t *)*PGD_addr;
   }
   PTE_addr = (void *)((uintptr_t)PTE_addr | PPN1);
-  printf("PTE_addr = %p\n",PTE_addr);
+  //printf("PTE_addr = %p\n",PTE_addr);
   *(PTE_addr) = (paddr & 0xfffff000) | PTE_P | PTE_D;
 }
 
