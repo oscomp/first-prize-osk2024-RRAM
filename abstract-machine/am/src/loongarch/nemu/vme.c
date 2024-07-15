@@ -25,6 +25,7 @@ static void set_PGDL(void *pdir)
 {
   uintptr_t mode = (uintptr_t)pdir;
   asm volatile("csrwr %0, 0x19" : : "r"(mode & 0xfffff000));
+  mode = 1;
 }
 
 static inline uintptr_t get_PGDL()
@@ -38,6 +39,7 @@ static void set_PGDH(void *pdir)
 {
   uintptr_t mode = (uintptr_t)pdir;
   asm volatile("csrwr %0, 0x1a" : : "r"(mode & 0xfffff000));
+  mode = 1;
 }
 
 static inline uintptr_t get_PGDH()
