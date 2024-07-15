@@ -9,7 +9,7 @@ static void (*pgfree_usr)(void *) = NULL;
 static int vme_enable = 0;
 static PTE *cur_pdir = NULL;
 static AddrSpace kas = {};
-static Area Kernel_space = {(void *)0x80000000,(void *)0x83000000};
+static Area Kernel_space = {(void *)0x80000000,(void *)0x88000000};
 //User_space = {(void *)0x40000000, (void *)0x80000000}, MMIO_space = {(void *)0xa0000000, (void *)0xb0000000}, 
 static inline void set_CRMD()
 {
@@ -96,8 +96,8 @@ void map(AddrSpace *as, void *va, void *pa, int prot)
   uintptr_t vaddr = (uintptr_t)va,paddr = (uintptr_t)pa;
   int32_t PPN0 = PDX(vaddr);
   int32_t PPN1 = PTX(vaddr);
-  int32_t *PGD_addr = (int32_t *)(((uintptr_t)(as->ptr) & 0xfffff000)| (PPN0 << 2));
-  printf("PGD_addr = %p\n",PGD_addr);
+  int32_t *PGD_addr = (int32_t *)((uintptr_t)(as->ptr) | (PPN0 << 2));
+  //printf("PGD_addr = %p\n",PGD_addr);
   int32_t *PTE_addr = (int32_t *)*PGD_addr;
   //printf("va = %p,pa = %p\n",va,pa);
   if(PTE_addr == 0){
@@ -105,10 +105,10 @@ void map(AddrSpace *as, void *va, void *pa, int prot)
     *PGD_addr = (uintptr_t)pgalloc_usr(PGSIZE);
     PTE_addr = (int32_t *)*PGD_addr;
   }
-  PTE_addr = (void *)(((uintptr_t)(*PGD_addr) & 0xfffff00) | (PPN1 << 2));
+  PTE_addr = (void *)((uintptr_t)PTE_addr | (PPN1 << 2));
   //printf("PGD_addr = %p\n",PGD_addr);
+  //printf("PTE_addr = %p\n",PTE_addr);
   *(PTE_addr) = (paddr & 0xfffff000) | PTE_P | PTE_D;
-  printf("PTE_addr = %p *paddr = %p\n",PTE_addr,*PTE_addr);
 }
 
 Context *ucontext(AddrSpace *as, Area kstack, void *entry)
