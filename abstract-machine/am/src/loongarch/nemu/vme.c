@@ -9,7 +9,7 @@ static void (*pgfree_usr)(void *) = NULL;
 static int vme_enable = 0;
 static PTE *cur_pdir = NULL;
 static AddrSpace kas = {};
-static Area Kernel_space = {(void *)0x80000000,(void *)0x88000000};
+static Area Kernel_space = {(void *)0x80000000,(void *)0x83000000};
 //User_space = {(void *)0x40000000, (void *)0x80000000}, MMIO_space = {(void *)0xa0000000, (void *)0xb0000000}, 
 static inline void set_CRMD()
 {
