@@ -51,7 +51,6 @@ bool vme_init(void *(*pgalloc_f)(int), void (*pgfree_f)(void *))
 {
   pgalloc_usr = pgalloc_f;
   pgfree_usr = pgfree_f;
-  set_CRMD();
   kas.ptr = pgalloc_f(PGSIZE);
   //memset(kas.ptr,0,PGSIZE);
   printf("here\n");
@@ -63,6 +62,7 @@ bool vme_init(void *(*pgalloc_f)(int), void (*pgfree_f)(void *))
   }
   set_PGDH(kas.ptr);
   set_PGDL(kas.ptr);
+  set_CRMD();
   vme_enable = 1;
   return true;
 }
