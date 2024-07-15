@@ -15,9 +15,9 @@ static inline void set_CRMD()
 {
   uintptr_t mode = 0;
   asm volatile("csrrd %0, 0x0" : : "rw"(mode));
-  printf("mode = %x\n", mode);
+  printf("mode = %p\n", mode);
   mode = ((mode & ~0x8) | 0x10);
-  printf("mode = %x\n", mode);
+  printf("mode = %p\n", mode);
   asm volatile("csrwr %0,0x0" : : "rw"(mode));
 }
 
