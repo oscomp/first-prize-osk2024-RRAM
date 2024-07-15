@@ -54,12 +54,10 @@ bool vme_init(void *(*pgalloc_f)(int), void (*pgfree_f)(void *))
   kas.ptr = pgalloc_f(PGSIZE);
   //memset(kas.ptr,0,PGSIZE);
   void *va = Kernel_space.start;
-  printf("here\n");
   for (; va < Kernel_space.end; va += PGSIZE)
   {
     map(&kas, va, va, 0);
   }
-  printf("here\n");
   set_PGDH(kas.ptr);
   set_PGDL(kas.ptr);
   set_CRMD();
@@ -97,11 +95,15 @@ void map(AddrSpace *as, void *va, void *pa, int prot)
   int32_t PPN0 = PDX(vaddr);
   int32_t PPN1 = PTX(vaddr);
   int32_t *PGD_addr = (int32_t *)((uintptr_t)(as->ptr) | PPN0);
+  printf("PGD_addr = %x",PGD_addr);
   int32_t *PTE_addr = (int32_t *)*PGD_addr;
+  printf("PTE_addr = %x",PTE_addr);
   if(PTE_addr == 0){
     *PGD_addr = (uintptr_t)pgalloc_usr(PGSIZE);
+    PTE_addr = (int32_t *)*PGD_addr;
   }
   PTE_addr = (void *)((uintptr_t)PTE_addr | PPN1);
+  printf("PTE_addr = %x",PTE_addr);
   *(PTE_addr) = (paddr & 0xfffff000) | PTE_P | PTE_D;
 }
 
