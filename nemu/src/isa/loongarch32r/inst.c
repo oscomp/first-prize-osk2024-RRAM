@@ -89,6 +89,7 @@ static void write_csr(uint32_t csr, uint32_t val){
     default:
       panic("write but Not this CSR %x",csr);
   }
+  Log("Write to CSR %d val = %x",csr,val);
 }
 
 static word_t read_csr(uint32_t csr){
