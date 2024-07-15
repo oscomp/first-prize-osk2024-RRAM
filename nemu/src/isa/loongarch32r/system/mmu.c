@@ -57,7 +57,7 @@ paddr_t isa_mmu_translate(vaddr_t vaddr, int len, int type) {
     Log("PTE = %x",PTE_addr);
     word_t paddr_high = paddr_read((PTE_addr | (PPN1 << 2) ),4);
     Log("paddr = %x",PTE_addr);
-    return (paddr_high & PAGE_MASK) | (vaddr & (~PAGE_MASK));
+    return (paddr_high & (~PAGE_MASK)) | (vaddr & PAGE_MASK);
   }
   if(ret == LA_MMU_FAIL){
     Log("PC = %x,vaddr = %x",cpu.pc,vaddr);
