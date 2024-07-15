@@ -86,8 +86,9 @@ static void write_csr(uint32_t csr, uint32_t val){
     case CSR_SAVE3: 
       WRITE_CSR_FIELD(SAVE3,val);
       break;
+    default:
+      panic("write but Not this CSR %x",csr);
   }
-  panic("write but Not this CSR %x",csr);
 }
 
 static word_t read_csr(uint32_t csr){
