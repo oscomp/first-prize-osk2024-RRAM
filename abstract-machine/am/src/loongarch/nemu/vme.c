@@ -21,7 +21,7 @@ static inline void set_CRMD()
   asm volatile("csrwr %0,0x0" : : "rw"(mode));
 }
 
-static inline void set_PGDL(void *pdir)
+static void set_PGDL(void *pdir)
 {
   uintptr_t mode = (uintptr_t)pdir;
   asm volatile("csrwr %0, 0x19" : : "r"(mode & 0xfffff000));
@@ -34,7 +34,7 @@ static inline uintptr_t get_PGDL()
   return PGDL;
 }
 
-static inline void set_PGDH(void *pdir)
+static void set_PGDH(void *pdir)
 {
   uintptr_t mode = (uintptr_t)pdir;
   asm volatile("csrwr %0, 0x1a" : : "r"(mode & 0xfffff000));
