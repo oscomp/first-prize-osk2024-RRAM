@@ -20,15 +20,18 @@
 
 word_t vaddr_ifetch(vaddr_t addr, int len) {
   paddr_t paddr = isa_mmu_translate(addr,len,MEM_TYPE_IFETCH);
+  assert(paddr == addr);
   return paddr_read(paddr, len);
 }
 
 word_t vaddr_read(vaddr_t addr, int len) {
   paddr_t paddr = isa_mmu_translate(addr,len,MEM_TYPE_READ);
+  assert(paddr == addr);
   return paddr_read(paddr, len);
 }
 
 void vaddr_write(vaddr_t addr, int len, word_t data) {
   paddr_t paddr = isa_mmu_translate(addr,len,MEM_TYPE_WRITE);
+  assert(paddr == addr);
   paddr_write(paddr, len, data);
 }
