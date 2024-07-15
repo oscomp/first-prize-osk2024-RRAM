@@ -105,7 +105,7 @@ void map(AddrSpace *as, void *va, void *pa, int prot)
     *PGD_addr = (uintptr_t)pgalloc_usr(PGSIZE);
     PTE_addr = (int32_t *)*PGD_addr;
   }
-  PTE_addr = (void *)(((uintptr_t)(PTE_addr) & 0xfffff00) | (PPN1 << 2));
+  PTE_addr = (void *)(((uintptr_t)(PGD_addr) & 0xfffff00) | (PPN1 << 2));
   //printf("PGD_addr = %p\n",PGD_addr);
   *(PTE_addr) = (paddr & 0xfffff000) | PTE_P | PTE_D;
   printf("PTE_addr = %p *paddr = %p\n",PTE_addr,*PTE_addr);
