@@ -44,7 +44,7 @@ void init_fs() {
 
 int fs_open(const char *pathname, int flags,int mode){
   int choose = -1;
-  Log("pathname = %s",pathname);
+  //Log("pathname = %s",pathname);
   //int n = strlen(pathname);
   for(int i = 0;i<sizeof(file_table)/sizeof(Finfo);i++){
     if(strcmp(pathname,file_table[i].name) == 0){
@@ -56,7 +56,7 @@ int fs_open(const char *pathname, int flags,int mode){
   {
     file_table[choose].now_offset = 0;
   }
-  Log("choose = %d",choose);
+  //Log("choose = %d",choose);
   return choose;
 }
 
@@ -72,7 +72,7 @@ size_t fs_read(int fd,void *buf,size_t len){
   else
   len = file_table[fd].read(buf,disk_off+now_off,len);
   file_table[fd].now_offset += len;
-  if(fd > 5)Log("read fd = %d,len = %d",fd,len);
+  //if(fd > 5)Log("read fd = %d,len = %d",fd,len);
   return len;
 }
 
@@ -106,7 +106,7 @@ size_t fs_lseek(int fd,size_t offset,int whence){
     file_table[fd].now_offset = file_table[fd].size + offset;
     break;
   } 
-  if(fd > 5)Log("lseek fd = %d,offset = %d",fd,offset);
+  //if(fd > 5)Log("lseek fd = %d,offset = %d",fd,offset);
   return file_table[fd].now_offset;
 }
 
