@@ -59,9 +59,9 @@ bool vme_init(void *(*pgalloc_f)(int), void (*pgfree_f)(void *))
     map(&kas, va, va, 0);
   }
   set_PGDH(kas.ptr);
-  //printf("kas.ptr = %p\n",kas.ptr);
+  printf("kas.ptr = %p\n",kas.ptr);
   set_PGDL(kas.ptr);
-  //printf("kas.ptr = %p\n",kas.ptr);
+  printf("kas.ptr = %p\n",kas.ptr);
   set_CRMD();
   vme_enable = 1;
   return true;
