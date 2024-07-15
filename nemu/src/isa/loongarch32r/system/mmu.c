@@ -50,8 +50,8 @@ paddr_t isa_mmu_translate(vaddr_t vaddr, int len, int type) {
     Log("CSR.PGDL = %x,CSR.PGDH = %x",cpu.csr.PGDL,cpu.csr.PGDH);
     word_t PGD_addr = reg_value & 0xfffff000;
     Log("PGD = %x",PGD_addr);
-    word_t PPN0 = (vaddr >> 22) << 2;
-    word_t PPN1 = ((vaddr >> 12) & PAGE_MASK) << 2; 
+    word_t PPN0 = (vaddr >> 22);
+    word_t PPN1 = ((vaddr >> 12) & PAGE_MASK); 
     printf("PPN0 = %x,PPN1 = %x",PPN0,PPN1);
     word_t PTE_addr = paddr_read((PGD_addr | (PPN0 << 2) ),4);
     Log("PTE = %x",PTE_addr);
