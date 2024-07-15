@@ -87,6 +87,7 @@ static void write_csr(uint32_t csr, uint32_t val){
       WRITE_CSR_FIELD(SAVE3,val);
       break;
   }
+  panic("Not this CSR");
 }
 
 static word_t read_csr(uint32_t csr){
@@ -114,6 +115,7 @@ static word_t read_csr(uint32_t csr){
     case CSR_SAVE3: 
       return READ_CSR_FIELD(SAVE3);
   }
+  panic("Not this CSR");
   return 0;
 }
 
