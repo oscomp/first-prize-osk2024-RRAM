@@ -29,6 +29,8 @@ enum{
   CSR_ESTAT = 0x5,
   CSR_ERA = 0x6,
   CSR_EENTRY = 0xc,
+  CSR_PGDL = 0x19,
+  CSR_PGDH = 0x1a,
   CSR_SAVE0 = 0x30,
   CSR_SAVE1,CSR_SAVE2,CSR_SAVE3,
 };
@@ -66,6 +68,12 @@ static void write_csr(uint32_t csr, uint32_t val){
     case CSR_EENTRY: 
       WRITE_CSR_FIELD(EENTRY,val);
       break;
+    case CSR_PGDL:
+      WRITE_CSR_FIELD(PGDL,val);
+      break;
+    case CSR_PGDH:
+      WRITE_CSR_FIELD(PGDH,val);
+      break;
     case CSR_SAVE0: 
       WRITE_CSR_FIELD(SAVE0,val);
       break;
@@ -93,6 +101,10 @@ static word_t read_csr(uint32_t csr){
       return READ_CSR_FIELD(ERA);
     case CSR_EENTRY: 
       return READ_CSR_FIELD(EENTRY);
+    case CSR_PGDL:
+      return READ_CSR_FIELD(PGDL);
+    case CSR_PGDH:
+      return READ_CSR_FIELD(PGDH);
     case CSR_SAVE0: 
       return READ_CSR_FIELD(SAVE0);
     case CSR_SAVE1: 
