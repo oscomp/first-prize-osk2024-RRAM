@@ -27,6 +27,7 @@ int execve_context(const char *filename, char *const argv[], char *const envp[])
 
 void context_uload(PCB *pcb, const char *filename, char *const argv[], char *const envp[])
 {
+  protect(&pcb->as);
   int argc = 0, envc = 0;
   naive_uload(pcb, filename);
   if (argv)
@@ -39,6 +40,10 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   Log("stack.start: %p", pcb->stack);
   Log("heap.start: %p, head.end: %p", heap.start, heap.end);
   uintptr_t *ustack_end = new_page(8);
+  void *map_stack_end = pcb->as.area.end;
+  for(int i = 0;i<8;i++){
+    map(&pcb->as,map_stack_end - i * PGSIZE,ustack_end - i * PGSIZE,0);
+  }
   // uintptr_t string_space = (uintptr_t)ustack_end;
   Log("ustack.end: %p", ustack_end);
   ustack_end[0] = argc;
@@ -84,7 +89,7 @@ void init_proc()
   char *argv2[] = {NULL};
   char *envp2[] = {NULL};
   context_kload(&pcb[0], hello_fun, "x");
-  context_uload(&pcb[1], "/bin/nterm", argv2, envp2);
+  context_uload(&pcb[1], "/bin/dummy", argv2, envp2);
   //context_kload(&pcb[1],hello_fun,"y");
   switch_boot_pcb();
   // load program here

@@ -1,5 +1,6 @@
 #include <proc.h>
 #include <elf.h>
+#include <memory.h>
 #include <fs.h>
 
 #ifdef __LP64__
@@ -31,6 +32,11 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       uint32_t now_offset = now_P-> p_offset;
       uint32_t now_mem_size = now_P->p_memsz;
       uint32_t now_file_size = now_P->p_filesz;
+      uint16_t Page_number = now_mem_size/PGSIZE + 1;
+      void *ptr = new_page(Page_number) - PGSIZE * Page_number;
+      for(int i = 0;i<Page_number;i++){
+        map(&pcb->as,now_addr + i * PGSIZE,ptr + i * PGSIZE,0);
+      }
       fs_lseek(fd,now_offset,0);
       fs_read(fd,now_addr,now_mem_size);
       //ramdisk_read(now_addr,now_offset,now_mem_size);
@@ -41,9 +47,8 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
 }
 
 void naive_uload(PCB *pcb, const char *filename) {
-  AddrSpace addr;
   uintptr_t entry = loader(pcb, filename);
-  Context *cp = ucontext(&addr,(Area){pcb->stack,pcb->stack+STACK_SIZE},(void *)entry);
+  Context *cp = ucontext(&pcb->as,(Area){pcb->stack,pcb->stack+STACK_SIZE},(void *)entry);
   pcb->cp = cp;
   Log("Jump to entry = %p", entry);
   //((void(*)())entry) ();

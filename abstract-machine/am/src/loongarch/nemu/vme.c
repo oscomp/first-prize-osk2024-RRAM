@@ -72,6 +72,7 @@ void protect(AddrSpace *as)
   as->ptr = (PTE *)(pgalloc_usr(PGSIZE));
   as->pgsize = PGSIZE;
   as->area = USER_SPACE;
+  memcpy(as->ptr,kas.ptr,PGSIZE);
 }
 
 void unprotect(AddrSpace *as)
