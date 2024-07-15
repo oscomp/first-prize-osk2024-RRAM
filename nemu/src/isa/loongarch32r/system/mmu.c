@@ -53,6 +53,6 @@ paddr_t isa_mmu_translate(vaddr_t vaddr, int len, int type) {
     word_t paddr_high = paddr_read((PTE_addr | PPN1),4);
     return (paddr_high & PAGE_MASK) | (vaddr & (~PAGE_MASK));
   }
-  if(ret == LA_MMU_FAIL)assert(0);
+  if(ret == LA_MMU_FAIL)Log("vaddr = %x",vaddr);
   return MEM_RET_FAIL;
 }
