@@ -27,7 +27,7 @@ static inline void set_PGDL(void *pdir)
   asm volatile("csrwr %0, 0x19" : : "rw"(mode & 0xfffff000));
 }
 
-static void* get_PGDL()
+void* get_PGDL()
 {
   uintptr_t PGDL = 0;
   asm volatile("csrrd %0, 0x19" : : "r"(PGDL));
