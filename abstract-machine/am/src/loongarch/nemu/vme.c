@@ -30,7 +30,6 @@ static inline void set_PGDL(void *pdir)
 static inline void* get_PGDL()
 {
     uintptr_t PGDL = 0;
-    // 从特权级别寄存器读取值，同样需要确认寄存器号码
     asm volatile("csrrd %0, 0x19" : "=r"(PGDL));
     return (void *)PGDL;
 }
@@ -44,7 +43,6 @@ static inline void set_PGDH(void *pdir)
 static inline void* get_PGDH()
 {
     uintptr_t PGDH = 0;
-    // 从特权级别寄存器读取值，同样需要确认寄存器号码
     asm volatile("csrrd %0, 0x1s" : "=r"(PGDH));
     return (void *)PGDH;
 }
@@ -101,18 +99,18 @@ void map(AddrSpace *as, void *va, void *pa, int prot)
   int32_t PPN0 = PDX(vaddr);
   int32_t PPN1 = PTX(vaddr);
   int32_t *PGD_addr = (int32_t *)((uintptr_t)(as->ptr) | (PPN0 << 2));
-  if(vaddr <= 0x80000000)printf("PGD_addr = %p\n",PGD_addr);
+  //if(vaddr <= 0x80000000)printf("PGD_addr = %p\n",PGD_addr);
   int32_t *PTE_addr = (int32_t *)*PGD_addr;
-  if(vaddr <= 0x80000000)printf("va = %p,pa = %p\n",va,pa);
+  //if(vaddr <= 0x80000000)printf("va = %p,pa = %p\n",va,pa);
   if(PTE_addr == 0){
     //printf("here");
     *PGD_addr = (uintptr_t)pgalloc_usr(PGSIZE);
     PTE_addr = (int32_t *)*PGD_addr;
   }
   PTE_addr = (void *)((uintptr_t)PTE_addr | (PPN1 << 2));
-  if(vaddr <= 0x80000000)printf("PGD_addr = %p\n",PGD_addr);
+  //if(vaddr <= 0x80000000)printf("PGD_addr = %p\n",PGD_addr);
   *(PTE_addr) = (paddr & 0xfffff000) | PTE_P | PTE_D;
-  if(vaddr <= 0x80000000)printf("vaddr = %p PTE_addr = %p,paddr = %p\n",va,PTE_addr,*PTE_addr);
+  //if(vaddr <= 0x80000000)printf("vaddr = %p PTE_addr = %p,paddr = %p\n",va,PTE_addr,*PTE_addr);
 }
 
 Context *ucontext(AddrSpace *as, Area kstack, void *entry)
