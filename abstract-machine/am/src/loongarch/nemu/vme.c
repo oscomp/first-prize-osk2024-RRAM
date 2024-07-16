@@ -97,7 +97,7 @@ void map(AddrSpace *as, void *va, void *pa, int prot)
   uintptr_t vaddr = (uintptr_t)va,paddr = (uintptr_t)pa;
   int32_t PPN0 = PDX(vaddr);
   int32_t PPN1 = PTX(vaddr);
-  int32_t *PGD_addr = (int32_t *)((uintptr_t)(kas.ptr) | (PPN0 << 2));
+  int32_t *PGD_addr = (int32_t *)((uintptr_t)(as->ptr) | (PPN0 << 2));
   if(vaddr < 0x80000000)printf("PGD_addr = %p\n",PGD_addr);
   int32_t *PTE_addr = (int32_t *)*PGD_addr;
   if(vaddr < 0x80000000)printf("va = %p,pa = %p\n",va,pa);

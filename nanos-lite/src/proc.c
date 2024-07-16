@@ -27,7 +27,7 @@ int execve_context(const char *filename, char *const argv[], char *const envp[])
 
 void context_uload(PCB *pcb, const char *filename, char *const argv[], char *const envp[])
 {
-  //protect(&pcb->as);
+  protect(&pcb->as);
   int argc = 0, envc = 0;
   naive_uload(pcb, filename);
   if (argv)
