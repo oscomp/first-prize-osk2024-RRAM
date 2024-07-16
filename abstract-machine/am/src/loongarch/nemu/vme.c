@@ -82,6 +82,7 @@ void unprotect(AddrSpace *as)
 void __am_get_cur_as(Context *c)
 {
   c->pdir = (vme_enable ? get_PGDL() : NULL);
+  printf("c->pdir = %p",c->pdir);
 }
 
 void __am_switch(Context *c)
