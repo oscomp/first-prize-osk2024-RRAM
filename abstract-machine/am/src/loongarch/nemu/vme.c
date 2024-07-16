@@ -29,10 +29,10 @@ static inline void set_PGDL(void *pdir)
 
 static inline void* get_PGDL()
 {
-  void* PGDL = NULL;
+  uintptr_t PGDL = 0;
   asm volatile("csrrd %0, 0x19" : : "rw"(PGDL));
   printf("PGDL = %p\n",PGDL);
-  return PGDL;
+  return (void *)PGDL;
 }
 
 static inline void set_PGDH(void *pdir)
