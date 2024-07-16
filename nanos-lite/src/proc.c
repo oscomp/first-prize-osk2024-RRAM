@@ -39,30 +39,30 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
       envc++;
   Log("stack.start: %p", pcb->stack);
   Log("heap.start: %p, head.end: %p", heap.start, heap.end);
-  uintptr_t *ustack_end = new_page(8);
+  void *ustack_end = new_page(8);
   void *map_stack_end = pcb->as.area.end;
   for(int i = 0;i<8;i++){
     map(&pcb->as,map_stack_end - i * PGSIZE,ustack_end - i * PGSIZE,0);
   }
-  //uintptr_t string_space = (uintptr_t)ustack_end;
+  uintptr_t *string_space = (uintptr_t *)map_stack_end;
   Log("ustack.end: %p", ustack_end);
-  ustack_end[0] = argc;
+  string_space[0] = argc;
   //ustack_end[1] = (uintptr_t)filename;
   if(argc > 0){
     for (int i = 0; i < argc + 1; i++)
     {
-      ustack_end[i + 1] = (uintptr_t)argv[i];
+      string_space[i + 1] = (uintptr_t)argv[i];
     }
   }
-  printf("ustack_end = %p\n", ustack_end[1]);
-  ustack_end[argc + 1] = 0;
+  printf("ustack_end = %p\n", string_space[1]);
+  string_space[argc + 1] = 0;
   for (int i = 0; i < envc; i++)
   {
-    ustack_end[argc + i + 2] = (uintptr_t)envp[i];
+    string_space[argc + i + 2] = (uintptr_t)envp[i];
   }
-  ustack_end[argc + 2 + envc] = 0;
-  Log("ustack_end = %p", ustack_end);
-  pcb->cp->GPRx = (uintptr_t)ustack_end;
+  string_space[argc + 2 + envc] = 0;
+  Log("ustack_end = %p", string_space);
+  pcb->cp->GPRx = (uintptr_t)string_space;
 }
 
 void switch_boot_pcb()
