@@ -40,7 +40,7 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   Log("stack.start: %p", pcb->stack);
   Log("heap.start: %p, head.end: %p", heap.start, heap.end);
   void *ustack_end = new_page(8);
-  void *map_stack_end = pcb->as.area.end - PGSIZE;
+  void *map_stack_end = pcb->as.area.end - 1;
   Log("map_stack_end = %p",map_stack_end);
   for(int i = 0;i<8;i++){
     map(&pcb->as,map_stack_end - i * PGSIZE,ustack_end - i * PGSIZE,0);
@@ -63,7 +63,7 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   }
   string_space[argc + 2 + envc] = 0;
   Log("ustack_end = %p", string_space);
-  pcb->cp->GPRx = (uintptr_t)map_stack_end;
+  pcb->cp->GPRx = (uintptr_t)string_space;
 }
 
 void switch_boot_pcb()
