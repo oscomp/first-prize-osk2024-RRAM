@@ -1,10 +1,13 @@
 #include <am.h>
 #include <loongarch/loongarch32r.h>
 #include <klib.h>
+void __am_get_cur_as(Context *c);
+void __am_switch(Context *c);
 
 static Context* (*user_handler)(Event, Context*) = NULL;
 
 Context* __am_irq_handle(Context *c) {
+  __am_get_cur_as(c);
   if (user_handler) {
     Event ev = {0};
     uintptr_t ecode = c->gpr[11];
@@ -22,7 +25,7 @@ Context* __am_irq_handle(Context *c) {
     c = user_handler(ev, c);
     assert(c != NULL);
   }
-
+  __am_switch(c);
   return c;
 }
 

@@ -7,7 +7,7 @@
 static void *(*pgalloc_usr)(int) = NULL;
 static void (*pgfree_usr)(void *) = NULL;
 static int vme_enable = 0;
-static PTE *cur_pdir = NULL;
+//static PTE *cur_pdir = NULL;
 static AddrSpace kas = {};
 static Area Kernel_space = {(void *)0x80000000,(void *)0x88000000};
 //User_space = {(void *)0x40000000, (void *)0x80000000}, MMIO_space = {(void *)0xa0000000, (void *)0xb0000000}, 
@@ -27,9 +27,9 @@ static inline void set_PGDL(void *pdir)
   asm volatile("csrwr %0, 0x19" : : "rw"(mode & 0xfffff000));
 }
 
-static inline uintptr_t get_PGDL()
+static inline void* get_PGDL()
 {
-  uintptr_t PGDL;
+  void* PGDL = NULL;
   asm volatile("csrrd %0, 0x19" : : "r"(PGDL));
   return PGDL;
 }
@@ -40,9 +40,9 @@ static inline void set_PGDH(void *pdir)
   asm volatile("csrwr %0, 0x1a" : : "rw"(mode & 0xfffff000));
 }
 
-static inline uintptr_t get_PGDH()
+static inline void* get_PGDH()
 {
-  uintptr_t PGDH;
+  void* PGDH = NULL;
   asm volatile("csrrd %0, 0x1a" : : "r"(PGDH));
   return PGDH;
 }
@@ -81,14 +81,14 @@ void unprotect(AddrSpace *as)
 
 void __am_get_cur_as(Context *c)
 {
-  c->pdir = (vme_enable ? cur_pdir : NULL);
+  c->pdir = (vme_enable ? get_PGDL() : NULL);
 }
 
 void __am_switch(Context *c)
 {
   if (vme_enable && c->pdir != NULL)
   {
-    cur_pdir = c->pdir;
+    set_PGDL(c->pdir);
   }
 }
 

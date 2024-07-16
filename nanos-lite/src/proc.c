@@ -45,7 +45,6 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   for(int i = 0;i<8;i++){
     map(&pcb->as,map_stack_end - i * PGSIZE,ustack_end - i * PGSIZE,0);
   }
-  printf("here");
   uintptr_t *string_space = (uintptr_t *)ustack_end;
   Log("ustack.end: %p", ustack_end);
   string_space[0] = argc;
@@ -56,7 +55,7 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
       string_space[i + 1] = (uintptr_t)argv[i];
     }
   }
-  printf("ustack_end = %p\n", string_space[1]);
+  //printf("ustack_end = %p\n", string_space[1]);
   string_space[argc + 1] = 0;
   for (int i = 0; i < envc; i++)
   {
