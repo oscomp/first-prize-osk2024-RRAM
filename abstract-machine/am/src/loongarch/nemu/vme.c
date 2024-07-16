@@ -33,7 +33,7 @@ static inline void* get_PGDL()
     uintptr_t PGDL = 0;
     // 从特权级别寄存器读取值，同样需要确认寄存器号码
     asm volatile("csrrd %0, 0x19" : "=r"(PGDL));
-    printf("PGDL = %lu\n", PGDL);  // 修正打印格式，确保正确显示 uintptr_t 类型的值
+    printf("PGDL = %p\n", PGDL);  // 修正打印格式，确保正确显示 uintptr_t 类型的值
     return (void *)PGDL;
 }
 
