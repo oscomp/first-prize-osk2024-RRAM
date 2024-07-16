@@ -23,16 +23,18 @@ static inline void set_CRMD()
 
 static inline void set_PGDL(void *pdir)
 {
-  uintptr_t mode = (uintptr_t)pdir;
-  asm volatile("csrwr %0, 0x19" : : "rw"(mode & 0xfffff000));
+    uintptr_t mode = (uintptr_t)pdir;
+    // 将 pdir 的值写入特权级别寄存器，注意这里需要确认对应的寄存器号码和位掩码
+    asm volatile("csrwr %0, 0x19" : : "r"(mode & 0xfffff000));
 }
 
-void* get_PGDL()
+static inline void* get_PGDL()
 {
-  uintptr_t PGDL = 0;
-  asm volatile("csrrd %0, 0x19" : : "rw"(PGDL));
-  printf("PGDL = %d\n",PGDL);
-  return (void *)PGDL;
+    uintptr_t PGDL = 0;
+    // 从特权级别寄存器读取值，同样需要确认寄存器号码
+    asm volatile("csrrd %0, 0x19" : "=r"(PGDL));
+    printf("PGDL = %lu\n", PGDL);  // 修正打印格式，确保正确显示 uintptr_t 类型的值
+    return (void *)PGDL;
 }
 
 static inline void set_PGDH(void *pdir)
