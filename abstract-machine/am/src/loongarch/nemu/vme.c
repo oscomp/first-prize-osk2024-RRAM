@@ -13,12 +13,12 @@ static Area Kernel_space = {(void *)0x80000000,(void *)0x88000000};
 //User_space = {(void *)0x40000000, (void *)0x80000000}, MMIO_space = {(void *)0xa0000000, (void *)0xb0000000}, 
 static inline void set_CRMD()
 {
-  uintptr_t mode = 0;
-  asm volatile("csrrd %0, 0x0" : : "rw"(mode));
-  printf("mode = %p\n", mode);
-  mode = ((mode & ~0x8) | 0x10);
-  printf("mode = %p\n", mode);
-  asm volatile("csrwr %0,0x0" : : "rw"(mode));
+    uintptr_t mode = 0;
+    asm volatile("csrrd %0, 0x0" : "=r"(mode) : : "memory");
+    printf("mode = %p\n", (void *)mode);
+    mode = ((mode & ~0x8) | 0x10);
+    printf("mode = %p\n", (void *)mode);
+    asm volatile("csrwr %0, 0x0" : : "r"(mode) : "memory");
 }
 
 static inline void set_PGDL(void *pdir)
