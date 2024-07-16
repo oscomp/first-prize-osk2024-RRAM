@@ -31,7 +31,7 @@ static void* get_PGDL()
 {
   uintptr_t PGDL = 0;
   asm volatile("csrrd %0, 0x19" : : "r"(PGDL));
-  printf("PGDL = %p\n",PGDL);
+  printf("PGDL = %d\n",PGDL);
   return (void *)PGDL;
 }
 
