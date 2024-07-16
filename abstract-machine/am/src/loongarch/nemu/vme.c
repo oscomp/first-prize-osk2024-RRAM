@@ -30,7 +30,7 @@ static inline void set_PGDL(void *pdir)
 static inline void* get_PGDL()
 {
   void* PGDL = NULL;
-  asm volatile("csrrd %0, 0x19" : : "r"(PGDL));
+  asm volatile("csrrd %0, 0x19" : : "rw"(PGDL));
   return PGDL;
 }
 
@@ -43,7 +43,7 @@ static inline void set_PGDH(void *pdir)
 static inline void* get_PGDH()
 {
   void* PGDH = NULL;
-  asm volatile("csrrd %0, 0x1a" : : "r"(PGDH));
+  asm volatile("csrrd %0, 0x1a" : : "rw"(PGDH));
   return PGDH;
 }
 
