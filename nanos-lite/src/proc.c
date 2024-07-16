@@ -40,11 +40,11 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   Log("stack.start: %p", pcb->stack);
   Log("heap.start: %p, head.end: %p", heap.start, heap.end);
   uintptr_t *ustack_end = new_page(8);
-  // void *map_stack_end = pcb->as.area.end;
-  // for(int i = 0;i<8;i++){
-  //   map(&pcb->as,map_stack_end - i * PGSIZE,ustack_end - i * PGSIZE,0);
-  // }
-  // uintptr_t string_space = (uintptr_t)ustack_end;
+  void *map_stack_end = pcb->as.area.end;
+  for(int i = 0;i<8;i++){
+    map(&pcb->as,map_stack_end - i * PGSIZE,ustack_end - i * PGSIZE,0);
+  }
+  //uintptr_t string_space = (uintptr_t)ustack_end;
   Log("ustack.end: %p", ustack_end);
   ustack_end[0] = argc;
   //ustack_end[1] = (uintptr_t)filename;
