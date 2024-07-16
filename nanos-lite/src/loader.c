@@ -38,6 +38,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       for(int i = 0;i<Page_number;i++){
         map(&pcb->as,now_addr + i * PGSIZE,ptr + i * PGSIZE,0);
       }
+      printf("here");
       fs_lseek(fd,now_offset,0);
       fs_read(fd,now_addr,now_mem_size);
       //ramdisk_read(now_addr,now_offset,now_mem_size);
