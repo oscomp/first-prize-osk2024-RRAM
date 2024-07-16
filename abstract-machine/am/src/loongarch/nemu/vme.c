@@ -31,6 +31,7 @@ static inline void* get_PGDL()
 {
   void* PGDL = NULL;
   asm volatile("csrrd %0, 0x19" : : "rw"(PGDL));
+  printf("PGDL = %p\n",PGDL);
   return PGDL;
 }
 
@@ -82,7 +83,7 @@ void unprotect(AddrSpace *as)
 void __am_get_cur_as(Context *c)
 {
   c->pdir = (vme_enable ? get_PGDL() : NULL);
-  printf("c->pdir = %p",c->pdir);
+  printf("c->pdir = %p\n",c->pdir);
 }
 
 void __am_switch(Context *c)
