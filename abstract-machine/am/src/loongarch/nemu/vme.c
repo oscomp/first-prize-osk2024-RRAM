@@ -27,7 +27,7 @@ static inline void set_PGDL(void *pdir)
   asm volatile("csrwr %0, 0x19" : : "rw"(mode & 0xfffff000));
 }
 
-static inline void* get_PGDL()
+static void* get_PGDL()
 {
   uintptr_t PGDL = 0;
   asm volatile("csrrd %0, 0x19" : : "r"(PGDL));
@@ -41,12 +41,12 @@ static inline void set_PGDH(void *pdir)
   asm volatile("csrwr %0, 0x1a" : : "rw"(mode & 0xfffff000));
 }
 
-static inline void* get_PGDH()
-{
-  void* PGDH = NULL;
-  asm volatile("csrrd %0, 0x1a" : : "rw"(PGDH));
-  return PGDH;
-}
+// static void* get_PGDH()
+// {
+//   void* PGDH = NULL;
+//   asm volatile("csrrd %0, 0x1a" : : "rw"(PGDH));
+//   return PGDH;
+// }
 
 bool vme_init(void *(*pgalloc_f)(int), void (*pgfree_f)(void *))
 {
