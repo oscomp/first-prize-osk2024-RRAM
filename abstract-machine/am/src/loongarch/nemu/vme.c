@@ -24,7 +24,6 @@ static inline void set_CRMD()
 static inline void set_PGDL(void *pdir)
 {
     uintptr_t mode = (uintptr_t)pdir;
-    // 将 pdir 的值写入特权级别寄存器，注意这里需要确认对应的寄存器号码和位掩码
     asm volatile("csrwr %0, 0x19" : : "r"(mode & 0xfffff000));
 }
 
@@ -33,22 +32,22 @@ static inline void* get_PGDL()
     uintptr_t PGDL = 0;
     // 从特权级别寄存器读取值，同样需要确认寄存器号码
     asm volatile("csrrd %0, 0x19" : "=r"(PGDL));
-    printf("PGDL = %p\n", PGDL);  // 修正打印格式，确保正确显示 uintptr_t 类型的值
     return (void *)PGDL;
 }
 
 static inline void set_PGDH(void *pdir)
 {
-  uintptr_t mode = (uintptr_t)pdir;
-  asm volatile("csrwr %0, 0x1a" : : "rw"(mode & 0xfffff000));
+    uintptr_t mode = (uintptr_t)pdir;
+    asm volatile("csrwr %0, 0x1a" : : "r"(mode & 0xfffff000));
 }
 
-// static void* get_PGDH()
-// {
-//   void* PGDH = NULL;
-//   asm volatile("csrrd %0, 0x1a" : : "rw"(PGDH));
-//   return PGDH;
-// }
+static inline void* get_PGDH()
+{
+    uintptr_t PGDH = 0;
+    // 从特权级别寄存器读取值，同样需要确认寄存器号码
+    asm volatile("csrrd %0, 0x1s" : "=r"(PGDH));
+    return (void *)PGDH;
+}
 
 bool vme_init(void *(*pgalloc_f)(int), void (*pgfree_f)(void *))
 {
@@ -56,13 +55,14 @@ bool vme_init(void *(*pgalloc_f)(int), void (*pgfree_f)(void *))
   pgfree_usr = pgfree_f;
   kas.ptr = pgalloc_f(PGSIZE);
   //memset(kas.ptr,0,PGSIZE);
-  set_PGDH(kas.ptr);
+  
   void *va = Kernel_space.start;
   for (; va < Kernel_space.end; va += PGSIZE)
   {
     map(&kas, va, va, 0);
   }
   //printf("kas.ptr = %p\n",kas.ptr);
+  set_PGDH(kas.ptr);
   set_PGDL(kas.ptr);
   //printf("kas.ptr = %p\n",kas.ptr);
   set_CRMD();
