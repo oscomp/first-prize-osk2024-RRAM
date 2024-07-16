@@ -30,7 +30,7 @@ static inline void set_PGDL(void *pdir)
 void* get_PGDL()
 {
   uintptr_t PGDL = 0;
-  asm volatile("csrrd %0, 0x19" : : "r"(PGDL));
+  asm volatile("csrrd %0, 0x19" : : "rw"(PGDL));
   printf("PGDL = %d\n",PGDL);
   return (void *)PGDL;
 }
