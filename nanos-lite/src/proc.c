@@ -55,6 +55,7 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   Log("map_stack_end = %p", map_stack_end);
   uintptr_t temp_argv[100] = {},temp_envp[100] = {};
   int str_area_len = (argclen + envclen + argc*4 + envc*4);
+  while(str_area_len % 32 != 0)str_area_len++;
   void *string_area = ustack_end - str_area_len;
   for(int i = 0; i < argc;i++){
     strcpy(string_area,argv[i]);
@@ -68,18 +69,18 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
     string_area += strlen(argv[i]);
     string_area += 2;
   }
-  for (int i = 0; i < 8; i++)
-  {
-    map(&pcb->as, map_stack_end - i * PGSIZE, ustack_end - i * PGSIZE, 3);
-    Log("ustack = %p,map_stack = %p", ustack_end - i * PGSIZE, map_stack_end - i * PGSIZE);
-  }
+  // for (int i = 0; i < 8; i++)
+  // {
+  //   map(&pcb->as, map_stack_end - i * PGSIZE, ustack_end - i * PGSIZE, 3);
+  //   Log("ustack = %p,map_stack = %p", ustack_end - i * PGSIZE, map_stack_end - i * PGSIZE);
+  // }
   uintptr_t *string_space = (uintptr_t *)(ustack_end - str_area_len - (1 + argc + 1 + envc + 1) * 4);
   Log("ustack.end: %p,argc = %d", string_space, argc);
   string_space[0] = argc;
   // ustack_end[1] = (uintptr_t)filename;
   if (argc > 0)
   {
-    for (int i = 0; i < argc + 1; i++)
+    for (int i = 0; i < argc; i++)
     {
       string_space[i + 1] = temp_argv[i];
     }
@@ -92,9 +93,9 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   }
   string_space[argc + 2 + envc] = 0;
   naive_uload(pcb, filename);
-  pcb->cp->GPRx = (uintptr_t)(map_stack_end - str_area_len - (1 + argc + 1 + envc + 1) * 4);
+  //pcb->cp->GPRx = (uintptr_t)(map_stack_end - str_area_len - (1 + argc + 1 + envc + 1) * 4);
   // Log("ustack_end = %p,map_stack_end = %p", string_space,map_stack_end);
-  //pcb->cp->GPRx = (uintptr_t)string_space;
+  pcb->cp->GPRx = (uintptr_t)string_space;
 }
 
 void switch_boot_pcb()
@@ -122,7 +123,7 @@ void init_proc()
   char *argv2[] = {"/bin/dummy", NULL};
   char *envp2[] = {NULL};
   context_kload(&pcb[0], hello_fun, "x");
-  context_uload(&pcb[1], "/bin/dummy", argv2, envp2);
+  context_uload(&pcb[1], "/bin/nterm", argv2, envp2);
   // context_kload(&pcb[1],hello_fun,"y");
   switch_boot_pcb();
   // load program here
