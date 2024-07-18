@@ -37,9 +37,11 @@ __am_asm_trap:
   st.w $t2, $sp, OFFSET_ERA
 
   move $a0, $sp
+  bl __am_get_cur_as
   bl __am_irq_handle
 
   move $sp,$a0
+  bl __am_switch
   ld.w $t1, $sp, OFFSET_PRMD
   ld.w $t2, $sp, OFFSET_ERA
   csrwr $t1, CSR_PRMD
