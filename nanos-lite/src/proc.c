@@ -110,8 +110,8 @@ Context *schedule(Context *prev)
 {
   assert(current != NULL);
   assert(prev != NULL);
-  current->cp = prev;
-  current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
+  //current->cp = prev;
+  //current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
   return current->cp;
   // return NULL;
 }
