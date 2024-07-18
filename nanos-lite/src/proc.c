@@ -50,7 +50,7 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   Log("map_stack_end = %p", map_stack_end);
   for (int i = 0; i < 8; i++)
   {
-    map(&pcb->as, map_stack_end - i * PGSIZE, ustack_end - i * PGSIZE, 7);
+    map(&pcb->as, map_stack_end - i * PGSIZE, ustack_end - i * PGSIZE, 3);
     Log("ustack = %p,map_stack = %p", ustack_end - i * PGSIZE, map_stack_end - i * PGSIZE);
   }
   uintptr_t *string_space = (uintptr_t *)(ustack_end - (1 + argc + 1 + envc + 1) * 4);
