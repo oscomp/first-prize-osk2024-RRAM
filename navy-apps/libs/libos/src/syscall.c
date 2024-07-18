@@ -74,6 +74,7 @@ extern char _end;
 static intptr_t brk_now = (intptr_t)&_end;
 
 void *_sbrk(intptr_t increment) {
+  printf("_end = %p",brk_now);
   intptr_t brk_old = brk_now;
   intptr_t brk_new = brk_now + increment;
   int ret = _syscall_(SYS_brk,brk_new,0,0);
