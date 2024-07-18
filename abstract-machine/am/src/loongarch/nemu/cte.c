@@ -7,7 +7,7 @@ void __am_switch(Context *c);
 static Context* (*user_handler)(Event, Context*) = NULL;
 
 Context* __am_irq_handle(Context *c) {
-  //__am_get_cur_as(c);
+  __am_get_cur_as(c);
   if (user_handler) {
     Event ev = {0};
     uintptr_t ecode = c->gpr[11];
@@ -25,7 +25,7 @@ Context* __am_irq_handle(Context *c) {
     c = user_handler(ev, c);
     assert(c != NULL);
   }
-  //__am_switch(c);  
+  __am_switch(c);  
   return c;
 }
 
