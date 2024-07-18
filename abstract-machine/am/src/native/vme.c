@@ -72,7 +72,7 @@ void __am_switch(Context *c) {
   if (head != NULL) {
     // mmap all mappings
     list_foreach(pp, head->head) {
-      printf("va = %p,pa = %p\n",pp->va,pp->pa);
+      //printf("va = %p,pa = %p\n",pp->va,pp->pa);
       assert(IN_RANGE(pp->va, USER_SPACE));
       __am_pmem_map(pp->va, pp->pa, pp->prot);
       pp->is_mapped = true;
@@ -88,7 +88,7 @@ void map(AddrSpace *as, void *va, void *pa, int prot) {
   assert((uintptr_t)va % __am_pgsize == 0);
   assert((uintptr_t)pa % __am_pgsize == 0);
   assert(as != NULL);
-  printf("va = %p,pa = %p\n",va,pa);
+  //printf("va = %p,pa = %p\n",va,pa);
   PageMap *pp = NULL;
   VMHead *vm_head = as->ptr;
   assert(vm_head != NULL);
