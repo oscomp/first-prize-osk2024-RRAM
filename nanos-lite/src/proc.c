@@ -71,7 +71,7 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   }
   string_space[argc + 2 + envc] = 0;
   // Log("ustack_end = %p,map_stack_end = %p", string_space,map_stack_end);
-  pcb->cp->GPRx = (uintptr_t)(string_space);
+  pcb->cp->GPRx = (uintptr_t)(map_stack_end);
 }
 
 void switch_boot_pcb()
