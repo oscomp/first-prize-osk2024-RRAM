@@ -11,6 +11,7 @@ void context_kload(PCB *pcb, void (*entry)(void *), void *arg)
 {
   Context *cp = kcontext((Area){pcb->stack, pcb->stack + STACK_SIZE}, entry, arg);
   pcb->cp = cp;
+  //pcb->pdir = NULL;
 }
 
 int execve_context(const char *filename, char *const argv[], char *const envp[])
@@ -112,6 +113,6 @@ Context *schedule(Context *prev)
   assert(prev != NULL);
   //current->cp = prev;
   //current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
-  return current->cp;
+  return pcb[1].cp;
   // return NULL;
 }
