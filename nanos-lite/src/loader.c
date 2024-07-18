@@ -41,6 +41,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       }
       //printf("here\n");
       fs_lseek(fd,now_offset,0);
+      //fs_read(fd,now_addr,now_mem_size);
       fs_read(fd,ptr,now_mem_size);
       //ramdisk_read(now_addr,now_offset,now_mem_size);
       memset(ptr + now_file_size,0,now_mem_size - now_file_size);
