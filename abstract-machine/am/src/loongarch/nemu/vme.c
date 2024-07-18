@@ -61,7 +61,7 @@ bool vme_init(void *(*pgalloc_f)(int), void (*pgfree_f)(void *))
   }
   //printf("kas.ptr = %p\n",kas.ptr);
   set_PGDH(kas.ptr);
-  set_PGDL(kas.ptr);
+  set_PGDL(NULL);
   //printf("kas.ptr = %p\n",kas.ptr);
   set_CRMD();
   vme_enable = 1;
