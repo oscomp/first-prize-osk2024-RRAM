@@ -25,7 +25,7 @@ Context* __am_irq_handle(Context *c) {
     c = user_handler(ev, c);
     assert(c != NULL);
   }
-  __am_switch(c);
+  __am_switch(c);  
   return c;
 }
 
@@ -46,6 +46,7 @@ Context *kcontext(Area kstack, void (*entry)(void *), void *arg) {
   memset(c, 0, sizeof(Context));
   c->era = (uintptr_t)entry;
   c->GPRx = (uintptr_t)arg;
+  c->pdir = NULL;
   return c;
 }
 
