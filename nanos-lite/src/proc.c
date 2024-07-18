@@ -97,7 +97,7 @@ void init_proc()
   Log("Initializing processes...");
   // char *argv1[] = {"--skip", NULL};
   // char *envp1[] = {"PATH=/bin", NULL};
-  char *argv2[] = {NULL};
+  char *argv2[] = {"/bin/dummy",NULL};
   char *envp2[] = {NULL};
   context_kload(&pcb[0], hello_fun, "x");
   context_uload(&pcb[1], "/bin/dummy", argv2, envp2);
