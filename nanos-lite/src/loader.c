@@ -39,7 +39,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       memset(ptr,0,PGSIZE * Page_number);
       uintptr_t P = (uintptr_t)now_addr - ((uintptr_t)now_addr & 0xfffff000);
       now_addr = (void *)((uintptr_t)now_addr & 0xfffff000);
-      Log("ptr = %p now addr = %p",ptr,now_addr);
+      Log("ptr = %p now addr = %p p = %d\n",ptr,now_addr,P);
       for(int i = 0;i<Page_number;i++){
         map(&pcb->as,now_addr + i * PGSIZE,ptr + i * PGSIZE,7);
       }
