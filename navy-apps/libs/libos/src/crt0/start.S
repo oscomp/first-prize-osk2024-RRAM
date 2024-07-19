@@ -8,7 +8,8 @@ _start:
   // control is transfered to the function entry point.
   // See amd64 ABI manual for more details
   andq $0xfffffffffffffff0, %rsp
-  movq %rdi, %rsp
+  movq %rax, %rsp
+  movq %rax, %rdi
   call call_main
 
 #elif defined(__ISA_X86_64__)
