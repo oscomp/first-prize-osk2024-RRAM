@@ -68,7 +68,7 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   Log("ustack_end = %p",string_area);
   uintptr_t ustack_vend = ROUNDDOWN(pcb->as.area.end - str_area_len,16);
   Log("ustack_vend = %p",ustack_vend);
-  pcb->cp->GPRx = ustack_vend;
+  pcb->cp->GPRx = (uintptr_t)ustack_end;
   string_area += (1 + argc + 1 + envc + 1) * sizeof(uintptr_t);
   ustack_vend += (1 + argc + 1 + envc + 1) * sizeof(uintptr_t);
   for(int i = 0; i < argc;i++){
@@ -133,7 +133,7 @@ void init_proc()
   char *argv2[] = {"/bin/dummy", NULL};
   char *envp2[] = {NULL};
   //context_kload(&pcb[0], hello_fun, "x");
-  context_uload(&pcb[0], "/bin/dummy", argv2, envp2);
+  context_uload(&pcb[0], "/bin/nterm", argv2, envp2);
   // context_kload(&pcb[1],hello_fun,"y");
   switch_boot_pcb();
   // load program here
