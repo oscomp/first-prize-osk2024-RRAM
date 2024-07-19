@@ -31,7 +31,7 @@ int execve_context(const char *filename, char *const argv[], char *const envp[])
 
 void context_uload(PCB *pcb, const char *filename, char *const argv[], char *const envp[])
 {
-  //protect(&pcb->as);
+  protect(&pcb->as);
   int argc = 0,argclen = 0,envc = 0,envclen = 0;
   if (argv)
     while (argv[argc] != NULL)
@@ -50,6 +50,7 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   Log("stack.start: %p", pcb->stack);
   Log("heap.start: %p, head.end: %p", heap.start, heap.end);
   void *ustack_end = new_page(8);
+  void *map_stack_end = (void *)(((uintptr_t)pcb->as.area.end - 1) & 0xfffff000);
   uintptr_t temp_argv[100] = {},temp_envp[100] = {};
   int str_area_len = (argclen + envclen + 10 + (1 + argc + 1 + envc + 1) * sizeof(uintptr_t));
   char *string_area = (char *)ROUNDUP(ustack_end - str_area_len,sizeof(uintptr_t));
@@ -67,11 +68,11 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
     temp_envp[i] = (uintptr_t)string_area;
     string_area += len + 1;
   }
-  // for (int i = 0; i < 8; i++)
-  // {
-  //   map(&pcb->as, map_stack_end - i * PGSIZE, ustack_end - i * PGSIZE, 3);
-  //   Log("ustack = %p,map_stack = %p", ustack_end - i * PGSIZE, map_stack_end - i * PGSIZE);
-  // }
+  for (int i = 0; i < 8; i++)
+  {
+    map(&pcb->as, map_stack_end - i * PGSIZE, ustack_end - i * PGSIZE, 3);
+    Log("ustack = %p,map_stack = %p", ustack_end - i * PGSIZE, map_stack_end - i * PGSIZE);
+  }
   Log("ustack.end: %p,argc = %d", string_space, argc);
   string_space[0] = argc;
   // ustack_end[1] = (uintptr_t)filename;
@@ -90,9 +91,9 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   }
   string_space[argc + 2 + envc] = 0;
   naive_uload(pcb, filename);
-  //pcb->cp->GPRx = (uintptr_t)(map_stack_end - str_area_len - (1 + argc + 1 + envc + 1) * 4);
+  pcb->cp->GPRx = (uintptr_t)ROUNDUP(map_stack_end - str_area_len,sizeof(uintptr_t));
   // Log("ustack_end = %p,map_stack_end = %p", string_space,map_stack_end);
-  pcb->cp->GPRx = (uintptr_t)string_space;
+  //pcb->cp->GPRx = (uintptr_t)string_space;
 }
 
 void switch_boot_pcb()
@@ -117,10 +118,10 @@ void init_proc()
   Log("Initializing processes...");
   // char *argv1[] = {"--skip", NULL};
   // char *envp1[] = {"PATH=/bin", NULL};
-  char *argv2[] = {"/bin/exec-test", NULL};
+  char *argv2[] = {"/bin/dummy", NULL};
   char *envp2[] = {NULL};
   context_kload(&pcb[0], hello_fun, "x");
-  context_uload(&pcb[1], "/bin/exec-test", argv2, envp2);
+  context_uload(&pcb[1], "/bin/dummy", argv2, envp2);
   // context_kload(&pcb[1],hello_fun,"y");
   switch_boot_pcb();
   // load program here
