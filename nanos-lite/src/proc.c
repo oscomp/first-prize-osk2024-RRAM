@@ -32,6 +32,7 @@ int execve_context(const char *filename, char *const argv[], char *const envp[])
 void context_uload(PCB *pcb, const char *filename, char *const argv[], char *const envp[])
 {
   protect(&pcb->as);
+  naive_uload(pcb, filename);
   int argc = 0,argclen = 0,envc = 0,envclen = 0;
   if (argv)
     while (argv[argc] != NULL)
@@ -54,19 +55,12 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   uintptr_t temp_argv[100] = {},temp_envp[100] = {};
   int str_area_len = (argclen + envclen + 10 + (1 + argc + 1 + envc + 1) * sizeof(uintptr_t));
 
-  char *string_area = (char *)ROUNDUP(ustack_end - str_area_len,sizeof(uintptr_t));
-  while((uintptr_t)string_area % 16 != 8){
-    string_area--;
-  }
+  char *string_area = (char *)ROUNDUP(ustack_end - str_area_len,16);
   uintptr_t *string_space = (uintptr_t *)(string_area);
 
   Log("ustack_end = %p",string_area);
-  uintptr_t ustack_vend = ROUNDUP(map_stack_end - str_area_len,sizeof(uintptr_t));
-  while((uintptr_t)ustack_vend % 16 != 8){
-    ustack_vend--;
-  }
+  uintptr_t ustack_vend = ROUNDUP(map_stack_end - str_area_len,16);
   Log("ustack_vend = %p",ustack_vend);
-  naive_uload(pcb, filename);
   pcb->cp->GPRx = ustack_vend;
   string_area += (1 + argc + 1 + envc + 1) * sizeof(uintptr_t);
   ustack_vend += (1 + argc + 1 + envc + 1) * sizeof(uintptr_t);
