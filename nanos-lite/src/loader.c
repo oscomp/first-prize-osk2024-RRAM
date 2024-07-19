@@ -34,12 +34,12 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       uint32_t now_file_size = now_P->p_filesz;
 #ifdef HAS_VME
       uint16_t Page_number = now_mem_size/PGSIZE;
-      if(now_mem_size % PGSIZE != 0)Page_number++;
+      uintptr_t P = (uintptr_t)now_addr - ((uintptr_t)now_addr & 0xfffff000);
+      if(now_mem_size % PGSIZE != 0)Page_number+=2;
       void *ptr = new_page(Page_number) - PGSIZE * Page_number;
       memset(ptr,0,PGSIZE * Page_number);
-      uintptr_t P = (uintptr_t)now_addr - ((uintptr_t)now_addr & 0xfffff000);
       now_addr = (void *)((uintptr_t)now_addr & 0xfffff000);
-      Log("ptr = %p now addr = %p p = %d\n",ptr,now_addr,P);
+      Log("ptr = %p now addr = %p p = %d now_mem_size = %d",ptr,now_addr,P,now_mem_size);
       for(int i = 0;i<Page_number;i++){
         map(&pcb->as,now_addr + i * PGSIZE,ptr + i * PGSIZE,7);
       }
