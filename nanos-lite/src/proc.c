@@ -61,12 +61,12 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   uintptr_t temp_argv[100] = {},temp_envp[100] = {};
   int str_area_len = (argclen + envclen + 64 + (1 + argc + 1 + envc + 1) * sizeof(uintptr_t));
   Log("before round %p",ustack_end - str_area_len);
-  char *string_area = (char *)ROUNDDOWN(ustack_end - str_area_len,16);
+  char *string_area = (char *)ROUNDUP(ustack_end - str_area_len,16);
   Log("after round %p",string_area);
   uintptr_t *string_space = (uintptr_t *)(string_area);
 
   Log("ustack_end = %p",string_area);
-  uintptr_t ustack_vend = ROUNDDOWN(pcb->as.area.end - str_area_len,16);
+  uintptr_t ustack_vend = ROUNDUP(pcb->as.area.end - str_area_len,16);
   Log("ustack_vend = %p",ustack_vend);
   pcb->cp->GPRx = (uintptr_t)ustack_end;
   string_area += (1 + argc + 1 + envc + 1) * sizeof(uintptr_t);
