@@ -11,7 +11,7 @@ void context_kload(PCB *pcb, void (*entry)(void *), void *arg)
 {
   Context *cp = kcontext((Area){pcb->stack, pcb->stack + STACK_SIZE}, entry, arg);
   pcb->cp = cp;
-  cp->pdir = NULL;
+  //cp->pdir = NULL;
 }
 
 int execve_context(const char *filename, char *const argv[], char *const envp[])
@@ -50,10 +50,13 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   Log("stack.start: %p", pcb->stack);
   Log("heap.start: %p, head.end: %p", heap.start, heap.end);
   void *ustack_end = new_page(8);
-  void *map_stack_end = (void *)(((uintptr_t)pcb->as.area.end - 1) & 0xfffff000);
+  void *map_stack_end = (void *)(ROUNDDOWN(pcb->as.area.end - 1,PGSIZE));
   uintptr_t temp_argv[100] = {},temp_envp[100] = {};
   int str_area_len = (argclen + envclen + 10 + (1 + argc + 1 + envc + 1) * sizeof(uintptr_t));
   char *string_area = (char *)ROUNDUP(ustack_end - str_area_len,sizeof(uintptr_t));
+  while((uintptr_t)string_area % 16 != 8){
+    string_area--;
+  }
   uintptr_t *string_space = (uintptr_t *)(string_area);
   string_area += (1 + argc + 1 + envc + 1) * sizeof(uintptr_t);
   for(int i = 0; i < argc;i++){
@@ -70,7 +73,7 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   }
   for (int i = 0; i < 8; i++)
   {
-    map(&pcb->as, map_stack_end - i * PGSIZE, ustack_end - i * PGSIZE, 3);
+    map(&pcb->as, map_stack_end - i * PGSIZE, ustack_end - i * PGSIZE, 7);
     Log("ustack = %p,map_stack = %p", ustack_end - i * PGSIZE, map_stack_end - i * PGSIZE);
   }
   Log("ustack.end: %p,argc = %d", string_space, argc);
@@ -91,7 +94,14 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   }
   string_space[argc + 2 + envc] = 0;
   naive_uload(pcb, filename);
-  pcb->cp->GPRx = (uintptr_t)ROUNDUP(map_stack_end - str_area_len,sizeof(uintptr_t));
+  Log("map_stack_end = %p",ROUNDUP(map_stack_end - str_area_len,sizeof(uintptr_t)));
+  uintptr_t ustack_vend = ROUNDUP(map_stack_end - str_area_len,sizeof(uintptr_t));
+  while((uintptr_t)ustack_vend % 16 != 8){
+    ustack_vend--;
+  }
+  Log("ustack_vend = %p",ustack_vend);
+  pcb->cp->GPRx = ustack_vend;
+  //pcb->cp->GPR1 = (uintptr_t)ROUNDUP(map_stack_end - str_area_len,sizeof(uintptr_t));
   // Log("ustack_end = %p,map_stack_end = %p", string_space,map_stack_end);
   //pcb->cp->GPRx = (uintptr_t)string_space;
 }
@@ -120,8 +130,8 @@ void init_proc()
   // char *envp1[] = {"PATH=/bin", NULL};
   char *argv2[] = {"/bin/dummy", NULL};
   char *envp2[] = {NULL};
-  context_kload(&pcb[0], hello_fun, "x");
-  context_uload(&pcb[1], "/bin/dummy", argv2, envp2);
+  //context_kload(&pcb[0], hello_fun, "x");
+  context_uload(&pcb[0], "/bin/dummy", argv2, envp2);
   // context_kload(&pcb[1],hello_fun,"y");
   switch_boot_pcb();
   // load program here
@@ -133,7 +143,7 @@ Context *schedule(Context *prev)
   assert(current != NULL);
   assert(prev != NULL);
   current->cp = prev;
-  current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
+  current = (current == &pcb[0] ? &pcb[0] : &pcb[0]);
   return current->cp;
   // return NULL;
 }

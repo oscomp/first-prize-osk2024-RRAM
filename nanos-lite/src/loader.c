@@ -37,7 +37,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       now_addr = (void *)((uintptr_t)now_addr & 0xfffff000);
       Log("ptr = %p now addr = %p",ptr,now_addr);
       for(int i = 0;i<Page_number;i++){
-        map(&pcb->as,now_addr + i * PGSIZE,ptr + i * PGSIZE,3);
+        map(&pcb->as,now_addr + i * PGSIZE,ptr + i * PGSIZE,7);
       }
       //printf("here\n");
       fs_lseek(fd,now_offset,0);
