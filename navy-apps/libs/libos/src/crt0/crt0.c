@@ -19,21 +19,21 @@ void call_main(uintptr_t *args)
   // printf("argv = %p call_main = %p\n",args,call_main);
   //assert(args != NULL);
   int argc = args[0];
-  printf("args = %p,%d\n",args,argc);
-
+  // printf("args = %d\n",argc);
+  //printf("Here\n");
   char **argv = NULL, **envp = NULL;
   argv = (char **)(args + 1);
   envp = (char **)(args + 1 + argc);
-  environ = envp;
-  for (int i = 0; i < argc; i++)
-  {
-    printf("argv[%d]{ ",i);
-    if (argv[i] != NULL)
-    {
-      printf("%s %p",argv[i],argv[i]);
-    }
-    printf("}\n");
-  }
+  //environ = envp;
+  // for (int i = 0; i < argc; i++)
+  // {
+  //   printf("argv[%d]{ ",i);
+  //   if (argv[i] != NULL)
+  //   {
+  //     printf("%s %p",argv[i],argv[i]);
+  //   }
+  //   printf("}\n");
+  // }
   exit(main(argc, argv, envp));
   //exit(main(0,argv,envp));
   assert(0);
