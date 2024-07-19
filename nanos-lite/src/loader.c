@@ -32,21 +32,30 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       uint32_t now_offset = now_P-> p_offset;
       uint32_t now_mem_size = now_P->p_memsz;
       uint32_t now_file_size = now_P->p_filesz;
+#ifdef HAS_VME
       uint16_t Page_number = now_mem_size/PGSIZE;
       if(now_mem_size % PGSIZE != 0)Page_number++;
       void *ptr = new_page(Page_number) - PGSIZE * Page_number;
       memset(ptr,0,PGSIZE * Page_number);
+      uintptr_t P = (uintptr_t)now_addr - ((uintptr_t)now_addr & 0xfffff000);
       now_addr = (void *)((uintptr_t)now_addr & 0xfffff000);
       Log("ptr = %p now addr = %p",ptr,now_addr);
       for(int i = 0;i<Page_number;i++){
         map(&pcb->as,now_addr + i * PGSIZE,ptr + i * PGSIZE,7);
       }
+#endif
       //printf("here\n");
       fs_lseek(fd,now_offset,0);
       //fs_read(fd,now_addr,now_mem_size);
-      fs_read(fd,ptr,now_mem_size);
+#ifdef HAS_VME
+      fs_read(fd,ptr + P,now_mem_size);
       //ramdisk_read(now_addr,now_offset,now_mem_size);
-      memset(ptr + now_file_size,0,now_mem_size - now_file_size);
+      memset(ptr + P + now_file_size,0,now_mem_size - now_file_size);
+#else
+      fs_read(fd,now_addr,now_mem_size);
+      //ramdisk_read(now_addr,now_offset,now_mem_size);
+      memset(now_addr + now_file_size,0,now_mem_size - now_file_size);
+#endif
     }
   }
   return elf_head.e_entry;

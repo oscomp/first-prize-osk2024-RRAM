@@ -51,6 +51,7 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   Log("stack.start: %p", pcb->stack);
   Log("heap.start: %p, head.end: %p", heap.start, heap.end);
   void *ustack_end = new_page(8);
+
 #ifdef HAS_VME
   void *ustack_start = ustack_end - 8 * PGSIZE;
   void *ustack_vstart = pcb->as.area.end - 8 * PGSIZE;
@@ -59,31 +60,43 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   }
 #endif
   uintptr_t temp_argv[100] = {},temp_envp[100] = {};
-  int str_area_len = (argclen + envclen + 64 + (1 + argc + 1 + envc + 1) * sizeof(uintptr_t));
-  Log("before round %p",ustack_end - str_area_len);
-  char *string_area = (char *)ROUNDUP(ustack_end - str_area_len,16);
-  Log("after round %p",string_area);
-  uintptr_t *string_space = (uintptr_t *)(string_area);
 
-  Log("ustack_end = %p",string_area);
-  uintptr_t ustack_vend = ROUNDUP(pcb->as.area.end - str_area_len,16);
-  Log("ustack_vend = %p",ustack_vend);
-  pcb->cp->GPRx = (uintptr_t)ustack_vend;
-  string_area += (1 + argc + 1 + envc + 1) * sizeof(uintptr_t);
-  ustack_vend += (1 + argc + 1 + envc + 1) * sizeof(uintptr_t);
+  int str_area_len = (argclen + envclen + 64 + (1 + argc + 1 + envc + 1) * sizeof(uintptr_t));
+  //Log("before round %p",ustack_end - str_area_len);
+  void *ustack_real_end = (void *)ROUNDDOWN(ustack_end - str_area_len,16);
+  void *ustack_virt_end = (void *)ROUNDDOWN(pcb->as.area.end - str_area_len,16);
+  char *string_real_area = (char *)(ustack_real_end);
+  char *string_virt_area = (char *)(ustack_virt_end);
+  //Log("after round %p",string_area);
+  uintptr_t *string_space = (uintptr_t *)(string_real_area);
+
+  //Log("ustack_end = %p",string_area);
+  //uintptr_t ustack_vend = ROUNDDOWN(pcb->as.area.end - str_area_len,16);
+  //Log("ustack_vend = %p",ustack_vend);
+  string_real_area += (1 + argc + 1 + envc + 1) * sizeof(uintptr_t);
+  string_virt_area += (1 + argc + 1 + envc + 1) * sizeof(uintptr_t);
+
   for(int i = 0; i < argc;i++){
     int len = strlen(argv[i]);
-    strncpy(string_area,argv[i],len+1);
-    temp_argv[i] = (uintptr_t)ustack_vend;
-    string_area += len + 1;
-    ustack_vend += len + 1;
+    strncpy(string_real_area,argv[i],len+1);
+    temp_argv[i] = (uintptr_t)string_real_area;
+    string_real_area += len + 1;
+#ifdef HAS_VME
+    temp_argv[i] = (uintptr_t)string_virt_area;
+    string_virt_area += len + 1;
+#endif
+    string_virt_area += len + 1;
   }
   for(int i = 0; i < envc;i++){
     int len = strlen(envp[i]);
-    strncpy(string_area,envp[i],len+1);
-    temp_envp[i] = (uintptr_t)ustack_vend;
-    string_area += len + 1;
-    ustack_vend += len + 1;
+    strncpy(string_real_area,envp[i],len+1);
+    temp_envp[i] = (uintptr_t)string_real_area;
+    string_real_area += len + 1;
+    string_real_area += len + 1;
+#ifdef HAS_VME
+    temp_envp[i] = (uintptr_t)string_virt_area;
+    string_virt_area += len + 1;
+#endif
   }
   Log("ustack.end: %p,argc = %d", string_space, argc);
   string_space[0] = argc;
@@ -106,6 +119,10 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   //pcb->cp->GPR1 = (uintptr_t)ROUNDUP(map_stack_end - str_area_len,sizeof(uintptr_t));
   // Log("ustack_end = %p,map_stack_end = %p", string_space,map_stack_end);
   //pcb->cp->GPRx = (uintptr_t)string_space;
+  pcb->cp->GPRx = (uintptr_t)ustack_real_end;
+#ifdef HAS_VME
+  pcb->cp->GPRx = (uintptr_t)ustack_virt_end;
+#endif
 }
 
 void switch_boot_pcb()
