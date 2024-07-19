@@ -53,20 +53,21 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   void *map_stack_end = (void *)(ROUNDDOWN(pcb->as.area.end - 1,PGSIZE));
   uintptr_t temp_argv[100] = {},temp_envp[100] = {};
   int str_area_len = (argclen + envclen + 10 + (1 + argc + 1 + envc + 1) * sizeof(uintptr_t));
+
   char *string_area = (char *)ROUNDUP(ustack_end - str_area_len,sizeof(uintptr_t));
   while((uintptr_t)string_area % 16 != 8){
     string_area--;
   }
   uintptr_t *string_space = (uintptr_t *)(string_area);
 
-  Log("map_stack_end = %p",ROUNDUP(map_stack_end - str_area_len,sizeof(uintptr_t)));
+  Log("ustack_end = %p",string_area);
   uintptr_t ustack_vend = ROUNDUP(map_stack_end - str_area_len,sizeof(uintptr_t));
   while((uintptr_t)ustack_vend % 16 != 8){
     ustack_vend--;
   }
   Log("ustack_vend = %p",ustack_vend);
+  naive_uload(pcb, filename);
   pcb->cp->GPRx = ustack_vend;
-  
   string_area += (1 + argc + 1 + envc + 1) * sizeof(uintptr_t);
   ustack_vend += (1 + argc + 1 + envc + 1) * sizeof(uintptr_t);
   for(int i = 0; i < argc;i++){
@@ -105,7 +106,7 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
     string_space[argc + i + 2] = temp_envp[i];
   }
   string_space[argc + 2 + envc] = 0;
-  naive_uload(pcb, filename);
+
   //pcb->cp->GPR1 = (uintptr_t)ROUNDUP(map_stack_end - str_area_len,sizeof(uintptr_t));
   // Log("ustack_end = %p,map_stack_end = %p", string_space,map_stack_end);
   //pcb->cp->GPRx = (uintptr_t)string_space;
