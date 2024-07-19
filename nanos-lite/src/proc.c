@@ -25,19 +25,18 @@ int execve_context(const char *filename, char *const argv[], char *const envp[])
     Log("current = 0\n");
   if (current == &pcb[1])
     Log("current = 1\n");
-  memset(current, 0, sizeof(PCB));
   context_uload(current, filename, argv, envp);
   return 0;
 }
 
 void context_uload(PCB *pcb, const char *filename, char *const argv[], char *const envp[])
 {
-  protect(&pcb->as);
+  //protect(&pcb->as);
   int argc = 0,argclen = 0,envc = 0,envclen = 0;
   if (argv)
     while (argv[argc] != NULL)
     {
-      argclen += strlen(argv[argc]);
+      argclen += strlen(argv[argc]) + 1;
       argc++;
     }
   else
@@ -45,36 +44,34 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   if (envp)
     while (envp[envc] != NULL)
     {
-      envclen += strlen(envp[envc]);
+      envclen += strlen(envp[envc]) + 1;
       envc++;
     }
   Log("stack.start: %p", pcb->stack);
   Log("heap.start: %p, head.end: %p", heap.start, heap.end);
   void *ustack_end = new_page(8);
-  void *map_stack_end = (void *)(((uintptr_t)pcb->as.area.end - 1) & 0xfffff000);
-  Log("map_stack_end = %p", map_stack_end);
   uintptr_t temp_argv[100] = {},temp_envp[100] = {};
-  int str_area_len = (argclen + envclen + argc*4 + envc*4);
-  while(str_area_len % 32 != 0)str_area_len++;
-  void *string_area = ustack_end - str_area_len;
+  int str_area_len = (argclen + envclen + 10 + (1 + argc + 1 + envc + 1) * sizeof(uintptr_t));
+  char *string_area = (char *)ROUNDUP(ustack_end - str_area_len,sizeof(uintptr_t));
+  uintptr_t *string_space = (uintptr_t *)(string_area);
+  string_area += (1 + argc + 1 + envc + 1) * sizeof(uintptr_t);
   for(int i = 0; i < argc;i++){
-    strcpy(string_area,argv[i]);
+    int len = strlen(argv[i]);
+    strncpy(string_area,argv[i],len+1);
     temp_argv[i] = (uintptr_t)string_area;
-    string_area += strlen(argv[i]);
-    string_area += 2;
+    string_area += len + 1;
   }
   for(int i = 0; i < envc;i++){
-    strcpy(string_area,envp[i]);
+    int len = strlen(envp[i]);
+    strncpy(string_area,envp[i],len+1);
     temp_envp[i] = (uintptr_t)string_area;
-    string_area += strlen(argv[i]);
-    string_area += 2;
+    string_area += len + 1;
   }
   // for (int i = 0; i < 8; i++)
   // {
   //   map(&pcb->as, map_stack_end - i * PGSIZE, ustack_end - i * PGSIZE, 3);
   //   Log("ustack = %p,map_stack = %p", ustack_end - i * PGSIZE, map_stack_end - i * PGSIZE);
   // }
-  uintptr_t *string_space = (uintptr_t *)(ustack_end - str_area_len - (1 + argc + 1 + envc + 1) * 4);
   Log("ustack.end: %p,argc = %d", string_space, argc);
   string_space[0] = argc;
   // ustack_end[1] = (uintptr_t)filename;
@@ -120,10 +117,10 @@ void init_proc()
   Log("Initializing processes...");
   // char *argv1[] = {"--skip", NULL};
   // char *envp1[] = {"PATH=/bin", NULL};
-  char *argv2[] = {"/bin/dummy", NULL};
+  char *argv2[] = {"/bin/exec-test", NULL};
   char *envp2[] = {NULL};
   context_kload(&pcb[0], hello_fun, "x");
-  context_uload(&pcb[1], "/bin/nterm", argv2, envp2);
+  context_uload(&pcb[1], "/bin/exec-test", argv2, envp2);
   // context_kload(&pcb[1],hello_fun,"y");
   switch_boot_pcb();
   // load program here
