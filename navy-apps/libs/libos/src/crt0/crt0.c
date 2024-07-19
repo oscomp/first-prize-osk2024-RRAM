@@ -24,16 +24,16 @@ void call_main(uintptr_t *args)
   char **argv = NULL, **envp = NULL;
   argv = (char **)(args + 1);
   envp = (char **)(args + 1 + argc);
-  //environ = envp;
-  // for (int i = 0; i < argc; i++)
-  // {
-  //   printf("argv[%d]{ ",i);
-  //   if (argv[i] != NULL)
-  //   {
-  //     printf("%s %p",argv[i],argv[i]);
-  //   }
-  //   printf("}\n");
-  // }
+  environ = envp;
+  for (int i = 0; i < argc; i++)
+  {
+    printf("argv[%d]{ ",i);
+    if (argv[i] != NULL)
+    {
+      printf("%s %p",argv[i],argv[i]);
+    }
+    printf("}\n");
+  }
   exit(main(argc, argv, envp));
   //exit(main(0,argv,envp));
   assert(0);
