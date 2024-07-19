@@ -11,7 +11,7 @@ void context_kload(PCB *pcb, void (*entry)(void *), void *arg)
 {
   Context *cp = kcontext((Area){pcb->stack, pcb->stack + STACK_SIZE}, entry, arg);
   pcb->cp = cp;
-  // cp->pdir = NULL;
+  cp->pdir = NULL;
 }
 
 int execve_context(const char *filename, char *const argv[], char *const envp[])
