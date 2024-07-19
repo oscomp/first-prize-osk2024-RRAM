@@ -19,7 +19,7 @@ void call_main(uintptr_t *args)
   // printf("argv = %p call_main = %p\n",args,call_main);
   //assert(args != NULL);
   int argc = args[0];
-  // printf("args = %d\n",argc);
+  printf("args = %d\n",argc);
   //printf("Here\n");
   char **argv = NULL, **envp = NULL;
   argv = (char **)(args + 1);

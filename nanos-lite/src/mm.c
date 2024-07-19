@@ -3,13 +3,16 @@
 static void *pf = NULL;
 
 void* new_page(size_t nr_page) {
+  Log("pf before = %p,nr_page = %d",pf,nr_page);
   pf += nr_page * PGSIZE;
+  Log("pf after = %p",pf);
   return pf;
 }
 
 #ifdef HAS_VME
 static void* pg_alloc(int n) {
-  void *new = new_page(n/PGSIZE);
+  int nr_page = n/PGSIZE;
+  void *new = new_page(nr_page);
   assert(n%PGSIZE == 0);
   void *begin = new - n;
   memset(begin,0,n);

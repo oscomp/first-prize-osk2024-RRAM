@@ -35,6 +35,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       uint16_t Page_number = now_mem_size/PGSIZE;
       if(now_mem_size % PGSIZE != 0)Page_number++;
       void *ptr = new_page(Page_number) - PGSIZE * Page_number;
+      memset(ptr,0,PGSIZE * Page_number);
       now_addr = (void *)((uintptr_t)now_addr & 0xfffff000);
       Log("ptr = %p now addr = %p",ptr,now_addr);
       for(int i = 0;i<Page_number;i++){
