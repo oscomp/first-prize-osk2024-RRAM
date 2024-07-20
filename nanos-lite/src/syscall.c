@@ -5,12 +5,14 @@
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <proc.h>
+#include <memory.h>
 int sys_exit(int code);
 int sys_open(char *filename,int flags,int mode);
 size_t sys_read(int fs,void *buffer,size_t length);
 size_t sys_write(int fs,void *buffer,size_t length);
 int sys_close(int fs);
 size_t sys_lseek(int fs,size_t offset, int whence);
+int sys_brk(uintptr_t brk);
 int sys_gettimeofday(struct timeval *tv, struct timezone *tz);
 int sys_execve(const char *filename, char *const argv[], char *const envp[]);
 
@@ -63,6 +65,10 @@ int sys_close(int fs){
 
 size_t sys_lseek(int fs,size_t offset, int whence){
   return fs_lseek(fs,offset,whence);
+}
+
+int sys_brk(uintptr_t brk){
+  return mm_brk(brk);
 }
 
 int sys_gettimeofday(struct timeval *tv, struct timezone *tz){

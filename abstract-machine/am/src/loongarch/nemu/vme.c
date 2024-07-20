@@ -61,7 +61,7 @@ bool vme_init(void *(*pgalloc_f)(int), void (*pgfree_f)(void *))
   }
   //printf("kas.ptr = %p\n",kas.ptr);
   set_PGDH(kas.ptr);
-  set_PGDL(NULL);
+  set_PGDL(kas.ptr);
   //printf("kas.ptr = %p\n",kas.ptr);
   set_CRMD();
   vme_enable = 1;
@@ -82,7 +82,7 @@ void unprotect(AddrSpace *as)
 
 void __am_get_cur_as(Context *c)
 {
-  c->pdir = (vme_enable ? get_PGDL() : NULL);
+  if(c->pdir != NULL)c->pdir = (vme_enable ? get_PGDL() : NULL);
 }
 
 void __am_switch(Context *c)
