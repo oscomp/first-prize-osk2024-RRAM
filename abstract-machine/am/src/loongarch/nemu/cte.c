@@ -11,10 +11,11 @@ Context* __am_irq_handle(Context *c) {
   if (user_handler) {
     Event ev = {0};
     uintptr_t ecode = ((c->estat >> 15) & 0x3f);
-    switch (ecode) {
-      case 0:ev.event = EVENT_IRQ_TIMER;
-      case 0xB:ev.event = EVENT_SYSCALL;
-      case 0x1A:ev.event = EVENT_YIELD;
+    printf("ecode = %d\n",ecode);
+    switch (ecode) {  
+      case 0:ev.event = EVENT_IRQ_TIMER;break;
+      case 0xB:ev.event = EVENT_SYSCALL;break;
+      case 0x1A:ev.event = EVENT_YIELD;break;
       // case 0: case 1: case 2: case 3: case 4:ev.event = EVENT_SYSCALL; break;
       // case 5: ev.event = EVENT_IRQ_TIMER; break;
       // case 6: case 7: case 8: case 9: case 10:case 11:
