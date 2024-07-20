@@ -35,7 +35,7 @@ int mm_brk(uintptr_t brk) {
     void *vaddr = (void *)last_brk;
     void *paddr = new_page(nr_page) - nr_page * PGSIZE;
     for(int i = 0;i<nr_page;i++){
-      map(&current->as,vaddr,paddr,7);
+      map(&current->as,vaddr + i * PGSIZE,paddr + i *PGSIZE,7);
     }
     current->max_brk = new_brk;
   }
