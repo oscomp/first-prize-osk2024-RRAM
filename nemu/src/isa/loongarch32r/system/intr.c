@@ -23,11 +23,27 @@ word_t isa_raise_intr(word_t NO, vaddr_t epc) {
   uint32_t mask = 0x7;
   cpu.csr.PRMD = (cpu.csr.PRMD & ~mask) | (cpu.csr.CRMD & mask);
   cpu.csr.CRMD &= ~mask;
+  cpu.csr.ESTAT = (NO & 0x3f) << 15;
+  if(cpu.gpr[11] == -1)cpu.csr.ESTAT = 0x1A << 15;
   return cpu.csr.EENTRY;
 }
 
-word_t isa_query_intr() {
+#define IRQ_TIMER 0
+#define IRQ_EMPTY 0x1b
+
+word_t isa_quit_intr(){
   uint32_t mask = 0x7;
   cpu.csr.CRMD = (cpu.csr.CRMD & ~mask) | (cpu.csr.PRMD & mask);
+  cpu.csr.ESTAT = 0;
   return cpu.csr.ERA;
+}
+
+word_t isa_query_intr() {
+  uint32_t mask_IE = 0x4;
+  if(cpu.csr.CRMD & mask_IE){
+    cpu.csr.CRMD &= ~mask_IE;
+    cpu.INTR = false;
+    return IRQ_TIMER;
+  }
+  return IRQ_EMPTY;
 }

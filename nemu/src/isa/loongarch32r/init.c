@@ -29,7 +29,8 @@ static const uint32_t img [] = {
 static void restart() {
   /* Set the initial program counter. */
   cpu.pc = RESET_VECTOR;
-  cpu.csr.CRMD = 0x8;
+  cpu.csr.CRMD = 0xc;//PLV = 0（特权级） IE = 1(开中断) DA = 1（直接映射）PG = 0（未开启页表）
+  cpu.INTR = false;
   /* The zero register is always 0. */
   cpu.gpr[0] = 0;
 }
