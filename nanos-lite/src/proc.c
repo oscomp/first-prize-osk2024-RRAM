@@ -31,7 +31,9 @@ int execve_context(const char *filename, char *const argv[], char *const envp[])
 
 void context_uload(PCB *pcb, const char *filename, char *const argv[], char *const envp[])
 {
+#ifdef HAS_VME
   protect(&pcb->as);
+#endif
   naive_uload(pcb, filename);
   int argc = 0,argclen = 0,envc = 0,envclen = 0;
   if (argv)
