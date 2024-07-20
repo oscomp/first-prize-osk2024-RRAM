@@ -84,7 +84,7 @@ end:
 }
 
 void map(AddrSpace *as, void *va, void *pa, int prot) {
-  printf("map va = %p,pa = %p\n",va,pa);
+  //printf("map va = %p,pa = %p\n",va,pa);
   assert(IN_RANGE(va, USER_SPACE));
   assert((uintptr_t)va % __am_pgsize == 0);
   assert((uintptr_t)pa % __am_pgsize == 0);

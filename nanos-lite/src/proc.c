@@ -137,7 +137,7 @@ void hello_fun(void *arg)
   int j = 1;
   while (1)
   {
-    if (j % 1000 == 0)
+    if (j % 10000 == 0)
       Log("Hello World from Nanos-lite with arg '%s' for the %dth time!", (char *)arg, j);
     j++;
     yield();
@@ -149,7 +149,7 @@ void init_proc()
   Log("Initializing processes...");
   // char *argv1[] = {"--skip", NULL};
   // char *envp1[] = {"PATH=/bin", NULL};
-  char *argv2[] = {"/bin/pal", "--skip",NULL};
+  char *argv2[] = {"/bin/pal","--skip",NULL};
   char *envp2[] = {NULL};
   context_kload(&pcb[0], hello_fun, "x");
   context_uload(&pcb[1], "/bin/pal", argv2, envp2);
