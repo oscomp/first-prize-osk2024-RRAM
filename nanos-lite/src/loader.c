@@ -35,7 +35,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
 #ifdef HAS_VME
       uint16_t Page_number = now_mem_size/PGSIZE;
       uintptr_t P = (uintptr_t)now_addr - ((uintptr_t)now_addr & 0xfffff000);
-      if(now_mem_size % PGSIZE != 0)Page_number+=2;
+      if(now_mem_size % PGSIZE != 0)Page_number+=3;
       void *ptr = new_page(Page_number) - PGSIZE * Page_number;
       memset(ptr,0,PGSIZE * Page_number);
       now_addr = (void *)((uintptr_t)now_addr & 0xfffff000);

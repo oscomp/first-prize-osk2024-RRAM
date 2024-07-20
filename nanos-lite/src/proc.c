@@ -149,8 +149,8 @@ void init_proc()
   // char *envp1[] = {"PATH=/bin", NULL};
   char *argv2[] = {"/bin/dummy", NULL};
   char *envp2[] = {NULL};
-  //context_kload(&pcb[0], hello_fun, "x");
-  context_uload(&pcb[0], "/bin/dummy", argv2, envp2);
+  context_kload(&pcb[0], hello_fun, "x");
+  context_uload(&pcb[1], "/bin/dummy", argv2, envp2);
   // context_kload(&pcb[1],hello_fun,"y");
   switch_boot_pcb();
   // load program here
@@ -162,7 +162,7 @@ Context *schedule(Context *prev)
   assert(current != NULL);
   assert(prev != NULL);
   current->cp = prev;
-  current = (current == &pcb[0] ? &pcb[0] : &pcb[0]);
+  current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
   return current->cp;
   // return NULL;
 }
