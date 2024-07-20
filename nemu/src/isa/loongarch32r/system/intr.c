@@ -32,7 +32,7 @@ word_t isa_quit_intr(){
   uint32_t mask = 0x7;
   cpu.csr.CRMD = (cpu.csr.CRMD & ~mask) | (cpu.csr.PRMD & mask);
   //printf("now CRMD = %x\n",cpu.csr.CRMD);
-  cpu.csr.ESTAT = 0;
+  //cpu.csr.ESTAT = 0;
   return cpu.csr.ERA;
 }
 
