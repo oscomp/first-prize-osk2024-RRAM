@@ -65,8 +65,8 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
 
   int str_area_len = (argclen + envclen + 64 + (1 + argc + 1 + envc + 1) * sizeof(uintptr_t));
   //Log("before round %p",ustack_end - str_area_len);
-  void *ustack_real_end = (void *)ROUNDUP(ustack_end - str_area_len,16);
-  void *ustack_virt_end = (void *)ROUNDUP(pcb->as.area.end - str_area_len,16);
+  void *ustack_real_end = (void *)ROUNDDOWN(ustack_end - str_area_len,16);
+  void *ustack_virt_end = (void *)ROUNDDOWN(pcb->as.area.end - str_area_len,16);
   char *string_real_area = (char *)(ustack_real_end);
   char *string_virt_area = (char *)(ustack_virt_end);
   //Log("after round %p",string_area);
@@ -87,13 +87,11 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
     temp_argv[i] = (uintptr_t)string_virt_area;
     string_virt_area += len + 1;
 #endif
-    string_virt_area += len + 1;
   }
   for(int i = 0; i < envc;i++){
     int len = strlen(envp[i]);
     strncpy(string_real_area,envp[i],len+1);
     temp_envp[i] = (uintptr_t)string_real_area;
-    string_real_area += len + 1;
     string_real_area += len + 1;
 #ifdef HAS_VME
     temp_envp[i] = (uintptr_t)string_virt_area;
