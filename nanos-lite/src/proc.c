@@ -164,7 +164,7 @@ Context *schedule(Context *prev)
   assert(current != NULL);
   assert(prev != NULL);
   current->cp = prev;
-  if(count < 10){
+  if(count < 100){
     current = &pcb[1];
     count++;
   }
