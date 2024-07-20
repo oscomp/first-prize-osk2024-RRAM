@@ -24,7 +24,7 @@ word_t isa_raise_intr(word_t NO, vaddr_t epc) {
   cpu.csr.PRMD = (cpu.csr.PRMD & ~mask) | (cpu.csr.CRMD & mask);
   cpu.csr.CRMD &= ~mask;
   cpu.csr.ESTAT = (NO & 0x3f) << 15;
-  if(cpu.gpr[11] == -1)cpu.csr.ESTAT = 0x1A << 15;
+  if(cpu.gpr[11] == (word_t)-1)cpu.csr.ESTAT = 0x1A << 15;
   return cpu.csr.EENTRY;
 }
 
