@@ -55,7 +55,7 @@ Context *kcontext(Area kstack, void (*entry)(void *), void *arg) {
 }
 
 void yield() {
-  asm volatile("li.w $a7, -1; syscall 0");
+  asm volatile("li.w $a7, -1; syscall 0;li.w $a7 ,0;");
 }
 
 bool ienabled() {
