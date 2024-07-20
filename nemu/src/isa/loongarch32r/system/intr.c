@@ -39,7 +39,6 @@ word_t isa_quit_intr(){
 word_t isa_query_intr() {
   uint32_t mask_IE = 0x4;
   if(cpu.csr.CRMD & mask_IE){
-    cpu.csr.CRMD &= ~mask_IE;
     cpu.INTR = false;
     return IRQ_TIMER;
   }
