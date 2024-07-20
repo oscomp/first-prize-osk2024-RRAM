@@ -49,6 +49,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       Log("ptr = %p now addr = %p p = %d now_mem_size = %d",ptr,now_addr,P,now_mem_size);
       for(int i = 0;i<Page_number;i++){
         map(&pcb->as,now_addr + i * PGSIZE,ptr + i * PGSIZE,7);
+        if((uintptr_t)(now_addr + (i+1) * PGSIZE) > pcb->max_brk)pcb->max_brk = (uintptr_t)(now_addr + (i+1) * PGSIZE);
       }
 #endif
       //printf("here\n");
