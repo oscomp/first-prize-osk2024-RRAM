@@ -11,7 +11,6 @@ void context_kload(PCB *pcb, void (*entry)(void *), void *arg)
 {
   Context *cp = kcontext((Area){pcb->stack, pcb->stack + STACK_SIZE}, entry, arg);
   pcb->cp = cp;
-  cp->estat |= 0x4;//开中断
   //cp->pdir = NULL;
 }
 
@@ -124,7 +123,6 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
 #ifdef HAS_VME
   pcb->cp->GPRx = (uintptr_t)ustack_virt_end;
 #endif
-  pcb->cp->estat |= 0x4;//开中断
 }
 
 void switch_boot_pcb()
@@ -134,6 +132,7 @@ void switch_boot_pcb()
 
 void hello_fun(void *arg)
 {
+  //iset(1);
   int j = 1;
   while (1)
   {
