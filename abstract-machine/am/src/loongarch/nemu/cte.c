@@ -46,7 +46,7 @@ bool cte_init(Context*(*handler)(Event, Context*)) {
 
 Context *kcontext(Area kstack, void (*entry)(void *), void *arg) {
   Context *c = (Context *)(kstack.end - sizeof(Context));
-  //c->prmd |= 0x4; 
+  c->prmd |= 0x4; 
   memset(c, 0, sizeof(Context));
   c->era = (uintptr_t)entry;
   c->GPRx = (uintptr_t)arg;
