@@ -63,4 +63,15 @@ bool ienabled() {
 }
 
 void iset(bool enable) {
+    uintptr_t mode = 0;
+    asm volatile("csrrd %0, 0x0" : "=r"(mode) : : "memory");
+    printf("mode = %p\n", (void *)mode);
+    if(enable){
+      mode = mode | 0x4;
+    }
+    else{
+      mode = mode & ~0x4;
+    }
+    printf("mode = %p\n", (void *)mode);
+    asm volatile("csrwr %0, 0x0" : : "r"(mode) : "memory");
 }
