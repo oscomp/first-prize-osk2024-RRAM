@@ -7,7 +7,7 @@ Context* schedule(Context *prev);
 static Context* do_event(Event e, Context* c) {
   switch (e.event) {
     case EVENT_YIELD: /*Log("EVENT_YIELD");*/ c = schedule(c);break;
-    case EVENT_IRQ_TIMER: /*Log("EVENT_IRQ_TIMER");*/ c = schedule(c);break;
+    case EVENT_IRQ_TIMER: Log("EVENT_IRQ_TIMER"); c = schedule(c);break;
     //case EVENT_PAGEFAULT:Log("EVENT_PAGEFAULT");c = schedule(c);break;
     case EVENT_SYSCALL: do_syscall(c);break;
     default: panic("Unhandled event ID = %d", e.event);
