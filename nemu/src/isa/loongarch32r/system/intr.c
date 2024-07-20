@@ -28,9 +28,6 @@ word_t isa_raise_intr(word_t NO, vaddr_t epc) {
   return cpu.csr.EENTRY;
 }
 
-#define IRQ_TIMER 0
-#define IRQ_EMPTY 0x1b
-
 word_t isa_quit_intr(){
   uint32_t mask = 0x7;
   cpu.csr.CRMD = (cpu.csr.CRMD & ~mask) | (cpu.csr.PRMD & mask);
@@ -45,5 +42,5 @@ word_t isa_query_intr() {
     cpu.INTR = false;
     return IRQ_TIMER;
   }
-  return IRQ_EMPTY;
+  return INTR_EMPTY;
 }
