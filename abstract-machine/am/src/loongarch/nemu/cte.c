@@ -11,7 +11,7 @@ Context* __am_irq_handle(Context *c) {
   if (user_handler) {
     Event ev = {0};
     uintptr_t ecode = ((c->estat >> 15) & 0x3f);
-    //printf("ecode = %d\n",ecode);
+    printf("ecode = %d\n",ecode);
     switch (ecode) {  
       case 0:ev.event = EVENT_IRQ_TIMER;break;
       case 0xB:ev.event = EVENT_SYSCALL;break;
@@ -55,7 +55,7 @@ Context *kcontext(Area kstack, void (*entry)(void *), void *arg) {
 }
 
 void yield() {
-  asm volatile("li.w $a7, -1; syscall 0;li.w $a7 ,0;");
+  asm volatile("li.w $a7, -1; syscall 0;");
 }
 
 bool ienabled() {
