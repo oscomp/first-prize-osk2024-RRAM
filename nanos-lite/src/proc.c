@@ -65,8 +65,8 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
 
   int str_area_len = (argclen + envclen + 64 + (1 + argc + 1 + envc + 1) * sizeof(uintptr_t));
   //Log("before round %p",ustack_end - str_area_len);
-  void *ustack_real_end = (void *)ROUNDDOWN(ustack_end - str_area_len,16);
-  void *ustack_virt_end = (void *)ROUNDDOWN(pcb->as.area.end - str_area_len,16);
+  void *ustack_real_end = (void *)ROUNDUP(ustack_end - str_area_len,16);
+  void *ustack_virt_end = (void *)ROUNDUP(pcb->as.area.end - str_area_len,16);
   char *string_real_area = (char *)(ustack_real_end);
   char *string_virt_area = (char *)(ustack_virt_end);
   //Log("after round %p",string_area);
