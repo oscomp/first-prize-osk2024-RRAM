@@ -29,6 +29,17 @@ int main() {
 
   Log("Finish initialization");
 
+  unsigned int sp, a0;
+  asm volatile(
+      "addi.w %0, $sp, 0\n\t" // 将sp寄存器的值加载到sp变量
+      "addi.w %1, $a0, 0\n\t" // 将a0寄存器的值加载到a0变量
+      : "=r"(sp), "=r"(a0)    // 输出操作数
+      :                       // 无输入操作数
+  );
+  printf("SP register: 0x%08x\n", sp);
+  printf("A0 register: 0x%08x\n", a0);
+  // printf("argv = %p call_main = %p\n",args,call_main);
+  // assert(args != NULL);
 #ifdef HAS_CTE
   yield();
 #endif
