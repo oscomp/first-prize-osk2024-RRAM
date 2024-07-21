@@ -36,8 +36,8 @@ int main() {
       : "=r"(sp), "=r"(a0)    // 输出操作数
       :                       // 无输入操作数
   );
-  printf("SP register: 0x%08x\n", sp);
-  printf("A0 register: 0x%08x\n", a0);
+  printf("SP register: 0x%p\n", sp);
+  printf("A0 register: 0x%p\n", a0);
   // printf("argv = %p call_main = %p\n",args,call_main);
   // assert(args != NULL);
 #ifdef HAS_CTE
