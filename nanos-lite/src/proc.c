@@ -151,9 +151,9 @@ void init_proc()
   char *envp1[] = {NULL};
   context_uload(&pcb[0],"/bin/hello",argv1,envp1);
   //context_kload(&pcb[1],hello_fun,"y");
-  char *argv2[] = {"/bin/nterm",NULL};
+  char *argv2[] = {"/bin/pal",NULL};
   char *envp2[] = {NULL};
-  context_uload(&pcb[1], "/bin/nterm", argv2, envp2);
+  context_uload(&pcb[1], "/bin/pal", argv2, envp2);
   switch_boot_pcb();
   // load program here
   // naive_uload(NULL,"/bin/dummy");
@@ -161,19 +161,19 @@ void init_proc()
 
 Context *schedule(Context *prev)
 {
-  //static int count = 0;
+  static int count = 0;
   assert(current != NULL);
   assert(prev != NULL);
   current->cp = prev;
-  // if(count < 100){
-  //   current = &pcb[1];
-  //   count++;
-  // }
-  // else{
-  //   current = &pcb[0];
-  //   count = 0;
-  // }
-  current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
+  if(count < 100){
+    current = &pcb[1];
+    count++;
+  }
+  else{
+    current = &pcb[0];
+    count = 0;
+  }
+  //current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
   return current->cp;
   // return NULL;
 }
