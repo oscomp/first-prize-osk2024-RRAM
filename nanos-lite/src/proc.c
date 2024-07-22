@@ -32,6 +32,7 @@ int execve_context(const char *filename, char *const argv[], char *const envp[])
 
 void context_uload(PCB *pcb, const char *filename, char *const argv[], char *const envp[])
 {
+  pcb->max_brk = 0;
 #ifdef HAS_VME
   protect(&pcb->as);
 #endif
