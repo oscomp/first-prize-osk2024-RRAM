@@ -85,7 +85,6 @@ int sys_execve(const char *filename, char *const argv[], char *const envp[]){
   if(ret == -1)return -1;
   //context_uload(pcb[1],filename,argv,envp);
   yield();
-  printf("should not reach here");
   return -1;
   //void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const envp[])
   //naive_uload(NULL, filename);
