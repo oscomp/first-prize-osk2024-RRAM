@@ -57,6 +57,7 @@ void get_key_code(){
 
 size_t events_read(void *buf, size_t offset, size_t len) {
   //yield();
+  int ret = 0;
   char *buf1 = "kd",*buf2 ="ku";
   get_key_code();
   if(is_empty()){
@@ -68,7 +69,7 @@ size_t events_read(void *buf, size_t offset, size_t len) {
     rear = (rear + 1) % 128;
     bool down = key_event.keydown;
     int code = key_event.keycode; 
-    int ret = 0;
+    
     if(down == 0){
       if(code == 2){
         switch_pcb(1);
