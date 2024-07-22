@@ -82,7 +82,7 @@ int sys_execve(const char *filename, char *const argv[], char *const envp[]){
   Log("execve %s",filename);
   int ret = execve_context(filename,argv,envp);
   if(ret == -1)return -1;
-  //switch_boot_pcb();//context_uload(pcb[1],filename,argv,envp);
+  switch_boot_pcb();//context_uload(pcb[1],filename,argv,envp);
   yield();
   return -1;
   //void context_uload(PCB *pcb,const char *filename,char *const argv[], char *const envp[])

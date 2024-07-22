@@ -25,6 +25,7 @@ int execve_context(const char *filename, char *const argv[], char *const envp[])
     Log("current = 0\n");
   if (current == &pcb[1])
     Log("current = 1\n");
+  memset(current,0,sizeof(PCB));
   context_uload(current, filename, argv, envp);
   return 0;
 }
