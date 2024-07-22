@@ -43,7 +43,7 @@ __am_asm_trap:
 
 User_lable:
   csrrd $t1,CSR_PRMD
-  lu12i.w $t2,0x3
+  addi.w $t2,$r0,0x3
   or $t1,$t2,$t1
   csrrd $t1,CSR_PRMD
   
@@ -86,9 +86,9 @@ End1_lable:
   csrwr $t2,CSR_SAVE3
   
   csrrd $t1,CSR_PRMD
-  lu12i.w $t2,0x3
+  addi.w $t2,$r0,0x3
   and $t1,$t2,$t1
-  bne $r0,$t1,End2_lable
+  beq $r0,$t1,End2_lable
 
   csrwr $sp,CSR_SAVE0
   csrrd $sp,CSR_SAVE1
