@@ -119,6 +119,7 @@ Context *ucontext(AddrSpace *as, Area kstack, void *entry)
   memset(c, 0, sizeof(Context));
   c->prmd |= 0x7; 
   c->pdir = as->ptr;
+  c->gpr[3] = (uintptr_t)c;
   //printf("c->pdir = %p\n",c->pdir);
   c->era = (uintptr_t)entry;
   // c->GPRx = (uintptr_t)kstack.end;
