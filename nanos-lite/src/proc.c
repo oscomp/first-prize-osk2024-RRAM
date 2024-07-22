@@ -32,6 +32,10 @@ int execve_context(const char *filename, char *const argv[], char *const envp[])
 
 void context_uload(PCB *pcb, const char *filename, char *const argv[], char *const envp[])
 {
+#ifdef HAS_VME
+  protect(&pcb->as);
+#endif
+  naive_uload(pcb, filename);
   int argc = 0,argclen = 0,envc = 0,envclen = 0;
   if (argv)
     while (argv[argc] != NULL)
@@ -51,7 +55,13 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   Log("heap.start: %p, head.end: %p", heap.start, heap.end);
   void *ustack_end = new_page(8);
 
-
+#ifdef HAS_VME
+  void *ustack_start = ustack_end - 8 * PGSIZE;
+  void *ustack_vstart = pcb->as.area.end - 8 * PGSIZE;
+  for(int i = 0 ; i < 8 ; i++){
+    map(&pcb->as,ustack_vstart + i * PGSIZE,ustack_start + i * PGSIZE,3);
+  }
+#endif
   uintptr_t temp_argv[100] = {},temp_envp[100] = {};
 
   int str_area_len = (argclen + envclen + 64 + (1 + argc + 1 + envc + 1) * sizeof(uintptr_t));
@@ -110,17 +120,6 @@ void context_uload(PCB *pcb, const char *filename, char *const argv[], char *con
   //pcb->cp->GPR1 = (uintptr_t)ROUNDUP(map_stack_end - str_area_len,sizeof(uintptr_t));
   // Log("ustack_end = %p,map_stack_end = %p", string_space,map_stack_end);
   //pcb->cp->GPRx = (uintptr_t)string_space;
-#ifdef HAS_VME
-  protect(&pcb->as);
-#endif
-  naive_uload(pcb, filename);
-#ifdef HAS_VME
-  void *ustack_start = ustack_end - 8 * PGSIZE;
-  void *ustack_vstart = pcb->as.area.end - 8 * PGSIZE;
-  for(int i = 0 ; i < 8 ; i++){
-    map(&pcb->as,ustack_vstart + i * PGSIZE,ustack_start + i * PGSIZE,3);
-  }
-#endif
   pcb->cp->GPRx = (uintptr_t)ustack_real_end;
 #ifdef HAS_VME
   pcb->cp->GPRx = (uintptr_t)ustack_virt_end;
@@ -153,9 +152,9 @@ void init_proc()
   char *envp1[] = {NULL};
   context_uload(&pcb[0],"/bin/hello",argv1,envp1);
   //context_kload(&pcb[1],hello_fun,"y");
-  char *argv2[] = {"/bin/exec-test",NULL};
+  char *argv2[] = {"/bin/pal",NULL};
   char *envp2[] = {NULL};
-  context_uload(&pcb[1], "/bin/nterm", argv2, envp2);
+  context_uload(&pcb[1], "/bin/pal", argv2, envp2);
   switch_boot_pcb();
   // load program here
   // naive_uload(NULL,"/bin/dummy");
