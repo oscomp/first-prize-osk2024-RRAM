@@ -6,7 +6,8 @@ static void *pf = NULL;
 void* new_page(size_t nr_page) {
   //Log("pf before = %p,nr_page = %d",pf,nr_page);
   pf += nr_page * PGSIZE;
-  //Log("pf after = %p",pf);
+  //f(pf )
+  Log("pf after = %p",pf);
   return pf;
 }
 
