@@ -162,19 +162,19 @@ void init_proc()
 
 Context *schedule(Context *prev)
 {
-  static int count = 0;
+  //static int count = 0;
   assert(current != NULL);
   assert(prev != NULL);
   current->cp = prev;
-  if(count < 100){
-    current = &pcb[1];
-    count++;
-  }
-  else{
-    current = &pcb[0];
-    count = 0;
-  }
-  //current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
+  // if(count < 100){
+  //   current = &pcb[1];
+  //   count++;
+  // }
+  // else{
+  //   current = &pcb[0];
+  //   count = 0;
+  // }
+  current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
   return current->cp;
   // return NULL;
 }
