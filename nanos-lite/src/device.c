@@ -37,7 +37,15 @@ size_t events_read(void *buf, size_t offset, size_t len) {
   }
   else{
     if(down == 0){
-      if()
+      if(code == 2){
+        switch_pcb(1);
+      }
+      if(code == 3){
+        switch_pcb(2);
+      }
+      if(code == 4){
+        switch_pcb(3);
+      }
       ret = snprintf((char *)buf,len,"%s %s\n",buf1,keyname[code]);
     }
     else ret = snprintf((char *)buf,len,"%s %s\n",buf2,keyname[code]);

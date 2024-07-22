@@ -8,6 +8,11 @@ static PCB pcb_boot = {};
 PCB *current = NULL;
 PCB *fs_pcb = NULL;
 
+void switch_pcb(int n){
+  assert(n >= 1 && n <= 3);
+  fs_pcb = &pcb[n];
+}
+
 void context_kload(PCB *pcb, void (*entry)(void *), void *arg)
 {
   Context *cp = kcontext((Area){pcb->stack, pcb->stack + STACK_SIZE}, entry, arg);
