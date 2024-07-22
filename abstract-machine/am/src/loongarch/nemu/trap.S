@@ -94,5 +94,7 @@ End1_lable:
   csrrd $sp,CSR_SAVE1
 
 End2_lable:
+  csrrd $t1,CSR_SAVE2
+  csrrd $t2,CSR_SAVE3
 
   ertn
