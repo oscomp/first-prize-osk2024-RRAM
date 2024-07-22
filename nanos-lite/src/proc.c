@@ -146,12 +146,12 @@ void hello_fun(void *arg)
 void init_proc()
 {
   Log("Initializing processes...");
-  char *argv1[] = {"/bin/hello", NULL};
-  char *envp1[] = {"PATH=/bin", NULL};
+  //char *argv1[] = {"/bin/hello", NULL};
+  //char *envp1[] = {NULL};
   char *argv2[] = {"/bin/pal",NULL};
   char *envp2[] = {NULL};
-  //context_kload(&pcb[0], hello_fun, "x");
-  context_uload(&pcb[0],"/bin/hello",argv1,envp1);
+  context_kload(&pcb[0], hello_fun, "x");
+  //context_uload(&pcb[0],"/bin/hello",argv1,envp1);
   context_uload(&pcb[1], "/bin/pal", argv2, envp2);
   //context_kload(&pcb[1],hello_fun,"y");
   switch_boot_pcb();
