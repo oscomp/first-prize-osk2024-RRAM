@@ -1,4 +1,5 @@
 #include <common.h>
+#include <proc.h>
 
 #if defined(MULTIPROGRAM) && !defined(TIME_SHARING)
 # define MULTIPROGRAM_YIELD() yield()
@@ -36,6 +37,7 @@ size_t events_read(void *buf, size_t offset, size_t len) {
   }
   else{
     if(down == 0){
+      if()
       ret = snprintf((char *)buf,len,"%s %s\n",buf1,keyname[code]);
     }
     else ret = snprintf((char *)buf,len,"%s %s\n",buf2,keyname[code]);

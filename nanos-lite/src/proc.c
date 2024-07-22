@@ -6,6 +6,7 @@
 static PCB pcb[MAX_NR_PROC] __attribute__((used)) = {};
 static PCB pcb_boot = {};
 PCB *current = NULL;
+PCB *fs_pcb = NULL;
 
 void context_kload(PCB *pcb, void (*entry)(void *), void *arg)
 {
@@ -150,12 +151,16 @@ void init_proc()
   Log("Initializing processes...");
   //context_kload(&pcb[0], hello_fun, "x");
   char *argv1[] = {"/bin/hello", NULL};
-  char *envp1[] = {NULL};
-  context_uload(&pcb[0],"/bin/hello",argv1,envp1);
+  char *envp[] = {NULL};
+  context_uload(&pcb[0],"/bin/hello",argv1,envp);
   //context_kload(&pcb[1],hello_fun,"y");
   char *argv2[] = {"/bin/nterm",NULL};
-  char *envp2[] = {NULL};
-  context_uload(&pcb[1], "/bin/nterm", argv2, envp2);
+  context_uload(&pcb[1], "/bin/nterm", argv2, envp);
+  char *argv3[] = {"/bin/pal",NULL};
+  context_uload(&pcb[2], "/bin/pal", argv3, envp);
+  char *argv4[] = {"/bin/bird",NULL};
+  context_uload(&pcb[3], "/bin/bird", argv4, envp);
+  fs_pcb = &pcb[1];
   switch_boot_pcb();
   // load program here
   // naive_uload(NULL,"/bin/dummy");
@@ -168,7 +173,7 @@ Context *schedule(Context *prev)
   assert(prev != NULL);
   current->cp = prev;
   if(count < 100){
-    current = &pcb[1];
+    current = fs_pcb;
     count++;
   }
   else{
