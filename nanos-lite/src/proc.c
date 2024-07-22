@@ -26,7 +26,7 @@ int execve_context(const char *filename, char *const argv[], char *const envp[])
   if (current == &pcb[1])
     Log("current = 1\n");
   //memset(current,0,sizeof(PCB));
-  context_uload(current, filename, argv, envp);
+  context_uload(&pcb[1], filename, argv, envp);
   return 0;
 }
 
@@ -154,7 +154,7 @@ void init_proc()
   //context_kload(&pcb[1],hello_fun,"y");
   char *argv2[] = {"/bin/nterm",NULL};
   char *envp2[] = {NULL};
-  context_uload(&pcb[1], "/bin/nterm", argv2, envp2);
+  context_uload(&pcb[1], "/bin/exec-test", argv2, envp2);
   switch_boot_pcb();
   // load program here
   // naive_uload(NULL,"/bin/dummy");
