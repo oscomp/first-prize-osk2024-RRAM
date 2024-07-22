@@ -28,31 +28,31 @@ f(30) f(31)
 .globl __am_asm_trap
 __am_asm_trap:
 
-//  csrwr $sp,CSR_SAVE1
-//  csrwr $t1,CSR_SAVE2
-//  csrwr $t2,CSR_SAVE3
+  csrwr $sp,CSR_SAVE1
+  csrwr $t1,CSR_SAVE2
+  csrwr $t2,CSR_SAVE3
   
-//  csrrd $sp,CSR_SAVE0
-//  bne $r0,$sp,User_lable
+  csrrd $sp,CSR_SAVE0
+  bne $r0,$sp,User_lable
   
-//  csrrd $t1,CSR_PRMD
-//  lu12i.w $t2,0xc
-//  and $t1,$t2,$t1
-//  csrrd $sp,CSR_SAVE1
-//  B End1_lable
+  csrrd $t1,CSR_PRMD
+  lu12i.w $t2,0xc
+  and $t1,$t2,$t1
+  csrrd $sp,CSR_SAVE1
+  B End1_lable
 
 User_lable:
-//  csrrd $t1,CSR_PRMD
-//  addi.w $t2,$r0,0x3
-//  or $t1,$t2,$t1
-//  csrrd $t1,CSR_PRMD
+  csrrd $t1,CSR_PRMD
+  addi.w $t2,$r0,0x3
+  or $t1,$t2,$t1
+  csrrd $t1,CSR_PRMD
   
 End1_lable:
-//  csrwr $r0,CSR_SAVE0
+  csrwr $r0,CSR_SAVE0
 
 
-//  csrrd $t1,CSR_SAVE2
-//  csrrd $t2,CSR_SAVE3
+  csrrd $t1,CSR_SAVE2
+  csrrd $t2,CSR_SAVE3
 
   addi.w $sp, $sp, -CONTEXT_SIZE
 
@@ -82,19 +82,19 @@ End1_lable:
   MAP(REGS, POP)
 
   addi.w $sp, $sp, CONTEXT_SIZE
-//  csrwr $t1,CSR_SAVE2
-//  csrwr $t2,CSR_SAVE3
+  csrwr $t1,CSR_SAVE2
+  csrwr $t2,CSR_SAVE3
   
-//  csrrd $t1,CSR_PRMD
-//  addi.w $t2,$r0,0x3
-//  and $t1,$t2,$t1
- // beq $r0,$t1,End2_lable
+  csrrd $t1,CSR_PRMD
+  addi.w $t2,$r0,0x3
+  and $t1,$t2,$t1
+  beq $r0,$t1,End2_lable
 
-//  csrwr $sp,CSR_SAVE0
-//  csrrd $sp,CSR_SAVE1
+  csrwr $sp,CSR_SAVE0
+  csrrd $sp,CSR_SAVE1
 
 End2_lable:
-//  csrrd $t1,CSR_SAVE2
-//  csrrd $t2,CSR_SAVE3
+  csrrd $t1,CSR_SAVE2
+  csrrd $t2,CSR_SAVE3
 
   ertn
