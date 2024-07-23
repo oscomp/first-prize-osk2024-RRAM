@@ -18,7 +18,14 @@
 #include "../local-include/reg.h"
 
 bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
-  return false;
+  bool result = true;
+  //if(ref_r->pc != pc)Log("Not the same State 0x%08x 0x%08x",ref_r->pc,pc);
+  for(int i = 0;i<32;i++){
+    //Log("%08x\n",ref_r->gpr[i]);
+    extern const char* regs[];
+    result &= difftest_check_reg(regs[i],pc,ref_r->gpr[i],gpr(i));
+  }
+  return result;
 }
 
 void isa_difftest_attach() {

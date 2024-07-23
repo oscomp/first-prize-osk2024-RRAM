@@ -72,6 +72,7 @@ void init_isa() {
 
 #else
 
+
 void init_isa() {
 }
 

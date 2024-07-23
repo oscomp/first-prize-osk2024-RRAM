@@ -72,6 +72,7 @@ void __am_switch(Context *c) {
   if (head != NULL) {
     // mmap all mappings
     list_foreach(pp, head->head) {
+      //printf("va = %p,pa = %p\n",pp->va,pp->pa);
       assert(IN_RANGE(pp->va, USER_SPACE));
       __am_pmem_map(pp->va, pp->pa, pp->prot);
       pp->is_mapped = true;
@@ -83,6 +84,7 @@ end:
 }
 
 void map(AddrSpace *as, void *va, void *pa, int prot) {
+  //printf("map va = %p,pa = %p\n",va,pa);
   assert(IN_RANGE(va, USER_SPACE));
   assert((uintptr_t)va % __am_pgsize == 0);
   assert((uintptr_t)pa % __am_pgsize == 0);

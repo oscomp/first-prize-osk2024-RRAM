@@ -20,10 +20,40 @@ f(30) f(31)
 #define CSR_ESTAT  0x5
 #define CSR_PRMD  0x1
 #define CSR_ERA   0x6
-
+#define CSR_SAVE0 0x30
+#define CSR_SAVE1 0x31
+#define CSR_SAVE2 0x32
+#define CSR_SAVE3 0x33
 .align 6
 .globl __am_asm_trap
 __am_asm_trap:
+
+  csrwr $sp,CSR_SAVE1
+  csrwr $t1,CSR_SAVE2
+  csrwr $t2,CSR_SAVE3
+  
+  csrrd $sp,CSR_SAVE0
+  bne $r0,$sp,User_lable
+  
+  csrrd $t1,CSR_PRMD
+  lu12i.w $t2,0xc
+  and $t1,$t2,$t1
+  csrrd $sp,CSR_SAVE1
+  B End1_lable
+
+User_lable:
+  csrrd $t1,CSR_PRMD
+  addi.w $t2,$r0,0x3
+  or $t1,$t2,$t1
+  csrrd $t1,CSR_PRMD
+  
+End1_lable:
+  csrwr $r0,CSR_SAVE0
+
+
+  csrrd $t1,CSR_SAVE2
+  csrrd $t2,CSR_SAVE3
+
   addi.w $sp, $sp, -CONTEXT_SIZE
 
   MAP(REGS, PUSH)
@@ -31,20 +61,40 @@ __am_asm_trap:
   csrrd $t0, CSR_ESTAT
   csrrd $t1, CSR_PRMD
   csrrd $t2, CSR_ERA
+  csrrd $t3, CSR_SAVE1
 
   st.w $t0, $sp, OFFSET_ESTAT
   st.w $t1, $sp, OFFSET_PRMD
   st.w $t2, $sp, OFFSET_ERA
+  st.w $t3, $sp, OFFSET_SP
 
   move $a0, $sp
   bl __am_irq_handle
 
+  move $sp,$a0
   ld.w $t1, $sp, OFFSET_PRMD
   ld.w $t2, $sp, OFFSET_ERA
+  ld.w $t3, $sp, OFFSET_SP
   csrwr $t1, CSR_PRMD
   csrwr $t2, CSR_ERA
+  csrwr $t3, CSR_SAVE1
 
   MAP(REGS, POP)
 
   addi.w $sp, $sp, CONTEXT_SIZE
+  csrwr $t1,CSR_SAVE2
+  csrwr $t2,CSR_SAVE3
+  
+  csrrd $t1,CSR_PRMD
+  addi.w $t2,$r0,0x3
+  and $t1,$t2,$t1
+  beq $r0,$t1,End2_lable
+
+  csrwr $sp,CSR_SAVE0
+  csrrd $sp,CSR_SAVE1
+
+End2_lable:
+  csrrd $t1,CSR_SAVE2
+  csrrd $t2,CSR_SAVE3
+
   ertn

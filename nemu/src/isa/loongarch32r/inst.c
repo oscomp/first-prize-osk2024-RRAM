@@ -29,6 +29,8 @@ enum{
   CSR_ESTAT = 0x5,
   CSR_ERA = 0x6,
   CSR_EENTRY = 0xc,
+  CSR_PGDL = 0x19,
+  CSR_PGDH = 0x1a,
   CSR_SAVE0 = 0x30,
   CSR_SAVE1,CSR_SAVE2,CSR_SAVE3,
 };
@@ -66,6 +68,12 @@ static void write_csr(uint32_t csr, uint32_t val){
     case CSR_EENTRY: 
       WRITE_CSR_FIELD(EENTRY,val);
       break;
+    case CSR_PGDL:
+      WRITE_CSR_FIELD(PGDL,val);
+      break;
+    case CSR_PGDH:
+      WRITE_CSR_FIELD(PGDH,val);
+      break;
     case CSR_SAVE0: 
       WRITE_CSR_FIELD(SAVE0,val);
       break;
@@ -78,7 +86,10 @@ static void write_csr(uint32_t csr, uint32_t val){
     case CSR_SAVE3: 
       WRITE_CSR_FIELD(SAVE3,val);
       break;
+    default:
+      panic("write but Not this CSR %x",csr);
   }
+  //Log("Write to CSR %d val = %x",csr,val);
 }
 
 static word_t read_csr(uint32_t csr){
@@ -93,6 +104,10 @@ static word_t read_csr(uint32_t csr){
       return READ_CSR_FIELD(ERA);
     case CSR_EENTRY: 
       return READ_CSR_FIELD(EENTRY);
+    case CSR_PGDL:
+      return READ_CSR_FIELD(PGDL);
+    case CSR_PGDH:
+      return READ_CSR_FIELD(PGDH);
     case CSR_SAVE0: 
       return READ_CSR_FIELD(SAVE0);
     case CSR_SAVE1: 
@@ -102,6 +117,7 @@ static word_t read_csr(uint32_t csr){
     case CSR_SAVE3: 
       return READ_CSR_FIELD(SAVE3);
   }
+  panic("read but Not this CSR %x",csr);
   return 0;
 }
 
@@ -185,12 +201,12 @@ static int decode_exec(Decode *s) {
   INSTPAT("011010 ????? ????? ?????? ????? ?????"   , BLTU    , 2RI16 , if (src1 < R(rd)) s->dnpc = s->pc + (int32_t)imm);
   INSTPAT("011011 ????? ????? ?????? ????? ?????"   , BGEU    , 2RI16 , if (src1 >= R(rd)) s->dnpc = s->pc + (int32_t)imm);
 
-  INSTPAT("000000100 ???? ????? ????? 00000 ?????" , CSRRD    , CSR1R ,R(rd) = read_csr(imm));
+  INSTPAT("000000100 ???? ????? ????? 00000 ?????" , CSRRD    , CSR1R ,R(rd) = read_csr(imm);/*Log("readCSR %d val = %08x",imm,read_csr(imm))*/ );
   INSTPAT("000000100 ???? ????? ????? 00001 ?????" , CSRWR    , CSR1R ,word_t temp = R(rd); R(rd) = read_csr(imm); write_csr(imm,temp));
   INSTPAT("000000100 ???? ????? ????? ????? ?????" , CSRXCHG  , CSR1R ,word_t temp = read_csr(imm); write_csr(imm,R(rd) & src1); R(rd) = temp);
 
-  INSTPAT("0000 0000 0010 10110 ????? ????? ?????", syscall  , N    , s->dnpc = isa_raise_intr(R(11),s->snpc));
-  INSTPAT("0000 0110 0100 10000 01110 00000 00000", ertn     , N    , s->dnpc = isa_query_intr());
+  INSTPAT("0000 0000 0010 10110 ????? ????? ?????", syscall  , N    , s->dnpc = isa_raise_intr(0xB,s->snpc));
+  INSTPAT("0000 0110 0100 10000 01110 00000 00000", ertn     , N    , s->dnpc = isa_quit_intr());
 
   INSTPAT("0000 0000 0010 10100 ????? ????? ?????", break    , N     , NEMUTRAP(s->pc, R(4))); // R(4) is $a0
   INSTPAT("????????????????? ????? ????? ?????"   , inv      , N     , INV(s->pc));

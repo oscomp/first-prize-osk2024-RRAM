@@ -12,7 +12,6 @@ int main() {
   printf("%s", logo);
   Log("'Hello World!' from Nanos-lite");
   Log("Build time: %s, %s", __TIME__, __DATE__);
-
   init_mm();
 
   init_device();
@@ -28,7 +27,8 @@ int main() {
   init_proc();
 
   Log("Finish initialization");
-
+  // printf("argv = %p call_main = %p\n",args,call_main);
+  // assert(args != NULL);
 #ifdef HAS_CTE
   yield();
 #endif

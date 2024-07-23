@@ -8,6 +8,7 @@ _start:
   // control is transfered to the function entry point.
   // See amd64 ABI manual for more details
   andq $0xfffffffffffffff0, %rsp
+  movq %rax, %rsp
   movq %rax, %rdi
   call call_main
 
@@ -35,6 +36,7 @@ _start:
 #elif defined(__ISA_LOONGARCH32R__)
 
   move $fp, $zero
+  move $sp, $a0
   bl call_main
 
 #else

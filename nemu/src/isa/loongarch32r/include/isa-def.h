@@ -19,13 +19,14 @@
 #include <common.h>
 
 typedef struct{
-  word_t CRMD,PRMD,ESTAT,ERA,EENTRY,SAVE0,SAVE1,SAVE2,SAVE3;                         
+  word_t CRMD,PRMD,ESTAT,ERA,EENTRY,SAVE0,SAVE1,SAVE2,SAVE3,PGDL,PGDH;                         
 } CSR;
 
 typedef struct {
   word_t gpr[32];
-  CSR csr;
   vaddr_t pc;
+  CSR csr;
+  bool INTR;
 } loongarch32r_CPU_state;
 
 // decode
@@ -35,6 +36,6 @@ typedef struct {
   } inst;
 } loongarch32r_ISADecodeInfo;
 
-#define isa_mmu_check(vaddr, len, type) (MMU_DIRECT)
+//#define isa_mmu_check(vaddr, len, type) (MMU_DIRECT)
 
 #endif
