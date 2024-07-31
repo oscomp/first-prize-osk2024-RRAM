@@ -310,20 +310,31 @@ navy-apps
   - [x] 将 NDL 库封装为 SDL
   - [x] 仙剑奇侠传移植
 
-**以上为初赛提交前预计完成内容，初赛提交后继续完成PA4部分**
-
 #### PA4
-
-- [x] PA4.1
-- [ ] PA4.2
-- [ ] PA4.3
+- [x] [PA4.1](https://nju-projectn.github.io/ics-pa-gitbook/ics2022/4.1.html)
+  - [x] 多道程序创建
+  - [x] 实现上下文切换
+  - [x] 用户进程的创建
+  - [x] 用户栈中参数的设置
+  - [x] 运行busybox
+- [x] [PA4.2](https://nju-projectn.github.io/ics-pa-gitbook/ics2022/4.2.html)
+  - [x] 实现NEMU中的分页机制
+  - [x] 实现AM中的分页机制
+  - [x] 实现内核的虚存管理
+  - [x] 实现用户进程的虚存管理
+- [x] [PA4.3](https://nju-projectn.github.io/ics-pa-gitbook/ics2022/4.3.html)
+  - [x] 实现时钟中断
+  - [x] 完成抢占式多任务
+  - [x] 实现栈切换
 
 #### 实机移植
 
 - [ ] todo ...
 
 ## 比赛进展
-
+- 7.21 完成PA4.3
+- 7.14 完成PA4.2
+- 7.1 完成PA4.1
 - 4.28 完成PA3
 - 4.22 完成 PA2
 - 4.14 完成 PA2.2
@@ -385,8 +396,8 @@ navy-apps
 | 成员  | 分工  | 联系方式 |
 | --- | --- | --- |
 | 任潇  | 环境迁移和维护、文档撰写 | u202112004@hust.edu.cn |
-| 张飞扬 | PA3 开发 | u202112014@hust.edu.cn |
-| 阮泽同 | PA3开发，环境迁移和维护 | u202111009@hust.edu.cn |
+| 张飞扬 | PA4 开发 | u202112014@hust.edu.cn |
+| 阮泽同 | PA3 开发，环境迁移和维护 | u202111009@hust.edu.cn |
 
 ## 比赛收获
 
